@@ -1,0 +1,2378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHANUKI HTML · Ciencias de la Computación · Ceibal · Lectura fluida</title>
+<!-- Google Fonts: Orbitron (display), Rajdhani (subtítulos), Inter (cuerpo) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   SHANUKI HTML · Sistema de diseño Cyberpunk/Neón
+   Recurso DUA · Ciencias de la Computación · Plan Ceibal
+   ============================================================ */
+:root {
+  --bg-primary: #0d0d1a;
+  --bg-secondary: #1a1a2e;
+  --bg-card: #16213e;
+  --accent-cyan: #00f5ff;
+  --accent-magenta: #ff4dff;
+  --accent-yellow: #ffd700;
+  --accent-green: #00ff88;
+  --text-primary: #f8f9ff;
+  --text-secondary: #d5daf0;
+  --border-glow: rgba(0, 245, 255, 0.5);
+  --shadow-neon: 0 0 20px rgba(0, 245, 255, 0.3);
+  --error: #ff5c78;
+}
+/* Modo claro OFICIAL: paleta navy cyberpunk del recurso */
+body.light {
+  --bg-primary: #f0f4ff;
+  --bg-secondary: #ffffff;
+  --bg-card: #e2e8f0;
+  --accent-cyan: #005a5a;
+  --accent-magenta: #a01862;
+  --accent-yellow: #8a6d00;
+  --accent-green: #004d00;
+  --accent-red: #dc143c;
+  --text-primary: #1a1a2e;
+  --text-secondary: #4a4a6a;
+  --border-glow: rgba(0, 139, 139, 0.3);
+  --shadow-neon: 0 0 15px rgba(0, 139, 139, 0.1);
+}
+
+[data-theme="light"] {
+  --bg-primary: #f0f4ff;
+  --bg-secondary: #ffffff;
+  --bg-card: #e2e8f0;
+  --accent-cyan: #005a5a;
+  --accent-magenta: #a01862;
+  --accent-yellow: #8a6d00;
+  --accent-green: #004d00;
+  --accent-red: #dc143c;
+  --text-primary: #1a1a2e;
+  --text-secondary: #4a4a6a;
+  --border-glow: rgba(0, 139, 139, 0.3);
+  --shadow-neon: 0 0 15px rgba(0, 139, 139, 0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 18px; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.65;
+  padding-bottom: 88px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ---------- Barra de progreso (siempre visible) ---------- */
+#progressWrap {
+  position: fixed; top: 0; left: 0; right: 0; height: 6px;
+  background: var(--bg-secondary); z-index: 500;
+}
+#progressBar {
+  height: 100%; width: 14.3%;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+  transition: width 0.3s ease;
+}
+
+/* ---------- Encabezado fijo SHANUKI ---------- */
+header {
+  text-align: center;
+  padding: 26px 16px 12px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-glow);
+}
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  color: var(--accent-cyan);
+  display: inline-block;
+  letter-spacing: 1px;
+  animation: glitch 4s infinite ease;
+  text-shadow: 0 0 14px var(--border-glow);
+}
+@keyframes glitch {
+  0%, 90%, 100% { transform: translateX(0); text-shadow: 0 0 14px var(--border-glow); }
+  92% { transform: translateX(2px);  text-shadow: -2px 0 var(--accent-magenta), 0 0 14px var(--border-glow); }
+  94% { transform: translateX(-2px); text-shadow:  2px 0 var(--accent-cyan), 0 0 14px var(--border-glow); }
+  96% { transform: translateX(1px);  text-shadow: -1px 0 var(--accent-magenta); }
+  98% { transform: translateX(-1px); }
+}
+.hdr-sub {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600; letter-spacing: 3px;
+  color: var(--text-secondary); font-size: 0.95rem; margin-top: 2px;
+}
+.hdr-section {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700; font-size: 1.25rem;
+  color: var(--accent-yellow); margin-top: 6px;
+}
+.hdr-progress-label {
+  font-size: 0.9rem; color: var(--text-secondary); margin-top: 2px;
+}
+
+/* ---------- Toggle modo claro/oscuro ---------- */
+#themeToggle {
+  position: fixed; top: 14px; right: 14px; z-index: 510;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--bg-card); color: var(--accent-yellow);
+  border: 1px solid var(--border-glow); font-size: 1.25rem;
+  cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+#themeToggle:hover { transform: scale(1.08); box-shadow: var(--shadow-neon); }
+
+/* ---------- Navegación superior por pestañas ---------- */
+nav.tabs {
+  position: sticky; top: 6px; z-index: 400;
+  display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+  padding: 10px 8px; background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-glow);
+}
+.tab {
+  font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 0.95rem;
+  background: var(--bg-card); color: var(--text-primary);
+  border: 1px solid var(--border-glow); border-radius: 9px;
+  padding: 8px 13px; cursor: pointer; transition: all 0.3s ease;
+}
+.tab:hover { box-shadow: var(--shadow-neon); transform: translateY(-1px); }
+.tab.active { background: var(--accent-cyan); color: #0d0d1a; border-color: var(--accent-cyan); }
+
+/* ---------- Índice flotante de etiquetas ---------- */
+#tagToggle {
+  position: fixed; left: 14px; bottom: 96px; z-index: 510;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--accent-magenta); color: #fff;
+  font-family: 'Courier New', monospace; font-weight: 700; font-size: 1.05rem;
+  border: none; cursor: pointer;
+  box-shadow: 0 0 18px rgba(255, 0, 255, 0.45);
+  transition: transform 0.3s ease;
+}
+#tagToggle:hover { transform: scale(1.08); }
+#tagPanel {
+  position: fixed; left: 0; top: 0; bottom: 0; width: 262px;
+  background: var(--bg-secondary); border-right: 1px solid var(--border-glow);
+  z-index: 505; transform: translateX(-100%); transition: transform 0.3s ease;
+  overflow-y: auto; padding: 18px 14px 110px;
+}
+#tagPanel.open { transform: translateX(0); }
+#tagPanel h3 { font-family: 'Orbitron', sans-serif; color: var(--accent-cyan); font-size: 1rem; margin-bottom: 4px; }
+#tagPanel p  { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px; }
+#tagPanel ul { list-style: none; }
+#tagPanel li button {
+  display: block; width: 100%; text-align: left;
+  background: var(--bg-card); color: var(--text-primary);
+  border: 1px solid var(--border-glow); border-radius: 8px;
+  font-family: 'Courier New', monospace; font-size: 0.88rem;
+  padding: 7px 10px; margin: 5px 0; cursor: pointer; transition: all 0.3s ease;
+}
+#tagPanel li button:hover { border-color: var(--accent-cyan); box-shadow: var(--shadow-neon); }
+#tagPanel li button small { color: var(--text-secondary); font-family: 'Inter', sans-serif; }
+.flash-highlight { animation: flashTag 1.8s ease; border-radius: 8px; }
+@keyframes flashTag {
+  0%, 55% { background: rgba(255, 215, 0, 0.28); box-shadow: 0 0 0 3px var(--accent-yellow); }
+  100% { background: transparent; box-shadow: none; }
+}
+
+/* ---------- Secciones ---------- */
+main { max-width: 1020px; margin: 0 auto; }
+.section { display: none; padding: 26px 18px 40px; }
+.section.active { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.t-h2 {
+  font-family: 'Orbitron', sans-serif; font-weight: 700;
+  color: var(--accent-cyan); font-size: 1.45rem;
+  margin: 30px 0 14px; padding-left: 12px;
+  border-left: 4px solid var(--accent-magenta);
+}
+.t-h3 {
+  font-family: 'Rajdhani', sans-serif; font-weight: 700;
+  color: var(--accent-yellow); font-size: 1.18rem; margin: 20px 0 8px;
+}
+.section p { margin-bottom: 14px; max-width: 78ch; }
+.section ul.lista-teoria, .section ol.lista-teoria { margin: 0 0 14px 26px; max-width: 75ch; }
+.section ul.lista-teoria li, .section ol.lista-teoria li { margin-bottom: 6px; }
+code.inline {
+  font-family: 'Courier New', monospace;
+  background: var(--bg-card); color: var(--accent-cyan);
+  border: 1px solid var(--border-glow); border-radius: 5px; padding: 1px 6px;
+  font-size: 0.92em; white-space: nowrap;
+}
+
+/* ---------- Tarjetas TIP ---------- */
+.tip {
+  background: var(--bg-card);
+  border: 1px solid var(--accent-cyan); border-left: 6px solid var(--accent-cyan);
+  border-radius: 12px; padding: 14px 16px; margin: 18px 0;
+  box-shadow: var(--shadow-neon); max-width: 78ch;
+}
+.tip strong:first-child { color: var(--accent-cyan); font-family: 'Rajdhani', sans-serif; font-size: 1.05rem; }
+
+/* ---------- Tablas de atributos ---------- */
+.tabla-wrap { overflow-x: auto; margin: 16px 0; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 0.93rem; min-width: 480px; }
+.tabla th {
+  font-family: 'Rajdhani', sans-serif; font-size: 1rem;
+  background: var(--bg-card); color: var(--accent-cyan);
+  border: 1px solid var(--border-glow); padding: 9px 10px; text-align: left;
+}
+.tabla td { border: 1px solid var(--border-glow); padding: 8px 10px; background: var(--bg-secondary); }
+.tabla td code { font-family: 'Courier New', monospace; color: var(--accent-yellow); }
+
+/* ---------- Línea de tiempo (Sección 1) ---------- */
+.timeline { display: flex; gap: 14px; overflow-x: auto; padding: 12px 4px 16px; }
+.tl-card {
+  flex: 0 0 auto; min-width: 185px; max-width: 220px;
+  background: var(--bg-card); border: 1px solid var(--accent-magenta);
+  border-radius: 14px; padding: 14px;
+  box-shadow: 0 0 14px rgba(255, 0, 255, 0.12);
+}
+.tl-year { font-family: 'Orbitron', sans-serif; color: var(--accent-magenta); font-size: 1.05rem; }
+.tl-card h4 { font-family: 'Rajdhani', sans-serif; color: var(--accent-cyan); margin: 4px 0; font-size: 1rem; }
+.tl-card p { font-size: 0.85rem; color: var(--text-secondary); margin: 0; }
+
+/* ---------- Árbol del DOM (Sección 2) ---------- */
+.tree { background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 12px; padding: 16px 18px; margin: 16px 0; font-family: 'Courier New', monospace; max-width: 540px; }
+.tree ul { list-style: none; padding-left: 26px; border-left: 1px dashed var(--border-glow); margin-top: 4px; }
+.tree li { margin: 5px 0; color: var(--accent-cyan); }
+.tree li small { color: var(--text-secondary); font-family: 'Inter', sans-serif; }
+
+/* ---------- Video ---------- */
+.video-wrap { display: flex; flex-direction: column; align-items: center; margin: 20px 0; }
+.video-wrap iframe {
+  width: 100%; max-width: 560px; aspect-ratio: 16 / 9; height: auto;
+  border: 1px solid var(--border-glow); border-radius: 12px;
+  box-shadow: var(--shadow-neon); border-width: 1px;
+}
+.video-credit { font-size: 0.85rem; color: var(--text-secondary); margin-top: 10px; text-align: center; max-width: 560px; }
+.video-credit a { color: var(--accent-cyan); }
+.video-sep { border: none; border-top: 1px dashed var(--border-glow); margin: 22px auto; max-width: 560px; width: 100%; }
+
+/* ---------- Bloques de código coloreados ---------- */
+pre.code { background: var(--bg-secondary); border: 1px solid var(--border-glow);
+  border-radius: 12px; padding: 14px 16px; margin: 12px 0;
+  font-family: 'Courier New', monospace; font-size: 0.92rem;
+  line-height: 1.6; overflow-x: auto; color: var(--text-primary);
+}
+pre.code .tg { color: #00f5ff; }      /* etiquetas */
+pre.code .at { color: #ffd700; }      /* atributos */
+pre.code .vl { color: #00ff88; }      /* valores */
+pre.code .cm { color: #8a8ab0; font-style: italic; } /* comentarios */
+.code-titulo { font-family: 'Rajdhani', sans-serif; font-weight: 700; color: var(--accent-magenta); margin: 14px 0 2px; font-size: 1rem; }
+
+/* ---------- Sintaxis 2 columnas + Simulador ---------- */
+.sintaxis { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; margin: 14px 0; }
+.sim { background: var(--bg-secondary); border: 1px solid var(--border-glow); border-radius: 14px; padding: 14px; }
+.sim-label { font-family: 'Rajdhani', sans-serif; font-weight: 700; color: var(--accent-green); margin-bottom: 8px; }
+.sim textarea {
+  width: 100%; min-height: 230px; resize: vertical;
+  background: #0a0a16; color: #f1f2ff;
+  border: 1px solid var(--border-glow); border-radius: 10px; padding: 12px;
+  font-family: 'Courier New', monospace; font-size: 0.92rem; line-height: 1.55;
+}
+.sim textarea:focus { outline: 2px solid var(--accent-cyan); }
+.sim-preview {
+  background: #ffffff; color: #111;
+  border: 2px solid var(--accent-green); border-radius: 10px;
+  min-height: 110px; padding: 12px; margin-top: 12px; overflow: auto;
+}
+.sim-preview img { max-width: 100%; }
+
+/* ---------- Botones ---------- */
+.btn {
+  font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 0.98rem;
+  border: none; border-radius: 9px; padding: 9px 16px;
+  cursor: pointer; margin: 10px 8px 0 0; transition: all 0.3s ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-neon); }
+.btn-run   { background: var(--accent-green); color: #04150b; }
+.btn-clear { background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-glow); }
+.btn-dl    { background: var(--accent-cyan); color: #06121a; }
+.btn-check { background: var(--accent-yellow); color: #1a1400; }
+.btn-print { background: var(--accent-magenta); color: #ffffff; }
+
+/* ---------- Actividades ---------- */
+.actividad {
+  background: var(--bg-secondary); border: 1px solid var(--border-glow);
+  border-radius: 16px; padding: 18px; margin: 24px 0;
+}
+.act-title { font-family: 'Orbitron', sans-serif; font-size: 1.02rem; color: var(--accent-magenta); margin-bottom: 6px; }
+.act-consigna { font-size: 0.95rem; margin-bottom: 10px; max-width: 76ch; }
+
+/* Feedback genérico */
+.fb { display: none; margin-top: 12px; font-weight: 600; border-radius: 9px; padding: 9px 13px; font-size: 0.95rem; }
+.fb.ok  { display: block; background: rgba(0, 255, 136, 0.12); color: var(--accent-green); border: 1px solid var(--accent-green); }
+.fb.err { display: block; background: rgba(255, 77, 109, 0.10); color: var(--error); border: 1px solid var(--error); }
+
+/* Actividad 1: ordenar tarjetas */
+.orden-pool { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.orden-card {
+  background: var(--bg-card); border: 1px solid var(--accent-cyan);
+  border-radius: 9px; padding: 10px 14px;
+  font-family: 'Courier New', monospace; font-size: 0.92rem;
+  cursor: grab; transition: border-color 0.3s ease, opacity 0.3s ease;
+}
+.orden-card:active { cursor: grabbing; }
+.orden-card.dragging { opacity: 0.45; }
+.orden-card.ok  { border-color: var(--accent-green); box-shadow: 0 0 10px rgba(0, 255, 136, 0.25); }
+.orden-card.bad { border-color: var(--error); }
+
+/* Actividad 2: drag & drop banco → huecos */
+.df-bank {
+  display: flex; flex-wrap: wrap; gap: 9px;
+  padding: 12px; margin: 12px 0;
+  border: 1px dashed var(--border-glow); border-radius: 12px;
+}
+.df-item {
+  background: var(--bg-card); border: 1px solid var(--accent-yellow);
+  border-radius: 8px; padding: 6px 11px;
+  font-family: 'Courier New', monospace; font-size: 0.9rem;
+  cursor: grab; transition: opacity 0.3s ease;
+}
+.df-item.usado { opacity: 0.22; pointer-events: none; }
+.df-board { background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 12px; padding: 14px; font-family: 'Courier New', monospace; font-size: 0.93rem; line-height: 2.1; }
+.df-slot {
+  display: inline-block; min-width: 96px; text-align: center;
+  border: 2px dashed var(--accent-magenta); border-radius: 7px;
+  padding: 2px 9px; vertical-align: middle; color: var(--text-secondary);
+  transition: border-color 0.3s ease;
+}
+.df-slot.ok  { border-style: solid; border-color: var(--accent-green); color: var(--accent-green); }
+.df-slot.bad { border-color: var(--error); animation: shake 0.3s ease; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 33% { transform: translateX(-4px); } 66% { transform: translateX(4px); } }
+.df-zones { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0; }
+.df-zone {
+  min-height: 86px; border: 2px dashed var(--border-glow); border-radius: 12px;
+  padding: 12px; display: flex; flex-wrap: wrap; gap: 7px; align-content: flex-start;
+}
+.df-zone.bad { border-color: var(--error); animation: shake 0.3s ease; }
+.df-zone-title { font-family: 'Rajdhani', sans-serif; font-weight: 700; color: var(--accent-cyan); margin-bottom: 4px; }
+.chip-ok { background: rgba(0,255,136,0.12); border: 1px solid var(--accent-green); color: var(--accent-green); border-radius: 8px; padding: 4px 10px; font-family: 'Courier New', monospace; font-size: 0.88rem; }
+
+/* Actividad 3: completar espacios */
+.blanks pre.code input.bl {
+  background: rgba(255, 215, 0, 0.15);
+  border: 1px solid var(--accent-yellow); border-radius: 6px;
+  color: var(--text-primary); font-family: 'Courier New', monospace; font-size: 0.92rem;
+  padding: 2px 7px; width: 118px; text-align: center;
+}
+.blanks input.bl.ok  { border-color: var(--accent-green); background: rgba(0, 255, 136, 0.14); }
+.blanks input.bl.bad { border-color: var(--error); background: rgba(255, 77, 109, 0.14); }
+
+/* Actividad 4: múltiple opción */
+.mcq-score { font-family: 'Orbitron', sans-serif; color: var(--accent-yellow); font-size: 0.98rem; margin-bottom: 8px; }
+.mcq-q { background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 12px; padding: 14px; margin: 12px 0; }
+.mcq-q > p { margin-bottom: 8px; }
+.mcq-opt {
+  display: block; width: 100%; text-align: left;
+  background: var(--bg-secondary); color: var(--text-primary);
+  border: 1px solid var(--border-glow); border-radius: 9px;
+  padding: 9px 13px; margin: 7px 0; cursor: pointer;
+  font-family: 'Inter', sans-serif; font-size: 0.93rem; transition: all 0.3s ease;
+}
+.mcq-opt:hover { border-color: var(--accent-cyan); }
+.mcq-opt.correct { border-color: var(--accent-green); background: rgba(0, 255, 136, 0.12); }
+.mcq-opt.wrong   { border-color: var(--error); background: rgba(255, 77, 109, 0.12); }
+.mcq-exp { display: none; font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px; border-top: 1px dashed var(--border-glow); padding-top: 8px; }
+
+/* Checklist de autoevaluación */
+.checklist label {
+  display: flex; gap: 11px; align-items: flex-start;
+  background: var(--bg-card); border: 1px solid var(--border-glow);
+  border-radius: 10px; padding: 11px 13px; margin: 9px 0;
+  cursor: pointer; font-size: 0.95rem;
+}
+.checklist input { accent-color: var(--accent-green); width: 18px; height: 18px; margin-top: 2px; flex: 0 0 auto; }
+
+/* ---------- Sección 6: Misión + IDE ---------- */
+.titulo-gradiente {
+  font-family: 'Orbitron', sans-serif; font-weight: 900;
+  font-size: clamp(1.35rem, 4vw, 1.9rem); text-align: center; margin: 26px 0 18px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta), var(--accent-yellow));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.mision {
+  border: 2px solid var(--accent-magenta); border-radius: 18px;
+  background: var(--bg-card); padding: 22px;
+  box-shadow: 0 0 26px rgba(255, 0, 255, 0.16); margin: 18px 0;
+}
+.mision h3 { font-family: 'Orbitron', sans-serif; color: var(--accent-magenta); margin-bottom: 10px; }
+.mision ul { margin: 10px 0 0 24px; }
+.mision li { margin-bottom: 7px; }
+.ide { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; margin: 18px 0; }
+.ide-editor {
+  display: flex; background: #0a0a16;
+  border: 1px solid var(--border-glow); border-radius: 12px; overflow: hidden;
+}
+.gutter {
+  counter-reset: linea; background: #11142b; color: #5d5d82;
+  font-family: 'Courier New', monospace; font-size: 0.92rem; line-height: 1.55;
+  padding: 12px 8px; text-align: right; user-select: none; overflow: hidden; min-width: 36px;
+}
+.gutter span { display: block; counter-increment: linea; }
+.gutter span::before { content: counter(linea); }
+.ide-editor textarea { flex: 1; border: none; border-radius: 0; min-height: 420px; }
+.ide-editor textarea:focus { outline: none; }
+
+/* ---------- Sección 7: Glosario flashcards 3D (CSS puro) ---------- */
+.buscador {
+  display: flex; align-items: center; gap: 9px;
+  background: var(--bg-card); border: 1px solid var(--accent-cyan);
+  border-radius: 12px; padding: 9px 14px; max-width: 440px; margin: 16px auto;
+  box-shadow: var(--shadow-neon);
+}
+.buscador input { flex: 1; background: transparent; border: none; outline: none; color: var(--text-primary); font-size: 1rem; font-family: 'Inter', sans-serif; }
+.glos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+.flip { perspective: 1000px; min-height: 185px; display: block; }
+.flip input { position: absolute; opacity: 0; pointer-events: none; }
+.flip-inner {
+  position: relative; width: 100%; min-height: 185px; height: 100%;
+  transform-style: preserve-3d; transition: transform 0.6s; cursor: pointer;
+}
+.flip input:checked ~ .flip-inner { transform: rotateY(180deg); }
+.flip-face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: 14px; border: 1px solid var(--border-glow); background: var(--bg-card);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 14px; text-align: center; box-shadow: var(--shadow-neon);
+}
+.fc-icon { font-size: 1.7rem; margin-bottom: 6px; }
+.fc-name { font-family: 'Orbitron', sans-serif; color: var(--accent-cyan); font-size: 1rem; }
+.fc-hint { font-size: 0.82rem; color: var(--text-secondary); margin-top: 8px; }
+.flip-back { transform: rotateY(180deg); font-size: 0.94rem; }
+.flip-back code { font-family: 'Courier New', monospace; color: var(--accent-yellow); display: block; margin: 7px 0; font-size: 0.9rem; }
+.flip-back .fc-link { background: none; border: none; color: var(--accent-magenta); font-family: 'Rajdhani', sans-serif; font-weight: 700; cursor: pointer; font-size: 0.85rem; text-decoration: underline; }
+
+.titulo-sub { display: block; font-family: 'Rajdhani', sans-serif; font-weight: 600; font-size: 0.62em; margin-top: 6px; }
+.t-list { margin: 10px 0 14px 24px; }
+.t-list li { margin-bottom: 7px; }
+.ide-bar {
+  font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 0.9rem;
+  color: var(--accent-cyan); background: #11142b; padding: 7px 12px;
+  border: 1px solid var(--border-glow); border-bottom: none;
+  border-radius: 12px 12px 0 0;
+}
+.ide-col .ide-editor, .ide-col .sim-preview { border-radius: 0 0 12px 12px; }
+.ide-col .sim-preview { min-height: 420px; margin-top: 0; }
+.ide-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
+.glos-empty { text-align: center; color: var(--text-secondary); margin-top: 18px; }
+.lupa { font-size: 1rem; }
+.btn-nav { background: transparent; color: var(--accent-cyan); border: 1px solid var(--accent-cyan); }
+.btn-nav:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.df-slot.over, .df-zone.over { border-color: var(--accent-yellow); }
+
+/* ---------- Navegación inferior ---------- */
+.bottomnav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 450;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 11px 18px; background: var(--bg-secondary);
+  border-top: 1px solid var(--border-glow);
+}
+.bottomnav .btn { margin: 0; }
+#navLabel { font-family: 'Rajdhani', sans-serif; font-weight: 700; color: var(--accent-cyan); font-size: 0.95rem; }
+
+/* ---------- Responsive (tablet 768px) ---------- */
+@media (max-width: 900px) {
+  .sintaxis, .ide, .df-zones { grid-template-columns: 1fr; }
+  .glos-grid { grid-template-columns: repeat(2, 1fr); }
+  .tab { font-size: 0.85rem; padding: 7px 10px; }
+}
+@media (max-width: 620px) {
+  .glos-grid { grid-template-columns: 1fr; }
+  #navLabel { display: none; }
+}
+
+/* ---------- Reducción de fatiga visual ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Exportación PDF (@media print) ---------- */
+@media print {
+  body {
+    filter: grayscale(1);
+    background: #ffffff !important; color: #000000 !important;
+    padding-bottom: 0;
+  }
+  #progressWrap, #themeToggle, #tagToggle, #tagPanel,
+  nav.tabs, .bottomnav, .btn, .video-wrap iframe, .no-print { display: none !important; }
+  header { position: static; background: #fff; border-bottom: 2px solid #000; }
+  .logo, .hdr-sub, .hdr-section { color: #000; text-shadow: none; animation: none; }
+  .section { display: block !important; page-break-before: always; padding: 12px 0; }
+  .section:first-of-type { page-break-before: avoid; }
+  pre.code, .sim textarea, .df-board, .ide-editor {
+    background: #ffffff !important; color: #000000 !important;
+    border: 1px solid #000;
+  }
+  pre.code .tg, pre.code .at, pre.code .vl, pre.code .cm { color: #000 !important; }
+  .sim textarea { min-height: 0; height: auto; overflow: visible; }
+  .sim-preview { border: 1px solid #000; }
+  a { color: #000; }
+  .flip-inner { transform: none !important; }
+  .flip-face { position: static; box-shadow: none; }
+  .flip-back { transform: none; border-top: none; }
+}
+@page {
+  margin: 1.6cm;
+  @bottom-right { content: "Página " counter(page); font-size: 9pt; }
+}
+
+/* ============ LECTURA FLUIDA: acordeón de actividades ============ */
+details.acordeon { margin: 22px 0; border: 1px solid var(--accent-magenta); border-radius: 14px; background: var(--bg-card); overflow: hidden; }
+details.acordeon > summary {
+  cursor: pointer; list-style: none; padding: 15px 18px;
+  font-family: 'Orbitron', sans-serif; font-size: 1rem; color: var(--accent-magenta);
+  display: flex; align-items: center; gap: 10px; user-select: none;
+}
+details.acordeon > summary::-webkit-details-marker { display: none; }
+details.acordeon > summary::after { content: '▸'; margin-left: auto; transition: transform 0.3s ease; color: var(--accent-cyan); }
+details.acordeon[open] > summary::after { transform: rotate(90deg); }
+details.acordeon > .acordeon-body { padding: 4px 18px 18px; }
+
+/* ============ PLANTILLAS DE IMAGEN (uso docente, removibles) ============
+   .img-figura  → imagen sola, centrada, con epígrafe
+   .img-texto   → texto + imagen lado a lado (apila en móvil)
+   Estas clases no dependen de JavaScript: podés usarlas o ignorarlas. */
+.img-figura { margin: 22px auto; max-width: 640px; text-align: center; }
+.img-figura img { width: 100%; height: auto; display: block; border: 1px solid var(--border-glow); border-radius: 14px; box-shadow: var(--shadow-neon); }
+.img-figura figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--text-secondary); font-style: italic; }
+.img-texto { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: center; margin: 22px 0; }
+.img-texto.img-izquierda { grid-template-columns: 1fr 1.4fr; }
+.img-texto figure { margin: 0; }
+.img-texto img { width: 100%; height: auto; display: block; border: 1px solid var(--border-glow); border-radius: 14px; box-shadow: var(--shadow-neon); }
+.img-texto figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--text-secondary); font-style: italic; text-align: center; }
+@media (max-width: 768px) { .img-texto, .img-texto.img-izquierda { grid-template-columns: 1fr; } }
+
+/* Grilla de tarjetas de concepto (rompe el texto largo) */
+.concept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 18px 0; }
+.concept-card { background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 14px; padding: 16px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.concept-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-neon); }
+.concept-card .cc-ico { font-size: 2rem; display: block; margin-bottom: 6px; }
+.concept-card h4 { font-family: 'Rajdhani', sans-serif; color: var(--accent-cyan); font-size: 1.12rem; margin: 0 0 6px; }
+.concept-card p { font-size: 0.95rem; margin: 0; color: var(--text-secondary); }
+.concept-card .cc-ico { font-size: 2rem; display: block; margin-bottom: 6px; }
+
+/* ---------- Botón flotante: guardar el recurso como PDF ---------- */
+#printBtn {
+  position: fixed; top: 14px; right: 68px; z-index: 997;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--bg-card); border: 1px solid var(--border-glow);
+  color: var(--text-primary); font-size: 1.1rem; cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+#printBtn:hover { box-shadow: var(--shadow-neon); }
+@media print { #printBtn { display: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- Barra de progreso siempre visible -->
+<div id="progressWrap" aria-hidden="true"><div id="progressBar"></div></div>
+
+<!-- Toggle modo claro/oscuro (persistente con localStorage) -->
+<button id="themeToggle" aria-label="Cambiar entre modo claro y modo oscuro" title="Modo claro / oscuro">🌙</button>
+<button id="printBtn" aria-label="Guardar el recurso como PDF" title="Guardar como PDF">🖨️</button>
+
+<!-- Encabezado fijo SHANUKI -->
+<header>
+  <div class="logo">&lt;shanuki HTML/&gt;</div>
+  <div class="hdr-sub">Ciencias de la Computación · Ceibal</div>
+  <div class="hdr-section" id="hdrSection">🌐 Historia &amp; Web</div>
+  <div class="hdr-progress-label" id="hdrProgress">Sección 1 de 7</div>
+</header>
+
+<!-- Navegación superior: 7 pestañas -->
+<nav class="tabs" aria-label="Navegación de secciones">
+  <button class="tab active" data-i="0">🌐 Historia</button>
+  <button class="tab" data-i="1">🏗️ Estructura</button>
+  <button class="tab" data-i="2">📝 Texto</button>
+  <button class="tab" data-i="3">🔗 Enlaces</button>
+  <button class="tab" data-i="4">🖼️ Imágenes</button>
+  <button class="tab" data-i="5">🚀 Práctica</button>
+  <button class="tab" data-i="6">📖 Glosario</button>
+</nav>
+
+<!-- Índice flotante de etiquetas -->
+<!-- 🧩 BLOQUE REMOVIBLE: índice flotante de etiquetas. Podés borrar
+     este botón Y el aside tagPanel de abajo; el JS lo tolera sin errores. -->
+<button id="tagToggle" aria-label="Abrir índice de etiquetas HTML" title="Índice de etiquetas">&lt;/&gt;</button>
+<aside id="tagPanel" aria-label="Índice de etiquetas HTML">
+  <h3>Índice de etiquetas</h3>
+  <p>Tocá una etiqueta para ir directo a su explicación.</p>
+  <ul id="tagList"></ul>
+</aside>
+
+<main>
+
+<!-- ════════════════════════════════════════════════════════════════
+     📷 PLANTILLAS DE IMAGEN · copiá, pegá y editá donde quieras
+     (Este bloque es un comentario: no se ve en la página y podés
+      borrarlo entero sin romper nada.)
+
+     ▸ VERSIÓN A · IMAGEN SOLA (centrada, con epígrafe)
+       Pegá este bloque dentro de cualquier sección y cambiá src,
+       alt y el epígrafe:
+
+<figure class="img-figura">
+  <img src="RUTA-DE-TU-IMAGEN.jpg" alt="Describí la imagen para lectores de pantalla">
+  <figcaption>Epígrafe: explicá qué muestra la imagen.</figcaption>
+</figure>
+
+     ▸ VERSIÓN B · IMAGEN AL LADO DEL TEXTO
+       Texto a la izquierda, imagen a la derecha. Si la querés del
+       otro lado, usá class="img-texto img-izquierda" y poné la
+       figure ANTES del div de texto:
+
+<div class="img-texto">
+  <div>
+    <p>Acá va tu texto. Puede tener varios párrafos, <strong>negritas</strong>
+    y <code class="inline">código</code>. La imagen se acomoda al costado
+    y en celulares se apila debajo automáticamente.</p>
+  </div>
+  <figure>
+    <img src="RUTA-DE-TU-IMAGEN.jpg" alt="Describí la imagen">
+    <figcaption>Epígrafe opcional.</figcaption>
+  </figure>
+</div>
+════════════════════════════════════════════════════════════════ -->
+
+
+<!-- ============================================================
+     SECCIÓN 1 · 🌐 Historia & Web + Lenguaje de Marcado
+     ============================================================ -->
+<section class="section active" id="sec0">
+
+  <h2 class="t-h2">¿De dónde viene la web?</h2>
+
+  <p>Antes de escribir tu primera línea de código, vale la pena entender <strong>qué es esto que vas a construir</strong>. Una página web no apareció de la nada: es el resultado de más de 50 años de historia. Y lo mejor es que la idea central es muy simple.</p>
+
+  <h3 class="t-h3" id="t-historia">📜 Línea de tiempo de la Web</h3>
+  <div class="timeline">
+    <div class="tl-card"><div class="tl-year">1969</div><h4>ARPANET</h4><p>Estados Unidos conecta las primeras computadoras entre universidades. Es el "abuelo" de internet: una red para compartir información.</p></div>
+    <div class="tl-card"><div class="tl-year">1989</div><h4>Nace la idea de la WWW</h4><p>Tim Berners-Lee, un científico del CERN, propone un sistema de documentos conectados entre sí mediante enlaces: la World Wide Web.</p></div>
+    <div class="tl-card"><div class="tl-year">1991</div><h4>Primera página web</h4><p>Se publica la primera página web de la historia. Era solo texto y enlaces… ¡y todavía existe online!</p></div>
+    <div class="tl-card"><div class="tl-year">~2004</div><h4>Web 2.0</h4><p>La web se vuelve social: las personas dejan de solo leer y empiezan a publicar. Blogs, YouTube, redes sociales.</p></div>
+    <div class="tl-card"><div class="tl-year">Hoy</div><h4>Web 3.0 y web actual</h4><p>Aplicaciones inteligentes, datos conectados, web en el celular. Pero por debajo… ¡sigue funcionando con HTML!</p></div>
+  </div>
+
+  <div class="tip"><strong>💡 Dato clave:</strong> internet y la web <em>no son lo mismo</em>. Internet es la red física (cables, antenas, computadoras conectadas). La web es uno de los servicios que viaja por esa red: el de las páginas con enlaces. Es como la diferencia entre las rutas (internet) y los ómnibus que circulan por ellas (la web).</div>
+
+  <h3 class="t-h3" id="t-pagina">🖥️ ¿Qué es una página web?</h3>
+  <p>Una página web es, en el fondo, <strong>un archivo de texto con instrucciones</strong>. La analogía perfecta: <em>una página web es como una hoja de instrucciones que el navegador lee y convierte en lo que ves en pantalla</em>.</p>
+  <section class="section active" id="sec0"></section>
+  <div>
+    <div class="concept-grid">
+    <div class="concept-card"><span class="cc-ico">📄</span><h4>Un archivo</h4><p>La página es un documento que termina en <code class="inline">.html</code>. Se puede abrir con cualquier editor de texto.</p></div>
+    <div class="concept-card"><span class="cc-ico">🌐</span><h4>El navegador</h4><p>Lee ese archivo, entiende sus instrucciones y muestra el resultado: textos, imágenes, colores.</p></div>
+    <div class="concept-card"><span class="cc-ico">👀</span><h4>Vos</h4><p>Ves la página terminada, sin notar el texto con instrucciones que hay por detrás.</p></div>
+  </div>
+  <section>
+  
+  <p>Cuando escribís una dirección en el navegador, pasa esto, paso a paso:</p>
+  <ol class="lista-teoria">
+    <li>Tu navegador le pide la página a otra computadora llamada <strong>servidor</strong> (donde la página "vive").</li>
+    <li>El servidor le envía el archivo HTML (texto plano con marcas).</li>
+    <li>El navegador <strong>interpreta</strong> esas marcas y dibuja la página: títulos grandes, párrafos, imágenes, enlaces.</li>
+  </ol>
+  
+  <figure class="img-figura">
+  <img src="img/web_pasos.png" alt="Describí la imagen">
+  <figcaption>Proceso de carga de una página web.</figcaption>
+</figure>
+
+  <h3 class="t-h3" id="t-ml">🖍️ ¿Qué es un lenguaje de marcado?</h3>
+  <p>Un <strong>lenguaje de marcado</strong> sirve para <em>describir y organizar</em> contenido. La analogía: <em>HTML es como marcar un texto con resaltadores de colores — cada marca le dice al navegador qué es cada cosa</em>: "esto es un título", "esto es un párrafo", "esto es una imagen".</p>
+  <p>Esto es muy distinto de un <strong>lenguaje de programación</strong> (como JavaScript o Python), que da <em>órdenes lógicas</em>: "si pasa esto, hacé aquello", "repetí 10 veces". HTML no toma decisiones ni hace cálculos: <strong>describe</strong>.</p>
+
+  <div class="tabla-wrap">
+  <table class="tabla">
+    <thead><tr><th>Concepto</th><th>Qué hace</th><th>Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><td>Lenguaje de marcado</td><td>Describe y organiza el contenido</td><td><code>HTML</code></td></tr>
+      <tr><td>Lenguaje de programación</td><td>Da instrucciones y toma decisiones</td><td><code>JavaScript</code></td></tr>
+      <tr><td>Navegador</td><td>Lee el marcado y lo dibuja en pantalla</td><td><code>Chrome, Firefox</code></td></tr>
+      <tr><td>Servidor</td><td>Guarda y entrega las páginas web</td><td><code>servidor de Ceibal</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 class="t-h3" id="t-html">🔤 HTML: HyperText Markup Language</h3>
+  <p>HTML significa <strong>HyperText Markup Language</strong>. Desarmemos cada palabra:</p>
+  <ul class="lista-teoria">
+    <li><strong>HyperText</strong> (hipertexto): texto que tiene <em>enlaces</em> a otros textos. Es lo que hace que la web sea una "telaraña" de documentos conectados.</li>
+    <li><strong>Markup</strong> (marcado): las marcas o <strong>etiquetas</strong> que envuelven el contenido para darle significado.</li>
+    <li><strong>Language</strong> (lenguaje): tiene reglas de escritura (sintaxis) que el navegador entiende.</li>
+  </ul>
+
+  <p class="code-titulo">Ejemplo 1 · Un texto plano sin marcas (el navegador no sabe qué es cada cosa):</p>
+  <pre class="code">Mi escuela
+Estudio en el liceo de mi barrio.</pre>
+
+  <p class="code-titulo">Ejemplo 2 · El mismo texto con marcas HTML (ahora todo tiene significado):</p>
+  <pre class="code"><span class="tg">&lt;h1&gt;</span>Mi escuela<span class="tg">&lt;/h1&gt;</span>
+<span class="tg">&lt;p&gt;</span>Estudio en el liceo de mi barrio.<span class="tg">&lt;/p&gt;</span></pre>
+
+  <p class="code-titulo">Ejemplo 3 · Hipertexto en acción (un enlace conecta documentos):</p>
+  <pre class="code"><span class="tg">&lt;p&gt;</span>Aprendé más en <span class="tg">&lt;a</span> <span class="at">href</span>=<span class="vl">"https://ceibal.edu.uy"</span><span class="tg">&gt;</span>el sitio de Ceibal<span class="tg">&lt;/a&gt;</span>.<span class="tg">&lt;/p&gt;</span>
+<span class="cm">&lt;!-- Esto de arriba es HIPERTEXTO: texto con un enlace adentro --&gt;</span></pre>
+
+  <div class="tip" id="t-nav"><strong>💡 El navegador es un intérprete:</strong> así como un intérprete traduce de un idioma a otro, el navegador "traduce" el HTML (que es texto con marcas) a lo que vos ves: colores, tamaños, imágenes y botones. Si el HTML está mal escrito, el navegador intenta adivinar… y a veces el resultado es un desastre. Por eso aprender a escribirlo bien importa.</div>
+
+  <h2 class="t-h2">🎬 Video de referencia</h2>
+  <div class="video-wrap">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/vKi9XI3Ya7s?si=hdQYcIvPYBQkUSIV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <p class="video-credit">📺 Video por TodoCode (<a href="https://todocodeacademy.com" target="_blank" rel="noopener noreferrer">@TodoCode</a>) · todocodeacademy.com · 273K suscriptores · "Un canal para aprender programación e informática de manera fácil, gratuita y sin complicaciones."</p>
+  </div>
+
+  <h2 class="t-h2">⚙️ Tu primera marca HTML</h2>
+  <p>A la izquierda ves la sintaxis explicada. A la derecha tenés un <strong>Simulador</strong>: escribí o modificá el código y tocá <strong>▶ Ejecutar</strong> para ver el resultado al instante. La tecla <code class="inline">Tab</code> agrega 2 espacios de indentación.</p>
+  <div class="sintaxis">
+    <div>
+      <pre class="code"><span class="cm">&lt;!-- Una etiqueta envuelve al contenido --&gt;</span>
+<span class="tg">&lt;p&gt;</span>Hola, soy un párrafo.<span class="tg">&lt;/p&gt;</span>
+
+<span class="cm">&lt;!-- Apertura + contenido + cierre --&gt;</span>
+<span class="tg">&lt;h1&gt;</span>Soy un título grande<span class="tg">&lt;/h1&gt;</span>
+
+<span class="cm">&lt;!-- Las etiquetas le dan SIGNIFICADO
+     al texto: el navegador las lee
+     y dibuja cada cosa como corresponde --&gt;</span></pre>
+    </div>
+    <div class="sim" data-filename="mi-primera-prueba.html">
+      <div class="sim-label">🧪 Simulador · Probá vos</div>
+      <textarea class="sim-code" aria-label="Editor de código HTML" spellcheck="false">&lt;h1&gt;Mi primera página&lt;/h1&gt;
+&lt;p&gt;Estoy aprendiendo HTML en Ciencias de la Computación.&lt;/p&gt;</textarea>
+      <button class="btn btn-run sim-run">▶ Ejecutar</button>
+      <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+      <div class="sim-preview" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <details class="acordeon">
+    <summary>🎮 Actividades de comprensión — tocá para desplegar</summary>
+    <div class="acordeon-body">
+
+  <div class="actividad orden" data-id="ord1" data-pista="ARPANET fue lo primero de todo, y la Web 2.0 llegó después de la primera página web.">
+    <div class="act-title">🧩 Actividad 1 · Ordenar la historia</div>
+    <p class="act-consigna">Arrastrá las tarjetas para ordenar los hitos de la historia de la web <strong>del más antiguo al más reciente</strong> (el más antiguo arriba). Cuando creas que está listo, tocá Verificar.</p>
+    <div class="orden-pool"></div>
+    <button class="btn btn-check check-orden">✅ Verificar orden</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="actividad dragfill" data-id="df1">
+    <div class="act-title">🎯 Actividad 2 · Cada concepto en su lugar</div>
+    <p class="act-consigna">Arrastrá cada palabra del banco hasta el hueco que le corresponde. ⚠️ Atención: hay <strong>palabras trampa</strong> que no van en ningún hueco.</p>
+    <div class="df-bank">
+      <span class="df-item" draggable="true" data-key="navegador">navegador</span>
+      <span class="df-item" draggable="true" data-key="servidor">servidor</span>
+      <span class="df-item" draggable="true" data-key="html">HTML</span>
+      <span class="df-item" draggable="true" data-key="web">web</span>
+      <span class="df-item" draggable="true" data-key="trampa1">CSS</span>
+      <span class="df-item" draggable="true" data-key="trampa2">JavaScript</span>
+    </div>
+    <div class="df-board">
+      El <span class="df-slot" data-accept="navegador">_____</span> lee el código y lo convierte en la página que ves.<br>
+      Las páginas web se guardan y se entregan desde un <span class="df-slot" data-accept="servidor">_____</span>.<br>
+      <span class="df-slot" data-accept="html">_____</span> es el lenguaje de marcado de la web.<br>
+      La <span class="df-slot" data-accept="web">_____</span> conecta documentos entre sí mediante hipervínculos.
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="actividad blanks" data-id="bl1">
+    <div class="act-title">✍️ Actividad 3 · Completar la definición</div>
+    <p class="act-consigna">Completá los espacios resaltados en amarillo escribiendo la palabra que falta. Después tocá Verificar para recibir tu corrección.</p>
+    <pre class="code">HTML significa HyperText <input class="bl" data-answer="markup" placeholder="_____" aria-label="espacio 1"> Language.
+Es un lenguaje de <input class="bl" data-answer="marcado" placeholder="_____" aria-label="espacio 2"> que usa <input class="bl" data-answer="etiquetas|marcas" placeholder="_____" aria-label="espacio 3">
+para indicarle al <input class="bl" data-answer="navegador|browser" placeholder="_____" aria-label="espacio 4"> qué es cada parte del contenido.</pre>
+    <button class="btn btn-check check-blanks">✅ Verificar</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="actividad">
+    <div class="act-title">❓ Actividad 4 · Múltiple opción</div>
+    <p class="act-consigna">Elegí la opción correcta en cada pregunta. Vas a recibir una explicación inmediata. ⚠️ Una vez que elegís, no podés cambiar la respuesta: ¡pensá antes de tocar!</p>
+    <div class="mcq" data-set="s1"></div>
+  </div>
+
+  <div class="actividad">
+    <div class="act-title">💻 Actividad 5a · Reto Práctico BÁSICO</div>
+    <p class="act-consigna"><strong>Consigna:</strong> abajo tenés una estructura base ya cargada. Tu tarea es completar las dos partes marcadas con comentarios: <strong>(1)</strong> escribir un comentario HTML explicando con tus palabras qué es la web, y <strong>(2)</strong> escribir un párrafo <code class="inline">&lt;p&gt;</code> contando quién inventó la WWW y en qué año. Ejecutá para ver el resultado y descargá tu solución.</p>
+    <div class="sim" data-filename="s1-practica-basica.html">
+      <textarea class="sim-code" aria-label="Editor de código de la práctica básica" spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;¿Qué es la web?&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;La web explicada por mí&lt;/h1&gt;
+
+  &lt;!-- ✏️ 1) Escribí AQUÍ un comentario explicando qué es la web con tus palabras --&gt;
+
+  &lt;!-- ✏️ 2) Escribí AQUÍ un párrafo &lt;p&gt; contando quién inventó la WWW y en qué año --&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+      <button class="btn btn-run sim-run">▶ Ejecutar</button>
+      <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+      <button class="btn btn-dl sim-dl">⬇️ Descargar mi solución como .html</button>
+      <div class="sim-preview" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="actividad">
+    <div class="act-title">🚀 Actividad 5b · Reto Práctico AVANZADO</div>
+    <p class="act-consigna"><strong>¡Ahora el desafío es tuyo!</strong> Investigá (en el video, en la teoría de arriba o en internet) y creá <strong>desde cero</strong> una mini página HTML sobre la historia de la web. El editor está completamente vacío a propósito: vos construís todo. Tu página debe incluir: un título <code class="inline">&lt;h1&gt;</code> con el nombre de tu página, al menos <strong>dos párrafos</strong> <code class="inline">&lt;p&gt;</code> contando hitos de la historia (ARPANET, Tim Berners-Lee, Web 2.0…), y al menos <strong>un comentario</strong> <code class="inline">&lt;!-- --&gt;</code> explicando qué hace tu código.</p>
+    <p class="act-consigna"><strong>Autoevaluación</strong> — marcá lo que cumpliste:</p>
+    <div class="checklist">
+      <label><input type="checkbox"> Mi página tiene un título principal <code class="inline">&lt;h1&gt;</code></label>
+      <label><input type="checkbox"> Escribí al menos dos párrafos con datos históricos reales</label>
+      <label><input type="checkbox"> Incluí al menos un comentario explicando mi código</label>
+      <label><input type="checkbox"> Mi página se ve bien al ejecutarla en el Simulador</label>
+    </div>
+    <div class="sim" data-filename="s1-practica-avanzada.html">
+      <textarea class="sim-code" aria-label="Editor de código de la práctica avanzada" spellcheck="false"></textarea>
+      <button class="btn btn-run sim-run">▶ Ejecutar</button>
+      <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+      <button class="btn btn-dl sim-dl">⬇️ Descargar mi solución como .html</button>
+      <div class="sim-preview" aria-live="polite"></div>
+    </div>
+  </div>
+
+
+    </div>
+  </details>
+</section>
+
+<!-- ============================================================
+     SECCIÓN 2 · 🏗️ Estructura General HTML
+     ============================================================ -->
+<section class="section" id="sec1">
+
+  <h2 class="t-h2">El esqueleto de toda página web</h2>
+  <p>Toda página HTML del mundo —desde la más simple hasta YouTube— comparte el mismo <strong>esqueleto básico</strong>. En esta sección lo vamos a desarmar pieza por pieza, para que entiendas qué hace cada parte y por qué va donde va.</p>
+
+  <h3 class="t-h3" id="t-doctype">📄 <code class="inline">&lt;!DOCTYPE html&gt;</code> — la portada del documento</h3>
+  <p>Es <strong>siempre la primera línea</strong> de todo archivo HTML. No es una etiqueta común: es una <em>declaración</em> que le avisa al navegador "esto es HTML moderno (HTML5), interpretalo con las reglas actuales".</p>
+  <p>Analogía: <em>es como la portada de un documento que dice "esto es HTML moderno"</em>. Si falta, el navegador puede entrar en un "modo antiguo" y dibujar la página con reglas viejas e impredecibles.</p>
+
+  <h3 class="t-h3" id="t-htmltag">🌳 <code class="inline">&lt;html lang="es"&gt;</code> — el elemento raíz</h3>
+  <p>Es la etiqueta que <strong>envuelve todo lo demás</strong>. Por eso se llama "raíz": como en un árbol, de ella nacen todas las ramas. El atributo <code class="inline">lang="es"</code> indica el idioma de la página; ayuda a los lectores de pantalla (accesibilidad) y a los buscadores.</p>
+
+  <h3 class="t-h3" id="t-head">🧠 <code class="inline">&lt;head&gt;</code> — lo que NO se ve</h3>
+  <p>El <code class="inline">&lt;head&gt;</code> contiene los <strong>metadatos</strong>: información <em>sobre</em> la página que el navegador necesita pero que no se dibuja en el cuerpo de la página. Adentro van:</p>
+  <ul class="lista-teoria">
+    <li><code class="inline">&lt;title&gt;</code>: el texto que aparece en la <strong>pestaña del navegador</strong>. Es obligatorio en toda página.</li>
+    <li><code class="inline">&lt;meta charset="UTF-8"&gt;</code>: define la codificación de caracteres. Sin ella, las tildes y la "ñ" pueden verse como símbolos raros (�).</li>
+    <li><code class="inline">&lt;meta name="viewport"&gt;</code>: le dice al navegador cómo adaptar la página a pantallas de celular o tablet.</li>
+  </ul>
+  <div class="tabla-wrap">
+  <table class="tabla">
+    <thead><tr><th>Atributo</th><th>Qué hace</th><th>Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><td><code>lang</code></td><td>Indica el idioma del documento</td><td><code>&lt;html lang="es"&gt;</code></td></tr>
+      <tr><td><code>charset</code></td><td>Define la codificación (tildes, ñ, emojis)</td><td><code>&lt;meta charset="UTF-8"&gt;</code></td></tr>
+      <tr><td><code>name</code> + <code>content</code></td><td>Pares de metadato y su valor</td><td><code>&lt;meta name="viewport" content="width=device-width"&gt;</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 class="t-h3" id="t-body">👀 <code class="inline">&lt;body&gt;</code> — lo que SÍ se ve</h3>
+  <p>El <code class="inline">&lt;body&gt;</code> es donde <strong>vive todo el contenido visible</strong>: textos, imágenes, enlaces, listas, botones. Si <code class="inline">&lt;head&gt;</code> es el cerebro (configura cosas en silencio), <code class="inline">&lt;body&gt;</code> es el cuerpo: lo que todos pueden ver.</p>
+
+  <h3 class="t-h3" id="t-coment">📝 Comentarios <code class="inline">&lt;!-- ... --&gt;</code></h3>
+  <p>Los comentarios son <strong>notas privadas dentro del código</strong>. El navegador los ignora por completo: no se muestran en la página. Analogía: <em>son como notas al margen que solo ve quien escribe el código</em>.</p>
+  <p>Buenas prácticas: usalos para explicar <em>por qué</em> hiciste algo, para marcar el inicio de cada sección, o para dejarte recordatorios. No abuses: si el código es claro, no necesita un comentario en cada línea.</p>
+
+  <h3 class="t-h3">🌲 El árbol del documento (jerarquía)</h3>
+  <p>Las etiquetas se organizan como un <strong>árbol genealógico</strong>: hay elementos <em>padre</em> que contienen elementos <em>hijo</em>. Así se ve la jerarquía mínima de toda página:</p>
+  <div class="tree">
+    &lt;html&gt; <small>← raíz: contiene todo</small>
+    <ul>
+      <li>&lt;head&gt; <small>← metadatos (no visible)</small>
+        <ul>
+          <li>&lt;meta charset="UTF-8"&gt;</li>
+          <li>&lt;title&gt; <small>← texto de la pestaña</small></li>
+        </ul>
+      </li>
+      <li>&lt;body&gt; <small>← contenido visible</small>
+        <ul>
+          <li>&lt;h1&gt;, &lt;p&gt;, &lt;img&gt;… <small>← lo que ves</small></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <p class="code-titulo">Ejemplo 1 · Estructura mínima completa, línea por línea:</p>
+  <pre class="code"><span class="tg">&lt;!DOCTYPE html&gt;</span>                  <span class="cm">&lt;!-- 1) Declara: "soy HTML5" --&gt;</span>
+<span class="tg">&lt;html</span> <span class="at">lang</span>=<span class="vl">"es"</span><span class="tg">&gt;</span>                  <span class="cm">&lt;!-- 2) Raíz: envuelve todo, idioma español --&gt;</span>
+  <span class="tg">&lt;head&gt;</span>                          <span class="cm">&lt;!-- 3) Metadatos: lo que NO se ve --&gt;</span>
+    <span class="tg">&lt;meta</span> <span class="at">charset</span>=<span class="vl">"UTF-8"</span><span class="tg">&gt;</span>      <span class="cm">&lt;!-- 4) Tildes y ñ funcionan --&gt;</span>
+    <span class="tg">&lt;title&gt;</span>Mi página<span class="tg">&lt;/title&gt;</span>     <span class="cm">&lt;!-- 5) Texto de la pestaña --&gt;</span>
+  <span class="tg">&lt;/head&gt;</span>
+  <span class="tg">&lt;body&gt;</span>                          <span class="cm">&lt;!-- 6) Contenido visible --&gt;</span>
+    <span class="tg">&lt;h1&gt;</span>¡Hola mundo!<span class="tg">&lt;/h1&gt;</span>
+  <span class="tg">&lt;/body&gt;</span>
+<span class="tg">&lt;/html&gt;</span></pre>
+
+  <p class="code-titulo">Ejemplo 2 · Comentarios bien usados para organizar:</p>
+  <pre class="code"><span class="tg">&lt;body&gt;</span>
+  <span class="cm">&lt;!-- ===== Sección: presentación ===== --&gt;</span>
+  <span class="tg">&lt;h1&gt;</span>Sobre mí<span class="tg">&lt;/h1&gt;</span>
+
+  <span class="cm">&lt;!-- ===== Sección: hobbies ===== --&gt;</span>
+  <span class="tg">&lt;h2&gt;</span>Mis hobbies<span class="tg">&lt;/h2&gt;</span>
+<span class="tg">&lt;/body&gt;</span></pre>
+
+  <p class="code-titulo">Ejemplo 3 · ¿Qué pasa con el <code class="inline">&lt;title&gt;</code>? (no se ve en el cuerpo):</p>
+  <pre class="code"><span class="tg">&lt;head&gt;</span>
+  <span class="tg">&lt;title&gt;</span>Liceo 5 · Tareas<span class="tg">&lt;/title&gt;</span>  <span class="cm">&lt;!-- Aparece en la PESTAÑA, no en la página --&gt;</span>
+<span class="tg">&lt;/head&gt;</span></pre>
+
+  <div class="tip"><strong>💡 Truco mental:</strong> HEAD = lo que la página <em>piensa</em> (configuración invisible). BODY = lo que la página <em>muestra</em> (todo lo visible). Si algo debería verse y no aparece… revisá que no lo hayas puesto en el <code class="inline">&lt;head&gt;</code> por error.</div>
+
+  <h2 class="t-h2">🎬 Video de referencia</h2>
+  <div class="video-wrap">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/f62qV4fdIsI?si=BObi_VzPGgWTOCmo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <p class="video-credit">📺 Video por TodoCode (<a href="https://todocodeacademy.com" target="_blank" rel="noopener noreferrer">@TodoCode</a>) · todocodeacademy.com · 273K suscriptores · "Un canal para aprender programación e informática de manera fácil, gratuita y sin complicaciones."</p>
+  </div>
+
+  <h2 class="t-h2">⚙️ El esqueleto en acción</h2>
+  <div class="sintaxis">
+    <div>
+      <pre class="code"><span class="tg">&lt;!DOCTYPE html&gt;</span>
+<span class="tg">&lt;html</span> <span class="at">lang</span>=<span class="vl">"es"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;head&gt;</span>
+    <span class="tg">&lt;meta</span> <span class="at">charset</span>=<span class="vl">"UTF-8"</span><span class="tg">&gt;</span>
+    <span class="tg">&lt;title&gt;</span>Pestaña<span class="tg">&lt;/title&gt;</span>
+  <span class="tg">&lt;/head&gt;</span>
+  <span class="tg">&lt;body&gt;</span>
+    <span class="cm">&lt;!-- contenido visible --&gt;</span>
+    <span class="tg">&lt;h1&gt;</span>Título<span class="tg">&lt;/h1&gt;</span>
+    <span class="tg">&lt;p&gt;</span>Texto…<span class="tg">&lt;/p&gt;</span>
+  <span class="tg">&lt;/body&gt;</span>
+<span class="tg">&lt;/html&gt;</span></pre>
+    </div>
+    <div class="sim" data-filename="estructura-prueba.html">
+      <div class="sim-label">🧪 Simulador · Modificá el esqueleto</div>
+      <textarea class="sim-code" aria-label="Editor de código HTML" spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Probando la estructura&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Probá cambiar este contenido --&gt;
+  &lt;h1&gt;¡Funciona!&lt;/h1&gt;
+  &lt;p&gt;Este texto está dentro del body.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+      <button class="btn btn-run sim-run">▶ Ejecutar</button>
+      <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+      <div class="sim-preview" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <details class="acordeon">
+    <summary>🎮 Actividades de comprensión — tocá para desplegar</summary>
+    <div class="acordeon-body">
+
+  <div class="actividad orden" data-id="ord2" data-pista="el DOCTYPE va siempre primero, y </html> es lo último que se cierra.">
+    <div class="act-title">🧩 Actividad 1 · Armá el esqueleto</div>
+    <p class="act-consigna">Arrastrá las líneas para dejar la estructura HTML en el orden correcto, de arriba hacia abajo.</p>
+    <div class="orden-pool"></div>
+    <button class="btn btn-check check-orden">✅ Verificar orden</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="actividad dragfill" data-id="df2">
+    <div class="act-title">🎯 Actividad 2 · Completá la estructura</div>
+    <p class="act-consigna">Arrastrá cada etiqueta del banco al hueco correcto del esqueleto. ⚠️ Hay <strong>etiquetas trampa</strong> que no van en ningún lugar.</p>
+    <div class="df-bank">
+      <span class="df-item" draggable="true" data-key="doctype">DOCTYPE</span>
+      <span class="df-item" draggable="true" data-key="head">head</span>
+      <span class="df-item" draggable="true" data-key="title">title</span>
+      <span class="df-item" draggable="true" data-key="body">body</span>
+      <span class="df-item" draggable="true" data-key="trampa1">div</span>
+      <span class="df-item" draggable="true" data-key="trampa2">span</span>
+    </div>
+    <div class="df-board">
+      &lt;!<span class="df-slot" data-accept="doctype">_____</span> html&gt;<br>
+      &lt;html lang="es"&gt;<br>
+      &nbsp;&nbsp;&lt;<span class="df-slot" data-accept="head">_____</span>&gt;<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="df-slot" data-accept="title">_____</span>&gt;Mi página&lt;/...&gt;<br>
+      &nbsp;&nbsp;&lt;/head&gt;<br>
+      &nbsp;&nbsp;&lt;<span class="df-slot" data-accept="body">_____</span>&gt; … contenido visible … &lt;/...&gt;<br>
+      &lt;/html&gt;
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="actividad blanks" data-id="bl2">
+    <div class="act-title">✍️ Actividad 3 · Completar el código</div>
+    <p class="act-consigna">Escribí lo que falta en cada espacio amarillo para que la estructura quede completa y válida.</p>
+    <pre class="code">&lt;!DOCTYPE <input class="bl" data-answer="html" placeholder="_____" aria-label="espacio 1">&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="<input class="bl" data-answer="utf-8" placeholder="_____" aria-label="espacio 2">"&gt;
+  &lt;<input class="bl" data-answer="title" placeholder="_____" aria-label="espacio 3">&gt;Mi primera página&lt;/title&gt;
+&lt;/head&gt;
+&lt;<input class="bl" data-answer="body" placeholder="_____" aria-label="espacio 4">&gt;
+  &lt;!-- contenido visible --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+    <button class="btn btn-check check-blanks">✅ Verificar</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="actividad">
+    <div class="act-title">❓ Actividad 4 · Múltiple opción</div>
+    <p class="act-consigna">Cinco preguntas para comprobar si entendiste el esqueleto. Elegí con cuidado: no se puede cambiar la respuesta.</p>
+    <div class="mcq" data-set="s2"></div>
+  </div>
+
+  <div class="actividad">
+    <div class="act-title">💻 Actividad 5a · Reto Práctico BÁSICO</div>
+    <p class="act-consigna"><strong>Consigna:</strong> la estructura ya está armada, pero le faltan tres cosas marcadas con comentarios: <strong>(1)</strong> un título de pestaña dentro de <code class="inline">&lt;title&gt;</code>, <strong>(2)</strong> un comentario que indique dónde empieza el contenido, y <strong>(3)</strong> un <code class="inline">&lt;h1&gt;</code> con el nombre de tu liceo. Completá, ejecutá y descargá.</p>
+    <div class="sim" data-filename="s2-practica-basica.html">
+      <textarea class="sim-code" aria-label="Editor de código de la práctica básica" spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;&lt;!-- ✏️ 1) Escribí aquí el título de la pestaña --&gt;&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- ✏️ 2) Reemplazá este comentario por uno tuyo que diga dónde empieza el contenido --&gt;
+
+  &lt;!-- ✏️ 3) Escribí aquí un &lt;h1&gt; con el nombre de tu liceo --&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+      <button class="btn btn-run sim-run">▶ Ejecutar</button>
+      <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+      <button class="btn btn-dl sim-dl">⬇️ Descargar mi solución como .html</button>
+      <div class="sim-preview" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="actividad">
+    <div class="act-title">🚀 Actividad 5b · Reto Práctico AVANZADO</div>
+    <p class="act-consigna"><strong>¡Desafío total!</strong> Creá <strong>desde cero</strong> la estructura HTML completa de una página sobre un tema que te guste (música, deporte, videojuegos…). Debe tener: <code class="inline">&lt;!DOCTYPE html&gt;</code>, <code class="inline">&lt;html lang="es"&gt;</code>, un <code class="inline">&lt;head&gt;</code> con <code class="inline">&lt;meta charset&gt;</code> y <code class="inline">&lt;title&gt;</code>, y un <code class="inline">&lt;body&gt;</code> dividido en <strong>al menos 3 secciones</strong>, cada una marcada con su propio comentario (ej: <code class="inline">&lt;!-- Sección: introducción --&gt;</code>) y un poco de contenido.</p>
+    <p class="act-consigna"><strong>Autoevaluación</strong> — marcá lo que cumpliste:</p>
+    <div class="checklist">
+      <label><input type="checkbox"> Mi código empieza con <code class="inline">&lt;!DOCTYPE html&gt;</code></label>
+      <label><input type="checkbox"> El <code class="inline">&lt;head&gt;</code> tiene charset y un título de pestaña</label>
+      <label><input type="checkbox"> Mi <code class="inline">&lt;body&gt;</code> tiene 3 secciones, cada una con su comentario</label>
+      <label><input type="checkbox"> Todas las etiquetas que abrí están cerradas</label>
+      <label><input type="checkbox"> Mi página se ve bien al ejecutarla en el Simulador</label>
+    </div>
+    <div class="sim" data-filename="s2-practica-avanzada.html">
+      <textarea class="sim-code" aria-label="Editor de código de la práctica avanzada" spellcheck="false"></textarea>
+      <button class="btn btn-run sim-run">▶ Ejecutar</button>
+      <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+      <button class="btn btn-dl sim-dl">⬇️ Descargar mi solución como .html</button>
+      <div class="sim-preview" aria-live="polite"></div>
+    </div>
+  </div>
+
+
+    </div>
+  </details>
+</section>
+
+<!-- ============================================================
+     SECCIÓN 3 · 📝 Encabezados, Párrafos, Listas & Comentarios
+     ============================================================ -->
+<section class="section" id="sec2">
+
+  <h2 class="t-h2">Dándole forma al texto</h2>
+  <p>Ya sabés armar el esqueleto. Ahora vamos a llenarlo de contenido <strong>bien organizado</strong>: títulos, párrafos, separadores y listas. Estas etiquetas son las que más vas a usar en toda tu vida como creador o creadora web.</p>
+
+  <h3 class="t-h3" id="t-h">🔠 Encabezados <code class="inline">&lt;h1&gt;</code> a <code class="inline">&lt;h6&gt;</code></h3>
+  <p>Los encabezados marcan los <strong>títulos y subtítulos</strong> de tu página. Analogía: <em>son como los títulos y subtítulos de un libro</em>: el título del libro (<code class="inline">&lt;h1&gt;</code>), los capítulos (<code class="inline">&lt;h2&gt;</code>), las partes de cada capítulo (<code class="inline">&lt;h3&gt;</code>)… y así hasta <code class="inline">&lt;h6&gt;</code>.</p>
+  <p>Importante: la jerarquía es <strong>semántica</strong>, no decorativa. No elegimos <code class="inline">&lt;h3&gt;</code> "porque se ve más chico", sino porque ese contenido <em>es</em> un sub-subtítulo. Regla de oro: <strong>un solo <code class="inline">&lt;h1&gt;</code> por página</strong> y nunca saltearse niveles (de h1 directo a h4 ❌).</p>
+  <p class="code-titulo">Así se ven los 6 niveles (tamaño decreciente):</p>
+  <div style="background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 12px; padding: 16px; margin: 12px 0;">
+    <div style="font-size:2rem;   font-weight:700;">h1 · Título principal</div>
+    <div style="font-size:1.6rem; font-weight:700;">h2 · Sección grande</div>
+    <div style="font-size:1.3rem; font-weight:700;">h3 · Subsección</div>
+    <div style="font-size:1.1rem; font-weight:700;">h4 · Detalle</div>
+    <div style="font-size:0.95rem;font-weight:700;">h5 · Nota menor</div>
+    <div style="font-size:0.8rem; font-weight:700;">h6 · El más pequeño</div>
+  </div>
+
+  <h3 class="t-h3" id="t-p">📄 Párrafos <code class="inline">&lt;p&gt;</code></h3>
+  <p>Un párrafo es un <strong>bloque de texto con una idea</strong>. El navegador agrega automáticamente espacio antes y después de cada <code class="inline">&lt;p&gt;</code>, separándolo visualmente. Cada idea nueva → un <code class="inline">&lt;p&gt;</code> nuevo.</p>
+  <div class="tip"><strong>⚠️ Error común:</strong> usar <code class="inline">&lt;br&gt;</code> repetidos para separar párrafos. Está mal: <code class="inline">&lt;br&gt;</code> es un salto de línea, no un separador de ideas. Si son ideas distintas, usá dos <code class="inline">&lt;p&gt;</code>. El navegador (y los lectores de pantalla) entienden mejor tu contenido.</div>
+
+  <h3 class="t-h3" id="t-br">↩️ <code class="inline">&lt;br&gt;</code> y <code class="inline">&lt;hr&gt;</code> — etiquetas vacías</h3>
+  <p><code class="inline">&lt;br&gt;</code> produce un <strong>salto de línea</strong> dentro del mismo párrafo. Es una <strong>etiqueta vacía</strong> (void element): no tiene contenido adentro y <strong>no se cierra</strong>. ¿Cuándo usarla bien? En direcciones, poemas o letras de canciones, donde el corte de línea es parte del contenido.</p>
+  <p id="t-hr"><code class="inline">&lt;hr&gt;</code> dibuja una <strong>línea horizontal</strong>: un separador temático entre partes del contenido. También es vacía y tampoco se cierra.</p>
+
+  <h3 class="t-h3" id="t-ul">📋 Lista desordenada <code class="inline">&lt;ul&gt;</code></h3>
+  <p><code class="inline">&lt;ul&gt;</code> (<em>unordered list</em>) agrupa elementos donde <strong>el orden no importa</strong>: ingredientes, hobbies, útiles escolares. Cada elemento va dentro de un <code class="inline">&lt;li&gt;</code> (<em>list item</em>). Por defecto se ven con viñetas (puntos).</p>
+
+  <h3 class="t-h3" id="t-ol">🔢 Lista ordenada <code class="inline">&lt;ol&gt;</code></h3>
+  <p><code class="inline">&lt;ol&gt;</code> (<em>ordered list</em>) se usa cuando <strong>el orden importa</strong>: pasos de una receta, instrucciones, un ranking. Los ítems se numeran automáticamente.</p>
+  <div class="tabla-wrap">
+  <table class="tabla">
+    <thead><tr><th>Atributo</th><th>Qué hace</th><th>Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><td><code>type</code></td><td>Cambia el tipo de numeración: 1, A, a, I, i</td><td><code>&lt;ol type="A"&gt;</code> → A, B, C…</td></tr>
+      <tr><td><code>start</code></td><td>Define desde qué número empieza</td><td><code>&lt;ol start="5"&gt;</code> → 5, 6, 7…</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 class="t-h3" id="t-li">🪆 Listas anidadas</h3>
+  <p>Podés poner una lista <em>dentro</em> de otra: una <code class="inline">&lt;ul&gt;</code> adentro de un <code class="inline">&lt;li&gt;</code>. Así se crean sub-niveles, como un índice con sub-puntos.</p>
+
+  <p class="code-titulo">Ejemplo 1 · Encabezados y párrafos bien jerarquizados:</p>
+  <pre class="code"><span class="tg">&lt;h1&gt;</span>Mi banda favorita<span class="tg">&lt;/h1&gt;</span>          <span class="cm">&lt;!-- Único h1 de la página --&gt;</span>
+<span class="tg">&lt;p&gt;</span>Los descubrí el año pasado.<span class="tg">&lt;/p&gt;</span>
+<span class="tg">&lt;h2&gt;</span>Sus mejores canciones<span class="tg">&lt;/h2&gt;</span>      <span class="cm">&lt;!-- Subtítulo: nivel 2 --&gt;</span>
+<span class="tg">&lt;p&gt;</span>Acá va mi top personal.<span class="tg">&lt;/p&gt;</span></pre>
+
+  <p class="code-titulo">Ejemplo 2 · <code class="inline">&lt;br&gt;</code> y <code class="inline">&lt;hr&gt;</code> usados correctamente:</p>
+  <pre class="code"><span class="tg">&lt;p&gt;</span>Liceo N° 5<span class="tg">&lt;br&gt;</span>              <span class="cm">&lt;!-- salto de línea: misma idea --&gt;</span>
+Av. Italia 1234<span class="tg">&lt;br&gt;</span>
+Montevideo, Uruguay<span class="tg">&lt;/p&gt;</span>
+
+<span class="tg">&lt;hr&gt;</span>                          <span class="cm">&lt;!-- separador temático: cambia el tema --&gt;</span>
+
+<span class="tg">&lt;p&gt;</span>Otro tema totalmente distinto.<span class="tg">&lt;/p&gt;</span></pre>
+
+  <p class="code-titulo">Ejemplo 3 · Lista anidada (una lista dentro de un ítem):</p>
+  <pre class="code"><span class="tg">&lt;ul&gt;</span>
+  <span class="tg">&lt;li&gt;</span>Deportes
+    <span class="tg">&lt;ul&gt;</span>                       <span class="cm">&lt;!-- sub-lista DENTRO del &lt;li&gt; --&gt;</span>
+      <span class="tg">&lt;li&gt;</span>Fútbol<span class="tg">&lt;/li&gt;</span>
+      <span class="tg">&lt;li&gt;</span>Básquetbol<span class="tg">&lt;/li&gt;</span>
+    <span class="tg">&lt;/ul&gt;</span>
+  <span class="tg">&lt;/li&gt;</span>
+  <span class="tg">&lt;li&gt;</span>Música<span class="tg">&lt;/li&gt;</span>
+<span class="tg">&lt;/ul&gt;</span></pre>
+
+  <div class="tip"><strong>💡 Buenas prácticas:</strong> las listas son para <em>listar</em>, no para empujar texto hacia la derecha (indentar). Si tu contenido no es una colección de elementos, no lo metas en una lista. La semántica correcta hace que tu página sea más accesible y más fácil de mantener. Y recordá: los comentarios <code class="inline">&lt;!-- --&gt;</code> son tus aliados para organizar secciones.</div>
+
+  <h2 class="t-h2">🎬 Videos de referencia</h2>
+  <div class="video-wrap">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/VAIn-cUSUHg?si=xm-m1O_qxAtUiRIF" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <p class="video-credit">📺 Video 1 · Encabezados y párrafos · por TodoCode (<a href="https://todocodeacademy.com" target="_blank" rel="noopener noreferrer">@TodoCode</a>) · todocodeacademy.com · 273K suscriptores · "Un canal para aprender programación e informática de manera fácil, gratuita y sin complicaciones."</p>
+  </div>
+  <hr class="video-sep">
+  <div class="video-wrap">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/YtlC2fhpqpU?si=WJeyAJjZ0lQ4AXy5" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <p class="video-credit">📺 Video 2 · Listas en HTML · por TodoCode (<a href="https://todocodeacademy.com" target="_blank" rel="noopener noreferrer">@TodoCode</a>) · todocodeacademy.com · 273K suscriptores · "Un canal para aprender programación e informática de manera fácil, gratuita y sin complicaciones."</p>
+  </div>
+
+  <h2 class="t-h2">⚙️ Texto con estructura</h2>
+  <div class="sintaxis">
+    <div>
+      <pre class="code"><span class="tg">&lt;h1&gt;</span>Título principal<span class="tg">&lt;/h1&gt;</span>
+<span class="tg">&lt;p&gt;</span>Un párrafo con una idea.<span class="tg">&lt;/p&gt;</span>
+
+<span class="tg">&lt;h2&gt;</span>Mis útiles<span class="tg">&lt;/h2&gt;</span>
+<span class="tg">&lt;ul&gt;</span>                  <span class="cm">&lt;!-- sin orden --&gt;</span>
+  <span class="tg">&lt;li&gt;</span>Cuaderno<span class="tg">&lt;/li&gt;</span>
+  <span class="tg">&lt;li&gt;</span>Lápiz<span class="tg">&lt;/li&gt;</span>
+<span class="tg">&lt;/ul&gt;</span>
+
+<span class="tg">&lt;ol</span> <span class="at">type</span>=<span class="vl">"1"</span> <span class="at">start</span>=<span class="vl">"1"</span><span class="tg">&gt;</span>  <span class="cm">&lt;!-- con orden --&gt;</span>
+  <span class="tg">&lt;li&gt;</span>Primer paso<span class="tg">&lt;/li&gt;</span>
+  <span class="tg">&lt;li&gt;</span>Segundo paso<span class="tg">&lt;/li&gt;</span>
+<span class="tg">&lt;/ol&gt;</span>
+<span class="tg">&lt;hr&gt;</span>  <span class="cm">&lt;!-- separador, sin cierre --&gt;</span></pre>
+    </div>
+    <div class="sim" data-filename="texto-listas-prueba.html">
+      <div class="sim-label">🧪 Simulador · Jugá con listas y títulos</div>
+      <textarea class="sim-code" aria-label="Editor de código HTML" spellcheck="false">&lt;h1&gt;Receta de torta fritas&lt;/h1&gt;
+&lt;h2&gt;Ingredientes&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;Harina&lt;/li&gt;
+  &lt;li&gt;Agua&lt;/li&gt;
+  &lt;li&gt;Sal&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2&gt;Pasos&lt;/h2&gt;
+&lt;ol&gt;
+  &lt;li&gt;Mezclar todo&lt;/li&gt;
+  &lt;li&gt;Amasar&lt;/li&gt;
+  &lt;li&gt;Freír&lt;/li&gt;
+&lt;/ol&gt;</textarea>
+      <button class="btn btn-run sim-run">▶ Ejecutar</button>
+      <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+      <div class="sim-preview" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <details class="acordeon">
+    <summary>🎮 Actividades de comprensión — tocá para desplegar</summary>
+    <div class="acordeon-body">
+
+  <div class="actividad orden" data-id="ord3" data-pista="h1 es el más importante (más grande) y h6 el menos importante.">
+    <div class="act-title">🧩 Actividad 1 · Jerarquía de encabezados</div>
+    <p class="act-consigna">Arrastrá los encabezados para ordenarlos <strong>de mayor a menor jerarquía</strong> (el más importante arriba).</p>
+    <div class="orden-pool"></div>
+    <button class="btn btn-check check-orden">✅ Verificar orden</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="actividad dragfill" data-id="df3">
+    <div class="act-title">🎯 Actividad 2 · ¿Qué etiqueta corresponde?</div>
+    <p class="act-consigna">Para cada situación, arrastrá la etiqueta correcta desde el banco. ⚠️ Cuidado con las etiquetas trampa.</p>
+    <div class="df-bank">
+      <span class="df-item" draggable="true" data-key="ol">&lt;ol&gt;</span>
+      <span class="df-item" draggable="true" data-key="ul">&lt;ul&gt;</span>
+      <span class="df-item" draggable="true" data-key="li">&lt;li&gt;</span>
+      <span class="df-item" draggable="true" data-key="hr">&lt;hr&gt;</span>
+      <span class="df-item" draggable="true" data-key="br">&lt;br&gt;</span>
+      <span class="df-item" draggable="true" data-key="trampa1">&lt;p&gt;</span>
+      <span class="df-item" draggable="true" data-key="trampa2">&lt;table&gt;</span>
+    </div>
+    <div class="df-board">
+      Pasos de una receta (el orden importa) → <span class="df-slot" data-accept="ol">_____</span><br>
+      Lista de ingredientes (sin orden) → <span class="df-slot" data-accept="ul">_____</span><br>
+      Cada elemento dentro de una lista → <span class="df-slot" data-accept="li">_____</span><br>
+      Separador temático (línea horizontal) → <span class="df-slot" data-accept="hr">_____</span><br>
+      Salto de línea en un poema → <span class="df-slot" data-accept="br">_____</span>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="actividad blanks" data-id="bl3">
+    <div class="act-title">✍️ Actividad 3 · Completar la lista</div>
+    <p class="act-consigna">Completá las etiquetas que faltan (sin escribir los signos &lt; &gt;, solo el nombre de la etiqueta).</p>
+    <pre class="code">&lt;h2&gt;Mis útiles escolares&lt;/h2&gt;
+&lt;<input class="bl" data-answer="ul" placeholder="_____" aria-label="espacio 1">&gt;
+  &lt;<input class="bl" data-answer="li" placeholder="_____" aria-label="espacio 2">&gt;Cuaderno&lt;/li&gt;
+  &lt;li&gt;Lápiz&lt;/<input class="bl" data-answer="li" placeholder="_____" aria-label="espacio 3">&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Cómo forrar un cuaderno&lt;/h2&gt;
+&lt;<input class="bl" data-answer="ol" placeholder="_____" aria-label="espacio 4"> type="1"&gt;
+  &lt;li&gt;Cortar el papel&lt;/li&gt;
+  &lt;li&gt;Pegar con cinta&lt;/li&gt;
+&lt;/ol&gt;</pre>
+    <button class="btn btn-check check-blanks">✅ Verificar</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="actividad">
+    <div class="act-title">❓ Actividad 4 · Múltiple opción</div>
+    <p class="act-consigna">Demostrá lo que entendiste sobre encabezados, párrafos y listas.</p>
+    <div class="mcq" data-set="s3"></div>
+  </div>
+
+  <div class="actividad">
+    <div class="act-title">💻 Actividad 5a · Reto Práctico BÁSICO</div>
+    <p class="act-consigna"><strong>Consigna:</strong> esta página de útiles escolares está incompleta. Seguí los comentarios: <strong>(1)</strong> agregá un subtítulo <code class="inline">&lt;h2&gt;</code> que diga "Lista de materiales", <strong>(2)</strong> completá la lista con 2 ítems más, y <strong>(3)</strong> agregá un <code class="inline">&lt;hr&gt;</code> y un párrafo final de cierre.</p>
+    <div class="sim" data-filename="s3-practica-basica.html">
+      <textarea class="sim-code" aria-label="Editor de código de la práctica básica" spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Mis útiles&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Materiales para este año&lt;/h1&gt;
+
+  &lt;!-- ✏️ 1) Agregá aquí un &lt;h2&gt; que diga "Lista de materiales" --&gt;
+
+  &lt;ul&gt;
+    &lt;li&gt;Cuaderno de 96 hojas&lt;/li&gt;
+    &lt;!-- ✏️ 2) Agregá aquí DOS ítems &lt;li&gt; más --&gt;
+
+  &lt;/ul&gt;
+
+  &lt;!-- ✏️ 3) Agregá aquí un &lt;hr&gt; y un párrafo &lt;p&gt; de cierre --&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+      <button class="btn btn-run sim-run">▶ Ejecutar</button>
+      <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+      <button class="btn btn-dl sim-dl">⬇️ Descargar mi solución como .html</button>
+      <div class="sim-preview" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="actividad">
+    <div class="act-title">🚀 Actividad 5b · Reto Práctico AVANZADO</div>
+    <p class="act-consigna"><strong>¡Tu carta de presentación digital!</strong> Creá <strong>desde cero</strong> una página de presentación personal. Debe incluir: estructura HTML completa, un <code class="inline">&lt;h1&gt;</code> con tu nombre, al menos dos <code class="inline">&lt;h2&gt;</code> organizando secciones ("Sobre mí", "Mis gustos"…), dos párrafos, una <code class="inline">&lt;ul&gt;</code> con tus hobbies, una <code class="inline">&lt;ol&gt;</code> con tu top 3 de algo (canciones, comidas, juegos), un <code class="inline">&lt;hr&gt;</code> separando secciones y comentarios organizando el código.</p>
+    <p class="act-consigna"><strong>Autoevaluación</strong> — marcá lo que cumpliste:</p>
+    <div class="checklist">
+      <label><input type="checkbox"> Usé un solo <code class="inline">&lt;h1&gt;</code> y al menos dos <code class="inline">&lt;h2&gt;</code></label>
+      <label><input type="checkbox"> Tengo una lista desordenada y una ordenada, cada una con 3+ ítems</label>
+      <label><input type="checkbox"> Usé <code class="inline">&lt;hr&gt;</code> como separador temático (no decorativo)</label>
+      <label><input type="checkbox"> Agregué comentarios que organizan las secciones</label>
+      <label><input type="checkbox"> Mi página se ve clara y ordenada en el Simulador</label>
+    </div>
+    <div class="sim" data-filename="s3-practica-avanzada.html">
+      <textarea class="sim-code" aria-label="Editor de código de la práctica avanzada" spellcheck="false"></textarea>
+      <button class="btn btn-run sim-run">▶ Ejecutar</button>
+      <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+      <button class="btn btn-dl sim-dl">⬇️ Descargar mi solución como .html</button>
+      <div class="sim-preview" aria-live="polite"></div>
+    </div>
+  </div>
+
+
+    </div>
+  </details>
+</section>
+
+<!-- ============ SECCIÓN 4: ENLACES ============ -->
+<section class="section" id="sec3">
+  <h2 class="t-h2">🔗 Enlaces: las puertas de la web</h2>
+
+  <h3 class="t-h3" id="t-a">La etiqueta &lt;a&gt; · el hipervínculo</h3>
+  <p>Si la web fuera una ciudad gigante, los <strong>enlaces</strong> serían las puertas que conectan un edificio con otro. Sin enlaces no existiría "navegar": cada página estaría aislada. La etiqueta que crea enlaces es <code class="inline">&lt;a&gt;</code>, que viene de <strong>anchor</strong> ("ancla" en inglés), porque "ancla" un texto a otro destino.</p>
+  <div class="tip">💡 <strong>Idea clave:</strong> la "HiperText" de HTML se refiere justamente a esto: texto con enlaces que te llevan a otros textos. ¡Los enlaces son el corazón de la web!</div>
+
+  <h3 class="t-h3" id="t-href">El atributo href · ¿a dónde vamos?</h3>
+  <p>Un <code class="inline">&lt;a&gt;</code> sin destino no sirve de nada. El atributo <code class="inline">href</code> (<em>hypertext reference</em>) indica <strong>a dónde lleva</strong> el enlace. Puede apuntar a:</p>
+  <ul class="t-list">
+    <li><strong>Un sitio externo:</strong> una URL completa, como <code class="inline">href="https://www.ceibal.edu.uy"</code>. A esto se le llama <strong>URL absoluta</strong>: tiene la dirección entera, con https:// incluido.</li>
+    <li><strong>Otra página de tu propio sitio:</strong> solo el nombre del archivo, como <code class="inline">href="contacto.html"</code>. Es una <strong>URL relativa</strong>: relativa a dónde está tu página.</li>
+    <li><strong>Un lugar dentro de la misma página:</strong> un ancla interna, como <code class="inline">href="#glosario"</code>. ¡De esto hablamos más abajo!</li>
+  </ul>
+  <pre class="code"><span class="cm">&lt;!-- Ejemplo 1: enlace externo (URL absoluta) --&gt;</span>
+<span class="tg">&lt;a</span> <span class="at">href</span>=<span class="vl">"https://www.ceibal.edu.uy"</span><span class="tg">&gt;</span>Visitá el sitio de Ceibal<span class="tg">&lt;/a&gt;</span></pre>
+
+  <h3 class="t-h3" id="t-target">target="_blank" · abrir en nueva pestaña</h3>
+  <p>Por defecto, un enlace reemplaza la página actual. Si querés que el destino se abra <strong>en una pestaña nueva</strong> (por ejemplo, para que el lector no pierda tu página), agregá <code class="inline">target="_blank"</code>.</p>
+  <p>Cuando uses <code class="inline">target="_blank"</code>, agregá también <code class="inline">rel="noopener noreferrer"</code>. Es una medida de <strong>seguridad</strong>: evita que la página nueva pueda "espiar" o manipular la pestaña original.</p>
+  <pre class="code"><span class="cm">&lt;!-- Ejemplo 2: enlace que abre en pestaña nueva, con seguridad --&gt;</span>
+<span class="tg">&lt;a</span> <span class="at">href</span>=<span class="vl">"https://todocodeacademy.com"</span> <span class="at">target</span>=<span class="vl">"_blank"</span> <span class="at">rel</span>=<span class="vl">"noopener noreferrer"</span><span class="tg">&gt;</span>Canal TodoCode<span class="tg">&lt;/a&gt;</span></pre>
+
+  <h3 class="t-h3" id="t-ancla">Anclas internas · saltar dentro de la misma página</h3>
+  <p>En páginas largas podés crear "atajos" internos. Funciona en dos pasos:</p>
+  <ul class="t-list">
+    <li><strong>Paso 1:</strong> marcá el destino con un <code class="inline">id</code> único. Ej: <code class="inline">&lt;h2 id="contacto"&gt;Contacto&lt;/h2&gt;</code></li>
+    <li><strong>Paso 2:</strong> creá el enlace con <code class="inline">href="#contacto"</code> (el numeral <code class="inline">#</code> + el id).</li>
+  </ul>
+  <pre class="code"><span class="cm">&lt;!-- Ejemplo 3: ancla interna --&gt;</span>
+<span class="tg">&lt;a</span> <span class="at">href</span>=<span class="vl">"#contacto"</span><span class="tg">&gt;</span>Ir a la sección Contacto<span class="tg">&lt;/a&gt;</span>
+
+<span class="cm">&lt;!-- ...mucho contenido después... --&gt;</span>
+<span class="tg">&lt;h2</span> <span class="at">id</span>=<span class="vl">"contacto"</span><span class="tg">&gt;</span>Contacto<span class="tg">&lt;/h2&gt;</span></pre>
+
+  <h3 class="t-h3">Buenas prácticas con enlaces</h3>
+  <ul class="t-list">
+    <li><strong>Texto descriptivo:</strong> el texto del enlace debe decir a dónde lleva. ❌ "clic aquí" · ✅ "Descargá la guía de estudio".</li>
+    <li><strong>&lt;a&gt; sin href:</strong> un enlace sin <code class="inline">href</code> queda desactivado (no se puede hacer clic). Se usa a veces como marcador temporal mientras se construye un sitio.</li>
+  </ul>
+
+  <div class="tabla-wrap"><table class="tabla">
+    <thead><tr><th>Atributo</th><th>Qué hace</th><th>Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><td><code class="inline">href</code></td><td>Define el destino del enlace</td><td><code class="inline">href="https://ceibal.edu.uy"</code></td></tr>
+      <tr><td><code class="inline">target</code></td><td>Dónde se abre el destino (<code class="inline">_blank</code> = pestaña nueva)</td><td><code class="inline">target="_blank"</code></td></tr>
+      <tr><td><code class="inline">rel</code></td><td>Relación con el destino; con _blank usar por seguridad</td><td><code class="inline">rel="noopener noreferrer"</code></td></tr>
+      <tr><td><code class="inline">id</code> (en el destino)</td><td>Marca un punto de la página para anclas internas</td><td><code class="inline">&lt;h2 id="inicio"&gt;</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <!-- BLOQUE 2: VIDEO -->
+  <div class="video-wrap">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/bVkvzaGAinY?si=FrAHZMPXcWwBH6aM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <p class="video-credit">📺 Video por <a href="https://www.youtube.com/@TodoCode" target="_blank" rel="noopener noreferrer">TodoCode (@TodoCode)</a> · <a href="https://todocodeacademy.com" target="_blank" rel="noopener noreferrer">todocodeacademy.com</a> · 273K suscriptores · "Un canal para aprender programación e informática de manera fácil, gratuita y sin complicaciones."</p>
+  </div>
+
+  <!-- BLOQUE 3: SINTAXIS -->
+  <h3 class="t-h3">⚙️ Sintaxis en acción</h3>
+  <div class="sintaxis">
+    <div>
+      <pre class="code"><span class="cm">&lt;!-- Enlace externo en pestaña nueva --&gt;</span>
+<span class="tg">&lt;a</span> <span class="at">href</span>=<span class="vl">"https://www.ceibal.edu.uy"</span>
+   <span class="at">target</span>=<span class="vl">"_blank"</span>
+   <span class="at">rel</span>=<span class="vl">"noopener noreferrer"</span><span class="tg">&gt;</span>
+  Sitio de Ceibal
+<span class="tg">&lt;/a&gt;</span>
+
+<span class="cm">&lt;!-- Ancla interna --&gt;</span>
+<span class="tg">&lt;a</span> <span class="at">href</span>=<span class="vl">"#final"</span><span class="tg">&gt;</span>Ir al final<span class="tg">&lt;/a&gt;</span>
+<span class="tg">&lt;p</span> <span class="at">id</span>=<span class="vl">"final"</span><span class="tg">&gt;</span>¡Llegaste!<span class="tg">&lt;/p&gt;</span></pre>
+    </div>
+    <div class="sim" data-filename="s4-enlaces.html">
+      <textarea class="sim-code" aria-label="Editor de código para practicar enlaces" spellcheck="false">&lt;h1&gt;Mis sitios favoritos&lt;/h1&gt;
+&lt;p&gt;
+  &lt;a href="https://www.ceibal.edu.uy" target="_blank" rel="noopener noreferrer"&gt;
+    Plan Ceibal
+  &lt;/a&gt;
+&lt;/p&gt;
+&lt;p&gt;Probá cambiar el destino del enlace.&lt;/p&gt;</textarea>
+      <button class="btn btn-run sim-run">▶ Ejecutar</button>
+      <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+      <button class="btn btn-dl sim-dl">⬇️ Descargar mi solución como .html</button>
+      <div class="sim-preview" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 4: ACTIVIDADES -->
+  <details class="acordeon">
+    <summary>🎮 Actividades de comprensión — tocá para desplegar</summary>
+    <div class="acordeon-body">
+
+  <div class="actividad orden" data-id="ord4" data-pista="Pensá en el orden de escritura: primero se abre la etiqueta, después van los atributos, luego el texto visible y al final el cierre.">
+    <div class="act-title">🧩 Actividad 1 · Armá el enlace</div>
+    <p class="act-consigna">Estas tarjetas son las partes de una etiqueta <code class="inline">&lt;a&gt;</code> completa, pero están desordenadas. <strong>Arrastrá las tarjetas</strong> hasta dejarlas en el orden correcto de escritura (de izquierda a derecha como se escribiría en el código) y tocá «Verificar».</p>
+    <div class="orden-pool" aria-label="Tarjetas para ordenar"></div>
+    <button class="btn btn-check check-orden">✅ Verificar orden</button>
+    <div class="fb" aria-live="polite"></div>
+  </div>
+
+  <div class="actividad dragfill" data-id="df4">
+    <div class="act-title">🎯 Actividad 2 · Arrastrá el atributo correcto</div>
+    <p class="act-consigna">Arrastrá cada palabra del banco hasta su hueco en el código. ⚠️ <strong>Atención:</strong> hay palabras trampa que no van en ningún lugar.</p>
+    <div class="df-bank" aria-label="Banco de palabras">
+      <span class="df-item" draggable="true" data-key="href">href</span>
+      <span class="df-item" draggable="true" data-key="target">target</span>
+      <span class="df-item" draggable="true" data-key="_blank">_blank</span>
+      <span class="df-item" draggable="true" data-key="rel">rel</span>
+      <span class="df-item" draggable="true" data-key="trampa1">src</span>
+      <span class="df-item" draggable="true" data-key="trampa2">alt</span>
+    </div>
+    <div class="df-board">
+      <pre class="code">&lt;a <span class="df-slot" data-accept="href">________</span>="https://www.ceibal.edu.uy"
+   <span class="df-slot" data-accept="target">________</span>="<span class="df-slot" data-accept="_blank">________</span>"
+   <span class="df-slot" data-accept="rel">________</span>="noopener noreferrer"&gt;
+  Visitá Ceibal
+&lt;/a&gt;</pre>
+    </div>
+    <div class="fb" aria-live="polite"></div>
+  </div>
+
+  <div class="actividad blanks" data-id="bl4">
+    <div class="act-title">✏️ Actividad 3 · Completá el código</div>
+    <p class="act-consigna">Escribí en los espacios amarillos lo que falta para que el enlace funcione y se abra en una pestaña nueva. Después tocá «Verificar».</p>
+    <pre class="code">&lt;a <input class="bl" data-answer="href" placeholder="_____" aria-label="Atributo que define el destino">="https://www.youtube.com"
+   <input class="bl" data-answer="target" placeholder="_____" aria-label="Atributo que define dónde se abre">="<input class="bl" data-answer="_blank" placeholder="_____" aria-label="Valor para abrir en pestaña nueva">"&gt;
+  Ver videos
+&lt;/a&gt;</pre>
+    <button class="btn btn-check check-blanks">✅ Verificar</button>
+    <div class="fb" aria-live="polite"></div>
+  </div>
+
+  <div class="actividad">
+    <div class="act-title">🧠 Actividad 4 · Múltiple opción</div>
+    <p class="act-consigna">Leé cada pregunta y elegí la opción correcta. Vas a recibir una explicación con cada respuesta. <strong>No podés cambiar tu respuesta</strong>, así que pensala bien.</p>
+    <div class="mcq" data-set="s4"></div>
+  </div>
+
+  <div class="actividad">
+    <div class="act-title">⌨️ Actividad 5a · Reto Práctico BÁSICO</div>
+    <p class="act-consigna"><strong>Consigna:</strong> esta página de "Sitios recomendados" tiene los enlaces sin terminar. Seguí los comentarios marcados con ✏️ y completá los destinos y atributos que faltan. Cuando funcione, descargá tu solución.</p>
+    <div class="sim" data-filename="s4-practica-basica.html">
+      <textarea class="sim-code" aria-label="Editor de código de la práctica básica" spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Sitios recomendados&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Mis sitios recomendados&lt;/h1&gt;
+
+  &lt;!-- ✏️ TAREA 1: completá el atributo que define el destino del enlace --&gt;
+  &lt;p&gt;&lt;a ="https://www.ceibal.edu.uy"&gt;Plan Ceibal&lt;/a&gt;&lt;/p&gt;
+
+  &lt;!-- ✏️ TAREA 2: agregá target con el valor para abrir en pestaña nueva --&gt;
+  &lt;p&gt;&lt;a href="https://es.wikipedia.org" &gt;Wikipedia&lt;/a&gt;&lt;/p&gt;
+
+  &lt;!-- ✏️ TAREA 3: escribí un enlace completo a tu sitio favorito,
+       con texto descriptivo (no uses "clic aquí") --&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+      <button class="btn btn-run sim-run">▶ Ejecutar</button>
+      <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+      <button class="btn btn-dl sim-dl">⬇️ Descargar mi solución como .html</button>
+      <div class="sim-preview" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="actividad">
+    <div class="act-title">🚀 Actividad 5b · Reto Práctico AVANZADO</div>
+    <p class="act-consigna"><strong>¡Construí un menú de navegación interna!</strong> Creá <strong>desde cero</strong> una página larga con un menú arriba que use <strong>anclas internas</strong>. Debe incluir: estructura HTML completa; un <code class="inline">&lt;h1&gt;</code> con el título de la página; un menú con al menos 3 enlaces <code class="inline">&lt;a href="#..."&gt;</code>; tres secciones, cada una con un <code class="inline">&lt;h2&gt;</code> que tenga su <code class="inline">id</code> correspondiente y un párrafo de contenido; y un enlace externo al final que se abra en pestaña nueva con <code class="inline">rel="noopener noreferrer"</code>.</p>
+    <p class="act-consigna"><strong>Autoevaluación</strong> — marcá lo que cumpliste:</p>
+    <div class="checklist">
+      <label><input type="checkbox"> Mi menú tiene 3+ enlaces con <code class="inline">href="#id"</code></label>
+      <label><input type="checkbox"> Cada sección destino tiene su <code class="inline">id</code> único</label>
+      <label><input type="checkbox"> Al hacer clic en el menú, la página salta a la sección correcta</label>
+      <label><input type="checkbox"> Mi enlace externo usa <code class="inline">target="_blank"</code> y <code class="inline">rel="noopener noreferrer"</code></label>
+      <label><input type="checkbox"> Ningún enlace dice "clic aquí"</label>
+    </div>
+    <div class="sim" data-filename="s4-practica-avanzada.html">
+      <textarea class="sim-code" aria-label="Editor de código de la práctica avanzada" spellcheck="false"></textarea>
+      <button class="btn btn-run sim-run">▶ Ejecutar</button>
+      <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+      <button class="btn btn-dl sim-dl">⬇️ Descargar mi solución como .html</button>
+      <div class="sim-preview" aria-live="polite"></div>
+    </div>
+  </div>
+
+
+    </div>
+  </details>
+</section>
+
+<!-- ============ SECCIÓN 5: IMÁGENES & SINTAXIS ============ -->
+<section class="section" id="sec4">
+  <h2 class="t-h2">🖼️ Imágenes &amp; Sintaxis HTML</h2>
+
+  <h3 class="t-h3" id="t-img">Parte A · La etiqueta &lt;img&gt;</h3>
+  <p>Una página solo con texto puede ser aburrida. La etiqueta <code class="inline">&lt;img&gt;</code> inserta imágenes. Es una <strong>etiqueta vacía</strong> (void element): <strong>no tiene cierre</strong>, porque no envuelve contenido; la imagen "vive" en la propia etiqueta.</p>
+  <div class="tip">💡 <strong>Analogía:</strong> <code class="inline">&lt;img&gt;</code> es como un marco de cuadro colgado en la pared: el marco (la etiqueta) no "contiene texto adentro", solo señala dónde va el cuadro y cuál es.</div>
+
+  <h3 class="t-h3" id="t-src">src · ¿qué imagen mostrar?</h3>
+  <p>El atributo <code class="inline">src</code> (<em>source</em>, fuente) indica <strong>dónde está</strong> la imagen. Puede ser:</p>
+  <ul class="t-list">
+    <li><strong>Una URL externa (absoluta):</strong> <code class="inline">src="https://ejemplo.com/foto.jpg"</code> — la imagen está en internet.</li>
+    <li><strong>Un archivo local (relativa):</strong> <code class="inline">src="fotos/perro.png"</code> — la imagen está en una carpeta junto a tu archivo HTML.</li>
+  </ul>
+
+  <h3 class="t-h3" id="t-alt">alt · el texto alternativo (¡nunca lo omitas!)</h3>
+  <p>El atributo <code class="inline">alt</code> describe la imagen con palabras. Se muestra si la imagen no carga, y es <strong>fundamental para la accesibilidad</strong>: los lectores de pantalla que usan las personas ciegas leen el <code class="inline">alt</code> en voz alta. También ayuda a los buscadores a entender tu página (SEO).</p>
+  <div class="tip">♿ <strong>Regla de oro:</strong> toda imagen lleva <code class="inline">alt</code>. Si la imagen es puramente decorativa, se escribe vacío: <code class="inline">alt=""</code> — así el lector de pantalla la salta sin molestar.</div>
+
+  <h3 class="t-h3" id="t-wh">width y height · el tamaño</h3>
+  <p>Los atributos <code class="inline">width</code> (ancho) y <code class="inline">height</code> (alto) definen el tamaño en píxeles. Indicar el tamaño ayuda al navegador a reservar el espacio antes de que cargue la imagen, y así la página no "salta" mientras carga (mejor rendimiento).</p>
+
+  <h3 class="t-h3">Formatos de imagen</h3>
+  <div class="tabla-wrap"><table class="tabla">
+    <thead><tr><th>Formato</th><th>Cuándo usarlo</th></tr></thead>
+    <tbody>
+      <tr><td><strong>JPG</strong></td><td>Fotografías. Buena compresión, sin transparencia.</td></tr>
+      <tr><td><strong>PNG</strong></td><td>Logos, capturas, imágenes con fondo transparente.</td></tr>
+      <tr><td><strong>GIF</strong></td><td>Animaciones simples. Pocos colores.</td></tr>
+      <tr><td><strong>WebP</strong></td><td>Formato moderno: pesa menos con buena calidad. Ideal para la web.</td></tr>
+    </tbody>
+  </table></div>
+  <pre class="code"><span class="cm">&lt;!-- Ejemplo 1: imagen desde URL externa, con alt y tamaño --&gt;</span>
+<span class="tg">&lt;img</span> <span class="at">src</span>=<span class="vl">"https://picsum.photos/300/200"</span> <span class="at">alt</span>=<span class="vl">"Fotografía de paisaje de ejemplo"</span> <span class="at">width</span>=<span class="vl">"300"</span> <span class="at">height</span>=<span class="vl">"200"</span><span class="tg">&gt;</span></pre>
+
+  <h3 class="t-h3" id="t-anatomia">Parte B · Anatomía de una etiqueta</h3>
+  <p>Repasemos cómo se arma cualquier etiqueta HTML. La estructura general tiene 3 partes:</p>
+  <pre class="code"><span class="cm">&lt;!-- Ejemplo 2: anatomía completa --&gt;</span>
+<span class="tg">&lt;p&gt;</span>Hola mundo<span class="tg">&lt;/p&gt;</span>
+<span class="cm"> ↑apertura   ↑contenido  ↑cierre</span></pre>
+  <ul class="t-list">
+    <li><strong>Etiqueta de apertura:</strong> <code class="inline">&lt;p&gt;</code> — abre el "envoltorio".</li>
+    <li><strong>Contenido:</strong> lo que va adentro (texto u otras etiquetas).</li>
+    <li><strong>Etiqueta de cierre:</strong> <code class="inline">&lt;/p&gt;</code> — igual a la de apertura pero con barra <code class="inline">/</code>.</li>
+  </ul>
+
+  <h3 class="t-h3" id="t-void">Etiquetas vacías (void elements)</h3>
+  <p>Algunas etiquetas <strong>no tienen cierre</strong> porque no envuelven contenido: <code class="inline">&lt;br&gt;</code>, <code class="inline">&lt;hr&gt;</code>, <code class="inline">&lt;img&gt;</code>, <code class="inline">&lt;input&gt;</code>. Escribir <code class="inline">&lt;/br&gt;</code> o <code class="inline">&lt;/img&gt;</code> es un error.</p>
+
+  <h3 class="t-h3" id="t-atributo">Atributos · información extra</h3>
+  <p>Los atributos van <strong>dentro de la etiqueta de apertura</strong> y siguen el patrón <code class="inline">nombre="valor"</code>, con el valor entre comillas. Algunos atributos son <strong>booleanos</strong>: con solo estar presentes ya valen "sí", sin necesidad de valor. Ej: <code class="inline">&lt;input disabled&gt;</code> (campo desactivado).</p>
+
+  <h3 class="t-h3" id="t-anida">Anidamiento correcto e incorrecto</h3>
+  <p>Cuando una etiqueta va dentro de otra, la que se abre <strong>último se cierra primero</strong> (como cajas dentro de cajas):</p>
+  <pre class="code"><span class="cm">&lt;!-- Ejemplo 3 --&gt;</span>
+<span class="cm">✅ CORRECTO: las cajas se cierran en orden</span>
+<span class="tg">&lt;p&gt;</span>Me encanta <span class="tg">&lt;strong&gt;</span>aprender HTML<span class="tg">&lt;/strong&gt;</span> en clase<span class="tg">&lt;/p&gt;</span>
+
+<span class="cm">❌ INCORRECTO: las etiquetas se "cruzan"</span>
+<span class="tg">&lt;p&gt;</span>Me encanta <span class="tg">&lt;strong&gt;</span>aprender HTML<span class="tg">&lt;/p&gt;&lt;/strong&gt;</span></pre>
+
+  <h3 class="t-h3">Mayúsculas y minúsculas</h3>
+  <p>HTML5 no distingue mayúsculas de minúsculas (<code class="inline">&lt;P&gt;</code> funciona igual que <code class="inline">&lt;p&gt;</code>), pero la <strong>convención universal</strong> es escribir todo en <strong>minúsculas</strong>. Tu código se ve más profesional y ordenado.</p>
+
+  <h3 class="t-h3">📋 Tabla resumen · todas las etiquetas del recurso</h3>
+  <div class="tabla-wrap"><table class="tabla">
+    <thead><tr><th>Etiqueta</th><th>Qué hace</th><th>¿Tiene cierre?</th></tr></thead>
+    <tbody>
+      <tr><td><code class="inline">&lt;!DOCTYPE html&gt;</code></td><td>Declara HTML moderno</td><td>No (declaración)</td></tr>
+      <tr><td><code class="inline">&lt;html&gt;</code></td><td>Raíz del documento</td><td>Sí</td></tr>
+      <tr><td><code class="inline">&lt;head&gt;</code></td><td>Metadatos (no visibles)</td><td>Sí</td></tr>
+      <tr><td><code class="inline">&lt;title&gt;</code></td><td>Título de la pestaña</td><td>Sí</td></tr>
+      <tr><td><code class="inline">&lt;meta&gt;</code></td><td>Información del documento</td><td>No (void)</td></tr>
+      <tr><td><code class="inline">&lt;body&gt;</code></td><td>Contenido visible</td><td>Sí</td></tr>
+      <tr><td><code class="inline">&lt;h1&gt;–&lt;h6&gt;</code></td><td>Encabezados jerárquicos</td><td>Sí</td></tr>
+      <tr><td><code class="inline">&lt;p&gt;</code></td><td>Párrafo</td><td>Sí</td></tr>
+      <tr><td><code class="inline">&lt;br&gt;</code></td><td>Salto de línea</td><td>No (void)</td></tr>
+      <tr><td><code class="inline">&lt;hr&gt;</code></td><td>Línea separadora</td><td>No (void)</td></tr>
+      <tr><td><code class="inline">&lt;ul&gt; / &lt;ol&gt;</code></td><td>Lista desordenada / ordenada</td><td>Sí</td></tr>
+      <tr><td><code class="inline">&lt;li&gt;</code></td><td>Ítem de lista</td><td>Sí</td></tr>
+      <tr><td><code class="inline">&lt;a&gt;</code></td><td>Enlace (hipervínculo)</td><td>Sí</td></tr>
+      <tr><td><code class="inline">&lt;img&gt;</code></td><td>Imagen</td><td>No (void)</td></tr>
+      <tr><td><code class="inline">&lt;!-- --&gt;</code></td><td>Comentario (no visible)</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+
+  <!-- BLOQUE 3: SINTAXIS -->
+  <h3 class="t-h3">⚙️ Sintaxis en acción</h3>
+  <div class="sintaxis">
+    <div>
+      <pre class="code"><span class="cm">&lt;!-- Imagen completa y accesible --&gt;</span>
+<span class="tg">&lt;img</span>
+  <span class="at">src</span>=<span class="vl">"https://picsum.photos/280/180"</span>
+  <span class="at">alt</span>=<span class="vl">"Paisaje aleatorio de ejemplo"</span>
+  <span class="at">width</span>=<span class="vl">"280"</span>
+  <span class="at">height</span>=<span class="vl">"180"</span><span class="tg">&gt;</span>
+
+<span class="cm">&lt;!-- Imagen decorativa: alt vacío --&gt;</span>
+<span class="tg">&lt;img</span> <span class="at">src</span>=<span class="vl">"adorno.png"</span> <span class="at">alt</span>=<span class="vl">""</span><span class="tg">&gt;</span></pre>
+    </div>
+    <div class="sim" data-filename="s5-imagenes.html">
+      <textarea class="sim-code" aria-label="Editor de código para practicar imágenes" spellcheck="false">&lt;h1&gt;Mi primera imagen&lt;/h1&gt;
+&lt;img src="https://picsum.photos/280/180"
+     alt="Fotografía aleatoria de ejemplo"
+     width="280" height="180"&gt;
+&lt;p&gt;Probá cambiar el tamaño o quitar el src
+para ver qué pasa con el alt.&lt;/p&gt;</textarea>
+      <button class="btn btn-run sim-run">▶ Ejecutar</button>
+      <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+      <button class="btn btn-dl sim-dl">⬇️ Descargar mi solución como .html</button>
+      <div class="sim-preview" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 4: ACTIVIDADES -->
+  <details class="acordeon">
+    <summary>🎮 Actividades de comprensión — tocá para desplegar</summary>
+    <div class="acordeon-body">
+
+  <div class="actividad orden" data-id="ord5" data-pista="src es imprescindible (sin él no hay imagen), alt es obligatorio por accesibilidad, y los demás mejoran la presentación.">
+    <div class="act-title">🧩 Actividad 1 · Del más necesario al más opcional</div>
+    <p class="act-consigna"><strong>Arrastrá los atributos</strong> de <code class="inline">&lt;img&gt;</code> y ordenalos del más imprescindible al más opcional, según lo que viste en la teoría. Después tocá «Verificar».</p>
+    <div class="orden-pool" aria-label="Tarjetas para ordenar"></div>
+    <button class="btn btn-check check-orden">✅ Verificar orden</button>
+    <div class="fb" aria-live="polite"></div>
+  </div>
+
+  <div class="actividad dragfill" data-id="df5">
+    <div class="act-title">🎯 Actividad 2 · ¿Void o con cierre?</div>
+    <p class="act-consigna">Arrastrá cada etiqueta a su grupo: <strong>etiquetas vacías</strong> (sin cierre) o <strong>etiquetas con cierre</strong>. ¡Todas las tarjetas tienen lugar en algún grupo!</p>
+    <div class="df-bank" aria-label="Banco de etiquetas">
+      <span class="df-item" draggable="true" data-cat="void">&lt;br&gt;</span>
+      <span class="df-item" draggable="true" data-cat="void">&lt;img&gt;</span>
+      <span class="df-item" draggable="true" data-cat="void">&lt;hr&gt;</span>
+      <span class="df-item" draggable="true" data-cat="void">&lt;input&gt;</span>
+      <span class="df-item" draggable="true" data-cat="cierre">&lt;p&gt;</span>
+      <span class="df-item" draggable="true" data-cat="cierre">&lt;a&gt;</span>
+      <span class="df-item" draggable="true" data-cat="cierre">&lt;ul&gt;</span>
+      <span class="df-item" draggable="true" data-cat="cierre">&lt;h1&gt;</span>
+    </div>
+    <div class="df-zones">
+      <div class="df-zone" data-cat="void"><div class="df-zone-title">⭕ Vacías (sin cierre)</div></div>
+      <div class="df-zone" data-cat="cierre"><div class="df-zone-title">🔄 Con cierre</div></div>
+    </div>
+    <div class="fb" aria-live="polite"></div>
+  </div>
+
+  <div class="actividad blanks" data-id="bl5">
+    <div class="act-title">✏️ Actividad 3 · Completá el código</div>
+    <p class="act-consigna">Completá los espacios amarillos: el atributo de la fuente de la imagen, el del texto alternativo, y el tipo de etiqueta que es <code class="inline">&lt;img&gt;</code>.</p>
+    <pre class="code">&lt;img <input class="bl" data-answer="src" placeholder="_____" aria-label="Atributo de la fuente de la imagen">="https://ejemplo.com/gato.jpg"
+     <input class="bl" data-answer="alt" placeholder="_____" aria-label="Atributo del texto alternativo">="Un gato durmiendo al sol"&gt;
+
+&lt;!-- &lt;img&gt; no lleva cierre porque es una
+     etiqueta <input class="bl" data-answer="vacía|vacia|void" placeholder="_____" aria-label="Tipo de etiqueta sin cierre"> --&gt;</pre>
+    <button class="btn btn-check check-blanks">✅ Verificar</button>
+    <div class="fb" aria-live="polite"></div>
+  </div>
+
+  <div class="actividad">
+    <div class="act-title">🧠 Actividad 4 · Múltiple opción</div>
+    <p class="act-consigna">Leé cada pregunta y elegí la opción correcta. Vas a recibir una explicación con cada respuesta. <strong>No podés cambiar tu respuesta</strong>, así que pensala bien.</p>
+    <div class="mcq" data-set="s5"></div>
+  </div>
+
+  <div class="actividad">
+    <div class="act-title">⌨️ Actividad 5a · Reto Práctico BÁSICO</div>
+    <p class="act-consigna"><strong>Consigna:</strong> esta galería tiene 3 imágenes incompletas. Seguí los comentarios marcados con ✏️ y completá los atributos que faltan en cada una. Ejecutá para verlas aparecer y descargá tu solución.</p>
+    <div class="sim" data-filename="s5-practica-basica.html">
+      <textarea class="sim-code" aria-label="Editor de código de la práctica básica" spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Mi galería&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Mi galería de fotos&lt;/h1&gt;
+
+  &lt;!-- ✏️ TAREA 1: completá el atributo que indica dónde está la imagen --&gt;
+  &lt;img ="https://picsum.photos/200/140" alt="Primera foto de la galería"&gt;
+
+  &lt;!-- ✏️ TAREA 2: agregá el texto alternativo que falta --&gt;
+  &lt;img src="https://picsum.photos/201/140" &gt;
+
+  &lt;!-- ✏️ TAREA 3: agregá width y height de 200 por 140 --&gt;
+  &lt;img src="https://picsum.photos/202/140" alt="Tercera foto de la galería" &gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+      <button class="btn btn-run sim-run">▶ Ejecutar</button>
+      <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+      <button class="btn btn-dl sim-dl">⬇️ Descargar mi solución como .html</button>
+      <div class="sim-preview" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="actividad">
+    <div class="act-title">🚀 Actividad 5b · Reto Práctico AVANZADO</div>
+    <p class="act-consigna"><strong>¡Tu página enciclopedia!</strong> Elegí un tema que te apasione (un animal, un deporte, un juego, una banda…) y creá <strong>desde cero</strong> una página completa que use <strong>TODAS</strong> las etiquetas del recurso: estructura completa (<code class="inline">&lt;!DOCTYPE&gt;</code>, <code class="inline">&lt;html&gt;</code>, <code class="inline">&lt;head&gt;</code> con <code class="inline">&lt;title&gt;</code> y <code class="inline">&lt;meta charset&gt;</code>, <code class="inline">&lt;body&gt;</code>), encabezados jerárquicos, párrafos, una lista de cada tipo, un separador <code class="inline">&lt;hr&gt;</code>, un enlace externo seguro, al menos una imagen con <code class="inline">alt</code> descriptivo y comentarios organizando todo.</p>
+    <p class="act-consigna"><strong>Autoevaluación</strong> — marcá lo que cumpliste:</p>
+    <div class="checklist">
+      <label><input type="checkbox"> Mi página tiene la estructura HTML completa y válida</label>
+      <label><input type="checkbox"> Usé encabezados en orden jerárquico (un solo <code class="inline">&lt;h1&gt;</code>)</label>
+      <label><input type="checkbox"> Incluí una <code class="inline">&lt;ul&gt;</code> y una <code class="inline">&lt;ol&gt;</code> con 3+ ítems cada una</label>
+      <label><input type="checkbox"> Mi imagen tiene <code class="inline">src</code>, <code class="inline">alt</code> descriptivo, <code class="inline">width</code> y <code class="inline">height</code></label>
+      <label><input type="checkbox"> Mi enlace externo abre en pestaña nueva de forma segura</label>
+    </div>
+    <div class="sim" data-filename="s5-practica-avanzada.html">
+      <textarea class="sim-code" aria-label="Editor de código de la práctica avanzada" spellcheck="false"></textarea>
+      <button class="btn btn-run sim-run">▶ Ejecutar</button>
+      <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+      <button class="btn btn-dl sim-dl">⬇️ Descargar mi solución como .html</button>
+      <div class="sim-preview" aria-live="polite"></div>
+    </div>
+  </div>
+
+
+    </div>
+  </details>
+</section>
+
+<!-- ============ SECCIÓN 6: PRÁCTICA INTEGRADA ============ -->
+<section class="section" id="sec5">
+  <h2 class="titulo-gradiente">¡Tu primera página web real está a un paso! 🚀<br><span class="titulo-sub">Usás todo lo que aprendiste para crear algo tuyo.</span></h2>
+
+  <div class="mision">
+    <h3>🚀 MISIÓN: Mi Página Web Personal</h3>
+    <p>Creá tu propia página web personal usando <strong>TODOS</strong> los elementos que aprendiste. Tu página debe incluir obligatoriamente:</p>
+    <ul class="t-list">
+      <li>Un título principal con tu nombre (<code class="inline">&lt;h1&gt;</code>)</li>
+      <li>Una sección "Sobre mí" con al menos 2 párrafos (<code class="inline">&lt;p&gt;</code>)</li>
+      <li>Una lista de tus hobbies o cosas favoritas (<code class="inline">&lt;ul&gt;</code> o <code class="inline">&lt;ol&gt;</code>)</li>
+      <li>Al menos 3 subtítulos organizando la página (<code class="inline">&lt;h2&gt;</code>, <code class="inline">&lt;h3&gt;</code>)</li>
+      <li>Un enlace a tu red social favorita o a un sitio que te guste (<code class="inline">&lt;a&gt;</code>)</li>
+      <li>Una imagen que te represente — podés usar una URL de internet (<code class="inline">&lt;img&gt;</code>)</li>
+      <li>Comentarios explicando cada sección (<code class="inline">&lt;!-- --&gt;</code>)</li>
+      <li>La estructura HTML correcta y completa (<code class="inline">&lt;!DOCTYPE&gt;</code>, <code class="inline">&lt;html&gt;</code>, <code class="inline">&lt;head&gt;</code>, <code class="inline">&lt;body&gt;</code>)</li>
+    </ul>
+  </div>
+
+  <div class="ide">
+    <div class="ide-col">
+      <div class="ide-bar">📄 mi-pagina-personal.html · Editor de Código</div>
+      <div class="ide-editor">
+        <div class="gutter" id="ideGutter" aria-hidden="true"></div>
+        <textarea id="ideCode" aria-label="Editor de código de tu página personal" spellcheck="false"></textarea>
+      </div>
+    </div>
+    <div class="ide-col">
+      <div class="ide-bar">👁️ Previsualización</div>
+      <div class="sim-preview" id="idePreview" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="ide-actions">
+    <button class="btn btn-run" id="ideRun">▶ Previsualizar mi página</button>
+    <button class="btn btn-dl" id="ideDl">⬇️ Descargar mi página como .html</button>
+    <button class="btn btn-print" id="idePrint">🖨️ Generar PDF de mi trabajo</button>
+  </div>
+
+  <div class="actividad">
+    <div class="act-title">✅ Checklist de autoevaluación</div>
+    <p class="act-consigna">Antes de entregar, revisá tu trabajo y marcá cada punto que cumpliste:</p>
+    <div class="checklist">
+      <label><input type="checkbox"> Mi página tiene la estructura HTML correcta</label>
+      <label><input type="checkbox"> Usé al menos un encabezado <code class="inline">&lt;h1&gt;</code> y dos <code class="inline">&lt;h2&gt;</code></label>
+      <label><input type="checkbox"> Incluí al menos una lista con 3 ítems</label>
+      <label><input type="checkbox"> Mi imagen tiene atributo <code class="inline">alt</code> descriptivo</label>
+      <label><input type="checkbox"> Mi enlace abre en nueva pestaña (<code class="inline">target="_blank"</code>)</label>
+      <label><input type="checkbox"> Agregué comentarios para explicar mi código</label>
+      <label><input type="checkbox"> Mi página se ve bien al ejecutarla en el Simulador</label>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECCIÓN 7: GLOSARIO ============ -->
+<section class="section" id="sec6">
+  <h2 class="t-h2">📖 Glosario interactivo</h2>
+  <p class="act-consigna">Tocá cualquier tarjeta para girarla y ver su definición, un ejemplo y el link a la sección donde se explica. Usá el buscador para filtrar.</p>
+  <div class="buscador">
+    <span class="lupa" aria-hidden="true">🔍</span>
+    <input type="text" id="glosSearch" placeholder="Buscar etiqueta o concepto…" aria-label="Buscar en el glosario">
+  </div>
+  <div class="glos-grid" id="glosGrid"></div>
+  <p class="glos-empty" id="glosEmpty" hidden>No encontramos resultados para tu búsqueda. Probá con otra palabra. 🔎</p>
+</section>
+
+</main>
+
+<nav class="bottomnav" aria-label="Navegación entre secciones">
+  <button class="btn btn-nav" id="btnPrev">← Anterior</button>
+  <span class="nav-label" id="navLabel">Sección 1 de 7</span>
+  <button class="btn btn-nav" id="btnNext">Siguiente →</button>
+</nav>
+
+<script>
+/* ============================================================
+   SHANUKI HTML · Ciencias de la Computación · Ceibal
+   JS vanilla — sin librerías externas
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ---------- Utilidades a prueba de borrado (guard clauses) ----------
+     Toda referencia a elementos por id pasa por estas funciones: si un
+     bloque del HTML fue eliminado (índice flotante, IDE, glosario, una
+     actividad…), la función no hace nada y el resto sigue funcionando. */
+  function $id(id) { return document.getElementById(id); }
+  function setTexto(id, txt) { var el = $id(id); if (el) el.textContent = txt; }
+  function enEl(id, evento, fn) { var el = $id(id); if (el) el.addEventListener(evento, fn); }
+
+  var TOTAL = 7;
+  var current = 0;
+  var sections = document.querySelectorAll('.section');
+  var tabs = document.querySelectorAll('.tab');
+  var names = [];
+  tabs.forEach(function (t) { names.push(t.textContent.trim()); });
+
+  /* ---------- Navegación entre secciones + barra de progreso ---------- */
+  function go(i) {
+    if (i < 0 || i >= TOTAL) return;
+    current = i;
+    sections.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+    tabs.forEach(function (t, k) { t.classList.toggle('active', k === i); });
+    var pb = $id('progressBar');
+    if (pb) pb.style.width = ((i + 1) / TOTAL * 100) + '%';
+    setTexto('hdrSection', names[i]);
+    setTexto('hdrProgress', 'Sección ' + (i + 1) + ' de ' + TOTAL);
+    setTexto('navLabel', 'Sección ' + (i + 1) + ' de ' + TOTAL);
+    var bp = $id('btnPrev'); if (bp) bp.disabled = (i === 0);
+    var bn = $id('btnNext'); if (bn) bn.disabled = (i === TOTAL - 1);
+    window.scrollTo({ top: 0 });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { go(parseInt(t.dataset.i, 10)); });
+  });
+  enEl('btnPrev', 'click', function () { go(current - 1); });
+  enEl('btnNext', 'click', function () { go(current + 1); });
+
+  /* ---------- Modo claro/oscuro con localStorage ---------- */
+  var themeBtn = $id('themeToggle');
+  function applyTheme(mode) {
+    document.body.classList.toggle('light', mode === 'light');
+    if (themeBtn) themeBtn.textContent = (mode === 'light') ? '☀️' : '🌙';
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('shanuki-theme'); } catch (e) {}
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
+  if (themeBtn) themeBtn.addEventListener('click', function () {
+    var mode = document.body.classList.contains('light') ? 'dark' : 'light';
+    applyTheme(mode);
+    try { localStorage.setItem('shanuki-theme', mode); } catch (e) {}
+  });
+
+  /* ---------- Índice flotante de etiquetas ---------- */
+  var TAGINDEX = [
+    { l: '<!DOCTYPE html>', s: 1, a: 't-doctype' },
+    { l: '<html>', s: 1, a: 't-htmltag' },
+    { l: '<head>', s: 1, a: 't-head' },
+    { l: '<title> y <meta>', s: 1, a: 't-head' },
+    { l: '<body>', s: 1, a: 't-body' },
+    { l: 'Comentarios <!-- -->', s: 1, a: 't-coment' },
+    { l: '<h1> … <h6>', s: 2, a: 't-h' },
+    { l: '<p>', s: 2, a: 't-p' },
+    { l: '<br>', s: 2, a: 't-br' },
+    { l: '<hr>', s: 2, a: 't-hr' },
+    { l: '<ul>', s: 2, a: 't-ul' },
+    { l: '<ol>', s: 2, a: 't-ol' },
+    { l: '<li>', s: 2, a: 't-li' },
+    { l: '<a>', s: 3, a: 't-a' },
+    { l: 'href', s: 3, a: 't-href' },
+    { l: 'target="_blank"', s: 3, a: 't-target' },
+    { l: 'Anclas internas (#id)', s: 3, a: 't-ancla' },
+    { l: '<img>', s: 4, a: 't-img' },
+    { l: 'src', s: 4, a: 't-src' },
+    { l: 'alt', s: 4, a: 't-alt' },
+    { l: 'width y height', s: 4, a: 't-wh' },
+    { l: 'Anatomía de una etiqueta', s: 4, a: 't-anatomia' },
+    { l: 'Etiquetas vacías (void)', s: 4, a: 't-void' },
+    { l: 'Atributos', s: 4, a: 't-atributo' },
+    { l: 'Anidamiento', s: 4, a: 't-anida' },
+    { l: 'Historia de la web', s: 0, a: 't-historia' },
+    { l: 'Lenguaje de marcado', s: 0, a: 't-ml' },
+    { l: '¿Qué es HTML?', s: 0, a: 't-html' },
+    { l: 'El navegador', s: 0, a: 't-nav' }
+  ];
+  var tagPanel = $id('tagPanel');
+  var tagList = $id('tagList');
+  if (tagList) TAGINDEX.forEach(function (t) {
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = t.l;
+    b.addEventListener('click', function () {
+      if (tagPanel) tagPanel.classList.remove('open');
+      go(t.s);
+      setTimeout(function () {
+        var el = document.getElementById(t.a);
+        if (!el) return;
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('flash-highlight');
+        setTimeout(function () { el.classList.remove('flash-highlight'); }, 1800);
+      }, 120);
+    });
+    li.appendChild(b);
+    tagList.appendChild(li);
+  });
+  enEl('tagToggle', 'click', function () {
+    if (tagPanel) tagPanel.classList.toggle('open');
+  });
+
+  /* ---------- Descarga .html con Blob + URL.createObjectURL ---------- */
+  function descargarHTML(codigo, nombre) {
+    var hoy = new Date().toLocaleDateString('es-UY');
+    var credito = '<!-- Recurso SHANUKI · Ciencias de la Computación · Ceibal -->\n<!-- Generado el ' + hoy + ' -->\n';
+    var contenido;
+    if (codigo.toLowerCase().indexOf('<html') !== -1) {
+      contenido = credito + codigo;
+    } else {
+      contenido = credito +
+        '<!DOCTYPE html>\n<html lang="es">\n<head>\n  <meta charset="UTF-8">\n' +
+        '  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+        '  <title>Mi trabajo · SHANUKI</title>\n</head>\n<body>\n' + codigo + '\n</body>\n</html>';
+    }
+    var blob = new Blob([contenido], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = nombre || 'mi-trabajo-shanuki.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 800);
+  }
+
+  /* ---------- Simuladores: Tab → 2 espacios, ejecutar, limpiar, descargar ---------- */
+  function tabHandler(ta) {
+    ta.addEventListener('keydown', function (e) {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        var s = ta.selectionStart, f = ta.selectionEnd;
+        ta.value = ta.value.substring(0, s) + '  ' + ta.value.substring(f);
+        ta.selectionStart = ta.selectionEnd = s + 2;
+      }
+    });
+  }
+  document.querySelectorAll('.sim').forEach(function (sim) {
+    var ta = sim.querySelector('.sim-code');
+    var prev = sim.querySelector('.sim-preview');
+    if (!ta) return;
+    tabHandler(ta);
+    var run = sim.querySelector('.sim-run');
+    if (run && prev) run.addEventListener('click', function () { prev.innerHTML = ta.value; });
+    var clr = sim.querySelector('.sim-clear');
+    if (clr) clr.addEventListener('click', function () { ta.value = ''; if (prev) prev.innerHTML = ''; });
+    var dl = sim.querySelector('.sim-dl');
+    if (dl) dl.addEventListener('click', function () {
+      descargarHTML(ta.value, sim.dataset.filename);
+    });
+  });
+
+  /* ---------- Utilidad: barajar ---------- */
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* ---------- Actividad 1: ordenar tarjetas (drag & drop nativo) ---------- */
+  var ORDEN = {
+    ord1: ['ARPANET, la primera red (1969)', 'Tim Berners-Lee inventa la WWW (1989-1991)', 'Web 1.0: páginas solo para leer', 'Web 2.0: redes sociales e interacción', 'Web 3.0: web inteligente y descentralizada'],
+    ord2: ['<!DOCTYPE html>', '<html lang="es">', '<head> … </head>', '<body> … </body>', '</html>'],
+    ord3: ['<h1>', '<h2>', '<h3>', '<h4>', '<h5>', '<h6>'],
+    ord4: ['<a', 'href="https://ceibal.edu.uy"', 'target="_blank">', 'Visitá Ceibal', '</a>'],
+    ord5: ['src', 'alt', 'width', 'height', 'title']
+  };
+  document.querySelectorAll('.actividad.orden').forEach(function (act) {
+    var datos = ORDEN[act.dataset.id];
+    if (!datos) return;
+    var pool = act.querySelector('.orden-pool');
+    var fb = act.querySelector('.fb');
+    if (!pool || !fb) return;
+    var mezcla = shuffle(datos);
+    // Evitar que por azar salgan ya ordenadas
+    if (mezcla.join('|') === datos.join('|')) mezcla = mezcla.reverse();
+    mezcla.forEach(function (txt) {
+      var card = document.createElement('div');
+      card.className = 'orden-card';
+      card.draggable = true;
+      card.textContent = txt;
+      card.dataset.k = String(datos.indexOf(txt));
+      pool.appendChild(card);
+    });
+    var dragging = null;
+    pool.addEventListener('dragstart', function (e) {
+      if (e.target.classList && e.target.classList.contains('orden-card')) {
+        dragging = e.target;
+        e.target.classList.add('dragging');
+      }
+    });
+    pool.addEventListener('dragend', function (e) {
+      if (dragging) dragging.classList.remove('dragging');
+      dragging = null;
+    });
+    pool.addEventListener('dragover', function (e) {
+      e.preventDefault();
+      if (!dragging) return;
+      var after = null;
+      var cards = pool.querySelectorAll('.orden-card:not(.dragging)');
+      cards.forEach(function (c) {
+        var box = c.getBoundingClientRect();
+        if (e.clientY < box.top + box.height / 2 && after === null) after = c;
+      });
+      if (after) pool.insertBefore(dragging, after);
+      else pool.appendChild(dragging);
+    });
+    var btnOrden = act.querySelector('.check-orden');
+    if (btnOrden) btnOrden.addEventListener('click', function () {
+      var actual = [];
+      pool.querySelectorAll('.orden-card').forEach(function (c) { actual.push(c.dataset.k); });
+      var ok = actual.every(function (k, i) { return parseInt(k, 10) === i; });
+      fb.className = 'fb ' + (ok ? 'ok' : 'err');
+      fb.textContent = ok
+        ? '🎉 ¡Excelente! El orden es correcto.'
+        : '❌ Todavía no. Pista: ' + (act.dataset.pista || 'revisá la teoría de esta sección.');
+    });
+  });
+
+  /* ---------- Actividad 2: drag & drop banco → huecos / zonas ---------- */
+  document.querySelectorAll('.actividad.dragfill').forEach(function (act) {
+    var fb = act.querySelector('.fb');
+    if (!fb) return;
+    var items = act.querySelectorAll('.df-item');
+    var slots = act.querySelectorAll('.df-slot');
+    var zones = act.querySelectorAll('.df-zone');
+    var dragEl = null;
+
+    items.forEach(function (it) {
+      it.addEventListener('dragstart', function (e) {
+        if (it.classList.contains('usado')) { e.preventDefault(); return; }
+        dragEl = it;
+        if (e.dataTransfer) e.dataTransfer.setData('text/plain', it.textContent);
+      });
+      it.addEventListener('dragend', function () { dragEl = null; });
+    });
+
+    function comprobarFin() {
+      if (slots.length) {
+        var llenos = act.querySelectorAll('.df-slot.ok').length;
+        if (llenos === slots.length) {
+          fb.className = 'fb ok';
+          fb.textContent = '🎉 ¡Completaste todos los huecos correctamente! Las palabras trampa quedaron afuera, como corresponde.';
+        }
+      }
+      if (zones.length) {
+        var colocados = act.querySelectorAll('.df-zone .df-item').length;
+        if (colocados === items.length) {
+          fb.className = 'fb ok';
+          fb.textContent = '🎉 ¡Clasificaste todas las etiquetas correctamente!';
+        }
+      }
+    }
+
+    slots.forEach(function (slot) {
+      slot.addEventListener('dragover', function (e) { e.preventDefault(); slot.classList.add('over'); });
+      slot.addEventListener('dragleave', function () { slot.classList.remove('over'); });
+      slot.addEventListener('drop', function (e) {
+        e.preventDefault();
+        slot.classList.remove('over');
+        if (!dragEl || slot.classList.contains('ok')) return;
+        if (dragEl.dataset.key === slot.dataset.accept) {
+          slot.textContent = dragEl.textContent;
+          slot.classList.add('ok');
+          dragEl.classList.add('usado');
+          dragEl.draggable = false;
+          fb.className = 'fb ok';
+          fb.textContent = '✅ ¡Correcto! «' + dragEl.textContent + '» va justo ahí.';
+          comprobarFin();
+        } else {
+          slot.classList.add('bad');
+          setTimeout(function () { slot.classList.remove('bad'); }, 600);
+          fb.className = 'fb err';
+          fb.textContent = (dragEl.dataset.key && dragEl.dataset.key.indexOf('trampa') === 0)
+            ? '❌ «' + dragEl.textContent + '» es una palabra trampa: no va en ningún hueco de este código.'
+            : '❌ «' + dragEl.textContent + '» no va en ese hueco. Releé el código y probá en otro lugar.';
+        }
+      });
+    });
+
+    zones.forEach(function (zone) {
+      zone.addEventListener('dragover', function (e) { e.preventDefault(); zone.classList.add('over'); });
+      zone.addEventListener('dragleave', function () { zone.classList.remove('over'); });
+      zone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        zone.classList.remove('over');
+        if (!dragEl) return;
+        if (dragEl.dataset.cat === zone.dataset.cat) {
+          zone.appendChild(dragEl);
+          dragEl.classList.add('usado');
+          dragEl.draggable = false;
+          fb.className = 'fb ok';
+          fb.textContent = '✅ ¡Correcto! «' + dragEl.textContent + '» pertenece a ese grupo.';
+          comprobarFin();
+        } else {
+          zone.classList.add('bad');
+          setTimeout(function () { zone.classList.remove('bad'); }, 600);
+          fb.className = 'fb err';
+          fb.textContent = '❌ «' + dragEl.textContent + '» no va en ese grupo. Pensá: ¿esta etiqueta envuelve contenido o no?';
+        }
+      });
+    });
+  });
+
+  /* ---------- Actividad 3: completar espacios en blanco ---------- */
+  document.querySelectorAll('.actividad.blanks').forEach(function (act) {
+    var fb = act.querySelector('.fb');
+    var btnBlanks = act.querySelector('.check-blanks');
+    if (!fb || !btnBlanks) return;
+    btnBlanks.addEventListener('click', function () {
+      var inputs = act.querySelectorAll('input.bl');
+      var aciertos = 0;
+      inputs.forEach(function (inp) {
+        var val = inp.value.trim().toLowerCase();
+        var ok = inp.dataset.answer.toLowerCase().split('|').some(function (resp) {
+          return val === resp.trim();
+        });
+        inp.classList.toggle('ok', ok);
+        inp.classList.toggle('bad', !ok);
+        if (ok) aciertos++;
+      });
+      if (aciertos === inputs.length) {
+        fb.className = 'fb ok';
+        fb.textContent = '🎉 ¡Perfecto! Completaste todos los espacios correctamente.';
+      } else {
+        fb.className = 'fb err';
+        fb.textContent = '❌ Acertaste ' + aciertos + ' de ' + inputs.length + '. Los espacios en rojo todavía no están bien: revisá la teoría y volvé a intentar.';
+      }
+    });
+  });
+
+  /* ---------- Actividad 4: múltiple opción ---------- */
+  var MCQ = {
+    s1: [
+      { q: '¿Cuál es el rol principal del navegador?', o: ['Crear páginas web automáticamente', 'Leer el código HTML y convertirlo en lo que ves en pantalla', 'Guardar las páginas web en internet', 'Conectar la computadora a la electricidad'], c: 1, e: 'El navegador es el intérprete: lee las instrucciones del HTML y las transforma en la página visual.' },
+      { q: '¿Cuál es la diferencia entre un lenguaje de marcado y uno de programación?', o: ['No hay diferencia, son lo mismo', 'El de marcado es más difícil', 'El de marcado describe y organiza contenido; el de programación da instrucciones y toma decisiones', 'El de programación solo sirve para juegos'], c: 2, e: 'HTML marca qué es cada cosa (título, párrafo, imagen…). Programar implica lógica, condiciones y cálculos: eso lo hacen lenguajes como JavaScript o Python.' },
+      { q: '¿Quién inventó la World Wide Web?', o: ['Bill Gates', 'Tim Berners-Lee', 'Steve Jobs', 'Mark Zuckerberg'], c: 1, e: 'Tim Berners-Lee creó la WWW entre 1989 y 1991, junto con el primer navegador y el lenguaje HTML.' },
+      { q: '¿Web e internet son lo mismo?', o: ['Sí, son sinónimos exactos', 'No: internet es la red física de computadoras conectadas; la web es uno de los servicios que funciona sobre ella', 'No: la web es más antigua que internet', 'Sí, pero la web es solo para celulares'], c: 1, e: 'Internet existe desde ARPANET (1969). La web (1989-91) es un servicio que funciona sobre internet, como también lo son el correo o los juegos en línea.' },
+      { q: '¿Qué significa el "HyperText" de HTML?', o: ['Texto escrito muy rápido', 'Texto con enlaces que conecta documentos entre sí', 'Texto en letra gigante', 'Texto que solo se ve con conexión rápida'], c: 1, e: 'El hipertexto es texto con hipervínculos: documentos conectados entre sí. Es la idea central de la web.' }
+    ],
+    s2: [
+      { q: '¿Para qué sirve <!DOCTYPE html>?', o: ['Para crear el título de la página', 'Para declarar que el documento es HTML moderno (HTML5)', 'Para conectar la página a internet', 'Para hacer la página más rápida'], c: 1, e: 'Es como la portada del documento: le avisa al navegador que debe interpretar el archivo como HTML moderno. Siempre va primero.' },
+      { q: '¿Dónde debe ir la etiqueta <title>?', o: ['Dentro de <body>', 'Dentro de <head>', 'Antes de <!DOCTYPE>', 'Al final del archivo'], c: 1, e: 'El título es un metadato: va en el <head> y se muestra en la pestaña del navegador, no dentro de la página.' },
+      { q: '¿Qué contiene la etiqueta <body>?', o: ['Los metadatos del documento', 'Todo el contenido visible de la página', 'Solo las imágenes', 'La configuración del navegador'], c: 1, e: 'En el <body> vive todo lo que el visitante ve: textos, imágenes, enlaces, listas…' },
+      { q: 'Si las tildes y la ñ se ven como símbolos raros, ¿qué falta probablemente?', o: ['<meta charset="UTF-8">', '<title>', 'Un comentario', '<!DOCTYPE html>'], c: 0, e: 'El charset UTF-8 le dice al navegador cómo interpretar los caracteres. Sin él, tildes y eñes pueden verse mal.' },
+      { q: '¿Quién puede ver los comentarios <!-- … -->?', o: ['Todos los visitantes de la página', 'Solo quien lee el código fuente', 'Solo el navegador', 'Nadie, se borran al guardar'], c: 1, e: 'Los comentarios no se muestran en la página: son notas al margen para quien escribe o lee el código.' }
+    ],
+    s3: [
+      { q: '¿Cuántos <h1> conviene tener por página?', o: ['Uno solo, como título principal', 'Uno por cada párrafo', 'Mínimo cinco', 'Ninguno, está prohibido'], c: 0, e: 'El <h1> es el título principal: la buena práctica es usar uno solo y organizar lo demás con h2, h3…' },
+      { q: '¿Por qué NO conviene usar <br><br> para separar párrafos?', o: ['Porque hace la página más lenta', 'Porque pierde el significado semántico: cada párrafo debe ser un <p>', 'Porque <br> no existe en HTML5', 'Porque <br> necesita cierre'], c: 1, e: 'Cada idea va en su <p>. Usar <br> repetidos rompe la semántica y dificulta el trabajo del navegador y los lectores de pantalla.' },
+      { q: '¿Cuándo usás <ol> en lugar de <ul>?', o: ['Cuando el orden de los ítems importa (pasos, rankings)', 'Cuando la lista es muy larga', 'Cuando los ítems llevan viñetas redondas', 'Nunca, son intercambiables'], c: 0, e: '<ol> es "ordered list": numerada. Si el orden importa (una receta, un podio), va <ol>; si no, <ul>.' },
+      { q: '¿Qué etiqueta envuelve cada ítem de una lista?', o: ['<item>', '<li>', '<ul>', '<punto>'], c: 1, e: '<li> = list item. Va dentro de <ul> o de <ol>, una por cada elemento de la lista.' },
+      { q: '¿Qué tienen en común <br> y <hr>?', o: ['Las dos crean líneas horizontales', 'Las dos son etiquetas vacías (void): no llevan cierre', 'Las dos van solo en el <head>', 'Las dos necesitan el atributo href'], c: 1, e: 'Ambas son void elements: no envuelven contenido, así que no tienen etiqueta de cierre.' }
+    ],
+    s4: [
+      { q: '¿Qué define el atributo href?', o: ['El color del enlace', 'El destino al que lleva el enlace', 'El tamaño del texto', 'La velocidad de carga'], c: 1, e: 'href = hypertext reference: la dirección (URL o ancla) a la que viaja quien hace clic.' },
+      { q: '¿Qué hace target="_blank"?', o: ['Pone el enlace en negrita', 'Borra el enlace', 'Abre el destino en una pestaña nueva', 'Hace el enlace invisible'], c: 2, e: 'Con _blank el destino se abre en otra pestaña y el lector no pierde la página original.' },
+      { q: '¿Por qué se agrega rel="noopener noreferrer" junto a target="_blank"?', o: ['Para que el enlace cargue más rápido', 'Por seguridad: evita que la pestaña nueva manipule a la original', 'Para cambiar el color del enlace', 'Es obligatorio en todos los enlaces'], c: 1, e: 'Es una medida de seguridad recomendada siempre que se abre una pestaña nueva.' },
+      { q: '¿Cuál es el mejor texto para un enlace?', o: ['"Clic aquí"', '"Enlace"', 'Un texto descriptivo, como "Descargá la guía de estudio"', 'La URL completa escrita a mano'], c: 2, e: 'El texto debe anticipar a dónde lleva el enlace. "Clic aquí" no informa nada y perjudica la accesibilidad.' },
+      { q: 'Para que href="#contacto" funcione, ¿qué necesita el destino?', o: ['Un atributo id="contacto"', 'Un atributo class="contacto"', 'Estar en otra página', 'Un atributo target'], c: 0, e: 'Las anclas internas funcionan en pareja: href="#nombre" en el enlace + id="nombre" en el elemento destino.' }
+    ],
+    s5: [
+      { q: '¿Por qué <img> no tiene etiqueta de cierre?', o: ['Porque es un error del lenguaje', 'Porque es una etiqueta vacía (void): no envuelve contenido', 'Porque las imágenes se cierran solas', 'Sí tiene cierre: </img>'], c: 1, e: '<img> no envuelve nada: la imagen vive en la propia etiqueta, igual que <br> y <hr>.' },
+      { q: '¿Para qué sirve el atributo alt?', o: ['Para hacer la imagen más grande', 'Para describir la imagen: clave para accesibilidad y para cuando no carga', 'Para elegir el formato de la imagen', 'Para animar la imagen'], c: 1, e: 'El alt lo leen los lectores de pantalla y se muestra si la imagen falla. Nunca se omite.' },
+      { q: '¿Cuál de estos anidamientos es correcto?', o: ['<p><strong>Hola</p></strong>', '<strong><p>Hola</strong></p>', '<p><strong>Hola</strong></p>', '<p></strong>Hola<strong></p>'], c: 2, e: 'La etiqueta que se abre último se cierra primero, como cajas dentro de cajas: <p> afuera, <strong> adentro.' },
+      { q: '¿Qué es un atributo booleano como disabled?', o: ['Un atributo que siempre necesita un valor numérico', 'Un atributo que con solo estar presente ya vale "sí"', 'Un atributo que cambia el color', 'Un atributo exclusivo de <img>'], c: 1, e: 'Los booleanos no necesitan valor: <input disabled> ya significa "este campo está desactivado".' },
+      { q: '¿Qué formato conviene para un logo con fondo transparente?', o: ['JPG', 'PNG', 'TXT', 'MP3'], c: 1, e: 'PNG soporta transparencia, por eso es el preferido para logos y gráficos. JPG es mejor para fotografías.' }
+    ]
+  };
+  document.querySelectorAll('.mcq').forEach(function (cont) {
+    var datos = MCQ[cont.dataset.set];
+    if (!datos) return;
+    var score = 0, answered = 0;
+    var marcador = document.createElement('div');
+    marcador.className = 'mcq-score';
+    marcador.textContent = 'Puntaje: 0 / ' + datos.length;
+    cont.appendChild(marcador);
+    datos.forEach(function (item, qi) {
+      var qd = document.createElement('div');
+      qd.className = 'mcq-q';
+      var h = document.createElement('p');
+      h.className = 'mcq-text';
+      h.textContent = (qi + 1) + '. ' + item.q;
+      qd.appendChild(h);
+      var done = false;
+      item.o.forEach(function (op, oi) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'mcq-opt';
+        b.textContent = op;
+        b.addEventListener('click', function () {
+          if (done) return;
+          done = true;
+          answered++;
+          var exp = document.createElement('div');
+          exp.className = 'mcq-exp';
+          if (oi === item.c) {
+            score++;
+            b.classList.add('correct');
+            exp.textContent = '✅ ¡Correcto! ' + item.e;
+          } else {
+            b.classList.add('wrong');
+            qd.querySelectorAll('.mcq-opt')[item.c].classList.add('correct');
+            exp.textContent = '❌ No es esa. ' + item.e;
+          }
+          qd.querySelectorAll('.mcq-opt').forEach(function (x) { x.disabled = true; });
+          exp.style.display = 'block';
+          qd.appendChild(exp);
+          marcador.textContent = 'Puntaje: ' + score + ' / ' + datos.length +
+            (answered === datos.length ? (score === datos.length ? ' · 🏆 ¡Puntaje perfecto!' : ' · ¡Completaste el cuestionario!') : '');
+        });
+        qd.appendChild(b);
+      });
+      cont.appendChild(qd);
+    });
+  });
+
+  /* ---------- Sección 6: IDE con numeración de líneas ---------- */
+  var ideCode = $id('ideCode');
+  var ideGutter = $id('ideGutter');
+  var idePreview = $id('idePreview');
+  function syncGutter() {
+    if (!ideGutter) return;
+    var lineas = ideCode.value.split('\n').length;
+    if (lineas < 1) lineas = 1;
+    if (ideGutter.childElementCount !== lineas) {
+      ideGutter.innerHTML = '';
+      for (var i = 0; i < lineas; i++) ideGutter.appendChild(document.createElement('span'));
+    }
+    ideGutter.scrollTop = ideCode.scrollTop;
+  }
+  if (ideCode) {
+    tabHandler(ideCode);
+    ideCode.addEventListener('input', syncGutter);
+    ideCode.addEventListener('scroll', function () { if (ideGutter) ideGutter.scrollTop = ideCode.scrollTop; });
+    syncGutter();
+    enEl('ideRun', 'click', function () {
+      if (idePreview) idePreview.innerHTML = ideCode.value;
+    });
+    enEl('ideDl', 'click', function () {
+      descargarHTML(ideCode.value, 'mi-pagina-personal.html');
+    });
+    enEl('idePrint', 'click', function () {
+      window.print();
+    });
+  }
+
+  /* ---------- Sección 7: glosario con flashcards + buscador ---------- */
+  var GLOS = [
+    { n: 'HTML', i: '🌐', d: 'HyperText Markup Language: el lenguaje de marcado con el que se construyen las páginas web.', e: '<p>Hola web</p>', s: 0 },
+    { n: '<!DOCTYPE>', i: '📜', d: 'Declaración que avisa al navegador que el documento es HTML moderno. Siempre va primero.', e: '<!DOCTYPE html>', s: 1 },
+    { n: '<html>', i: '🌳', d: 'Elemento raíz: envuelve todo el documento. Lleva el atributo lang.', e: '<html lang="es">', s: 1 },
+    { n: '<head>', i: '🧠', d: 'Contiene los metadatos del documento: información que no se ve en la página.', e: '<head> … </head>', s: 1 },
+    { n: '<body>', i: '🫀', d: 'Contiene todo el contenido visible: textos, imágenes, enlaces, listas.', e: '<body> … </body>', s: 1 },
+    { n: '<title>', i: '🏷️', d: 'Título del documento: se muestra en la pestaña del navegador. Va en el head.', e: '<title>Mi página</title>', s: 1 },
+    { n: '<meta>', i: 'ℹ️', d: 'Información sobre el documento, como la codificación de caracteres. Es void.', e: '<meta charset="UTF-8">', s: 1 },
+    { n: '<!-- -->', i: '📝', d: 'Comentario: nota al margen que solo ve quien lee el código, nunca el visitante.', e: '<!-- Sección de inicio -->', s: 1 },
+    { n: '<h1>–<h6>', i: '📰', d: 'Encabezados jerárquicos: h1 es el título principal y h6 el menos importante.', e: '<h1>Título</h1>', s: 2 },
+    { n: '<p>', i: '✍️', d: 'Párrafo: envuelve cada bloque de texto con una idea completa.', e: '<p>Hola mundo</p>', s: 2 },
+    { n: '<br>', i: '↩️', d: 'Salto de línea dentro de un texto. Etiqueta vacía: no lleva cierre.', e: 'Verso 1<br>Verso 2', s: 2 },
+    { n: '<hr>', i: '➖', d: 'Línea horizontal separadora de temas. También es etiqueta vacía.', e: '<hr>', s: 2 },
+    { n: '<ul>', i: '🔘', d: 'Lista desordenada (con viñetas), para ítems donde el orden no importa.', e: '<ul><li>Pan</li></ul>', s: 2 },
+    { n: '<ol>', i: '🔢', d: 'Lista ordenada (numerada), para pasos o rankings. Acepta type y start.', e: '<ol><li>Paso 1</li></ol>', s: 2 },
+    { n: '<li>', i: '▪️', d: 'Ítem de lista: cada elemento dentro de una <ul> o una <ol>.', e: '<li>Hobby</li>', s: 2 },
+    { n: '<a>', i: '🔗', d: 'Enlace (anchor): conecta tu página con otros destinos. El corazón de la web.', e: '<a href="…">Ir</a>', s: 3 },
+    { n: 'href', i: '🎯', d: 'Atributo de <a> que define el destino: una URL o un ancla interna #id.', e: 'href="https://ceibal.edu.uy"', s: 3 },
+    { n: 'target', i: '🪟', d: 'Atributo de <a>: con valor _blank abre el destino en pestaña nueva.', e: 'target="_blank"', s: 3 },
+    { n: '<img>', i: '🖼️', d: 'Inserta una imagen. Etiqueta vacía: no tiene cierre.', e: '<img src="foto.jpg" alt="…">', s: 4 },
+    { n: 'src', i: '📂', d: 'Atributo de <img>: indica dónde está la imagen (URL o archivo local).', e: 'src="fotos/perro.png"', s: 4 },
+    { n: 'alt', i: '♿', d: 'Texto alternativo de la imagen. Clave para accesibilidad. Nunca se omite.', e: 'alt="Gato al sol"', s: 4 },
+    { n: 'width', i: '↔️', d: 'Atributo de <img>: ancho de la imagen en píxeles.', e: 'width="300"', s: 4 },
+    { n: 'height', i: '↕️', d: 'Atributo de <img>: alto de la imagen en píxeles.', e: 'height="200"', s: 4 },
+    { n: 'Lenguaje de marcado', i: '🖍️', d: 'Lenguaje que describe y organiza contenido con marcas, como resaltadores de colores.', e: '<p>esto es un párrafo</p>', s: 0 },
+    { n: 'Navegador', i: '🧭', d: 'Programa intérprete: lee el código HTML y lo convierte en la página que ves.', e: 'Chrome, Firefox…', s: 0 },
+    { n: 'Etiqueta vacía', i: '⭕', d: 'Void element: etiqueta sin cierre porque no envuelve contenido.', e: '<br> <hr> <img> <input>', s: 4 },
+    { n: 'Atributo', i: '⚙️', d: 'Información extra dentro de la etiqueta de apertura, con formato nombre="valor".', e: '<html lang="es">', s: 4 },
+    { n: 'Anidamiento', i: '📦', d: 'Etiquetas dentro de etiquetas: la que se abre último se cierra primero.', e: '<p><strong>Hola</strong></p>', s: 4 }
+  ];
+  var grid = $id('glosGrid');
+  var vacio = $id('glosEmpty');
+  var nombresSec = ['Sección 1', 'Sección 2', 'Sección 3', 'Sección 4', 'Sección 5'];
+  if (grid) GLOS.forEach(function (g, idx) {
+    var card = document.createElement('label');
+    card.className = 'flip';
+    card.dataset.txt = (g.n + ' ' + g.d).toLowerCase();
+    var chk = document.createElement('input');
+    chk.type = 'checkbox';
+    chk.setAttribute('aria-label', 'Girar tarjeta de ' + g.n);
+    var inner = document.createElement('div');
+    inner.className = 'flip-inner';
+    var front = document.createElement('div');
+    front.className = 'flip-face';
+    front.innerHTML = '<div class="fc-icon">' + g.i + '</div><div class="fc-name"></div><div class="fc-hint">Tocá para girar</div>';
+    front.querySelector('.fc-name').textContent = g.n;
+    var back = document.createElement('div');
+    back.className = 'flip-face flip-back';
+    var defP = document.createElement('p');
+    defP.textContent = g.d;
+    var code = document.createElement('code');
+    code.textContent = g.e;
+    var link = document.createElement('button');
+    link.type = 'button';
+    link.className = 'fc-link';
+    link.textContent = '→ Ver en ' + nombresSec[g.s];
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      go(g.s);
+    });
+    back.appendChild(defP);
+    back.appendChild(code);
+    back.appendChild(link);
+    inner.appendChild(front);
+    inner.appendChild(back);
+    card.appendChild(chk);
+    card.appendChild(inner);
+    grid.appendChild(card);
+  });
+  enEl('glosSearch', 'input', function () {
+    if (!grid) return;
+    var q = this.value.trim().toLowerCase();
+    var visibles = 0;
+    grid.querySelectorAll('.flip').forEach(function (c) {
+      var ver = !q || c.dataset.txt.indexOf(q) !== -1;
+      c.style.display = ver ? '' : 'none';
+      if (ver) visibles++;
+    });
+    if (vacio) vacio.hidden = visibles > 0;
+  });
+
+  /* ---------- Inicio ---------- */
+  go(0);
+  enEl('printBtn', 'click', function () { window.print(); });
+})();
+</script>
+</body>
+</html>

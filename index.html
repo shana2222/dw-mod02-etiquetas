@@ -1,0 +1,3825 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHANUKI · Módulo 1 · Fundamentos de HTML</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   SHANUKI HTML · Módulo 2
+   Sistema de diseño Cyberpunk/Neón · SOLO rgb() literales
+   ============================================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: rgb(13, 13, 26);
+  color: rgb(248, 249, 255);
+  line-height: 1.7;
+  font-size: 18px;
+  padding-bottom: 92px;
+  transition: background .3s ease, color .3s ease;
+}
+
+/* ---------------- MODO CLARO ---------------- */
+body.light { background: rgb(240, 244, 255); color: rgb(26, 26, 46); }
+
+/* ---------- Barra de progreso ---------- */
+#progressWrap {
+  position: fixed; top: 0; left: 0; right: 0; height: 6px;
+  background: rgb(26, 26, 46); z-index: 500;
+}
+body.light #progressWrap { background: rgb(210, 218, 240); }
+#progressBar {
+  height: 100%; width: 12.5%;
+  background: linear-gradient(90deg, rgb(0, 245, 255), rgb(255, 77, 255));
+  transition: width .35s ease;
+}
+
+/* ---------- Encabezado ---------- */
+header.top {
+  text-align: center;
+  padding: 26px 16px 12px;
+  background: rgb(26, 26, 46);
+  border-bottom: 1px solid rgba(0, 245, 255, .5);
+}
+body.light header.top {
+  background: rgb(255, 255, 255);
+  border-bottom: 1px solid rgba(0, 139, 139, .3);
+}
+.logo {
+  font-family: 'Orbitron', sans-serif; font-weight: 900;
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  color: rgb(0, 245, 255);
+  letter-spacing: 1px; display: inline-block;
+  text-shadow: 0 0 14px rgba(0, 245, 255, .5);
+  animation: glitch 5s infinite ease;
+}
+body.light .logo { color: rgb(0, 90, 90); text-shadow: none; }
+@keyframes glitch {
+  0%, 92%, 100% { transform: translateX(0); }
+  94% { transform: translateX(2px); text-shadow: -2px 0 rgb(255, 77, 255), 0 0 14px rgba(0, 245, 255, .5); }
+  96% { transform: translateX(-2px); text-shadow: 2px 0 rgb(0, 245, 255); }
+  98% { transform: translateX(1px); }
+}
+.hdr-sub {
+  font-family: 'Rajdhani', sans-serif; font-weight: 600;
+  letter-spacing: 3px; font-size: .95rem; margin-top: 2px;
+  color: rgb(213, 218, 240);
+}
+body.light .hdr-sub { color: rgb(74, 74, 106); }
+.hdr-section {
+  font-family: 'Rajdhani', sans-serif; font-weight: 700;
+  font-size: 1.3rem; margin-top: 6px; color: rgb(255, 215, 0);
+}
+body.light .hdr-section { color: rgb(138, 109, 0); }
+.hdr-progress-label { font-size: .82rem; margin-top: 2px; color: rgb(213, 218, 240); }
+body.light .hdr-progress-label { color: rgb(74, 74, 106); }
+
+/* ---------- Toggle tema ---------- */
+#themeToggle {
+  position: fixed; top: 14px; right: 14px; z-index: 510;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: rgb(22, 33, 62); color: rgb(255, 215, 0);
+  border: 1px solid rgba(0, 245, 255, .5);
+  font-size: 1.25rem; cursor: pointer;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+body.light #themeToggle {
+  background: rgb(226, 232, 240); color: rgb(138, 109, 0);
+  border-color: rgba(0, 139, 139, .3);
+}
+#themeToggle:hover { transform: scale(1.08); box-shadow: 0 0 20px rgba(0, 245, 255, .3); }
+
+#btnPDF {
+  position: fixed; top: 68px; right: 14px; z-index: 510;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: rgb(22, 33, 62); color: rgb(255, 77, 255);
+  border: 1px solid rgba(255, 77, 255, .5);
+  font-size: 1.2rem; cursor: pointer;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+body.light #btnPDF {
+  background: rgb(226, 232, 240); color: rgb(160, 24, 98);
+  border-color: rgba(160, 24, 98, .35);
+}
+#btnPDF:hover { transform: scale(1.08); box-shadow: 0 0 20px rgba(255, 77, 255, .35); }
+#btnPDF:disabled { opacity: .5; cursor: wait; transform: none; }
+@media print { #btnPDF { display: none; } }
+
+/* ---------- Pestañas ---------- */
+nav.tabs {
+  position: sticky; top: 6px; z-index: 400;
+  display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+  padding: 10px 8px; background: rgb(13, 13, 26);
+  border-bottom: 1px solid rgba(0, 245, 255, .5);
+}
+body.light nav.tabs { background: rgb(240, 244, 255); border-bottom-color: rgba(0, 139, 139, .3); }
+.tab {
+  font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: .95rem;
+  background: rgb(22, 33, 62); color: rgb(248, 249, 255);
+  border: 1px solid rgba(0, 245, 255, .5);
+  border-radius: 20px; padding: 7px 14px; cursor: pointer;
+  transition: all .25s ease;
+}
+body.light .tab {
+  background: rgb(226, 232, 240); color: rgb(26, 26, 46);
+  border-color: rgba(0, 139, 139, .3);
+}
+.tab:hover { border-color: rgb(0, 245, 255); }
+.tab.active {
+  background: linear-gradient(90deg, rgb(0, 245, 255), rgb(255, 77, 255));
+  color: rgb(13, 13, 26); border-color: transparent;
+}
+
+/* ---------- Secciones ---------- */
+.section { display: none; max-width: 980px; margin: 0 auto; padding: 26px 18px 40px; }
+.section.active { display: block; animation: fadeIn .4s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Tipografía de contenido ---------- */
+.t-h2 {
+  font-family: 'Orbitron', sans-serif; font-weight: 700;
+  font-size: clamp(1.3rem, 3.4vw, 1.75rem);
+  color: rgb(0, 245, 255); margin: 6px 0 6px;
+  line-height: 1.35;
+}
+body.light .t-h2 { color: rgb(0, 90, 90); }
+.t-lead {
+  font-size: 1.06rem; color: rgb(213, 218, 240);
+  margin-bottom: 24px; border-left: 3px solid rgb(255, 77, 255);
+  padding-left: 14px;
+}
+body.light .t-lead { color: rgb(74, 74, 106); border-left-color: rgb(160, 24, 98); }
+.t-h3 {
+  font-family: 'Rajdhani', sans-serif; font-weight: 700;
+  font-size: 1.4rem; color: rgb(255, 215, 0);
+  margin: 34px 0 10px; padding-bottom: 5px;
+  border-bottom: 1px solid rgba(0, 245, 255, .25);
+}
+body.light .t-h3 { color: rgb(138, 109, 0); border-bottom-color: rgba(0, 139, 139, .25); }
+.section p { margin-bottom: 14px; }
+.section strong { color: rgb(0, 255, 136); }
+body.light .section strong { color: rgb(0, 77, 0); }
+code.inline {
+  font-family: 'Courier Prime', monospace;
+  background: rgb(30, 30, 30); color: rgb(78, 201, 176);
+  padding: 2px 6px; border-radius: 4px; font-size: .93em;
+}
+body.light code.inline { background: rgb(226, 232, 240); color: rgb(0, 90, 90); }
+
+/* ---------- Tarjeta de idea clave ---------- */
+.clave {
+  background: rgba(0, 255, 136, .08);
+  border-left: 4px solid rgb(0, 255, 136);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 16px; margin: 18px 0;
+}
+body.light .clave { background: rgba(0, 77, 0, .07); border-left-color: rgb(0, 77, 0); }
+.alerta {
+  background: rgba(255, 92, 120, .08);
+  border-left: 4px solid rgb(255, 92, 120);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 16px; margin: 18px 0;
+}
+.cuando {
+  background: rgba(255, 215, 0, .08);
+  border-left: 4px solid rgb(255, 215, 0);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 16px; margin: 16px 0;
+}
+body.light .cuando { background: rgba(138, 109, 0, .08); border-left-color: rgb(138, 109, 0); }
+.cuando b { color: rgb(255, 215, 0); }
+body.light .cuando b { color: rgb(138, 109, 0); }
+
+/* ============================================================
+   RESALTADO DE SINTAXIS NATIVO · Paleta VS Code Dark+
+   Los <span> los inyecta el tokenizador propio en JS.
+   ============================================================ */
+.code, .ed-pre {
+  font-family: 'Courier Prime', 'Consolas', monospace;
+  background: rgb(30, 30, 30);
+  color: rgb(212, 212, 212);
+  border: 1px solid rgb(60, 60, 60);
+  border-left: 4px solid rgb(86, 156, 214);
+  border-radius: 8px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-size: .93rem;
+  line-height: 1.6;
+  white-space: pre;
+  margin: 14px 0;
+  tab-size: 2;
+}
+/* En modo claro el bloque de código SIGUE siendo oscuro:
+   así el resaltado Dark+ conserva su contraste real. */
+
+/* --- Tokens VS Code Dark+ --- */
+.tk-tag   { color: rgb(86, 156, 214); }   /* azul   · <div>            */
+.tk-name  { color: rgb(78, 201, 176); }   /* verde  · nombre etiqueta  */
+.tk-attr  { color: rgb(156, 220, 254); }  /* celeste· atributo         */
+.tk-str   { color: rgb(206, 145, 120); }  /* naranja· "valor"          */
+.tk-com   { color: rgb(106, 153, 85); font-style: italic; } /* verde comentario */
+.tk-punc  { color: rgb(212, 212, 212); }
+.tk-sel   { color: rgb(215, 186, 125); }  /* CSS selector              */
+.tk-prop  { color: rgb(156, 220, 254); }  /* CSS propiedad             */
+.tk-val   { color: rgb(206, 145, 120); }  /* CSS valor                 */
+.tk-num   { color: rgb(181, 206, 168); }  /* números                   */
+.tk-key   { color: rgb(197, 134, 192); }  /* JS keyword (if, var)      */
+.tk-fn    { color: rgb(220, 220, 170); }  /* JS función                */
+.tk-lit   { color: rgb(86, 156, 214); }   /* true/false/null           */
+
+/* Etiqueta del lenguaje arriba del bloque */
+.code-wrap { position: relative; margin: 16px 0; }
+.code-lang {
+  position: absolute; top: 0; right: 0;
+  font-family: 'Rajdhani', sans-serif; font-weight: 700;
+  font-size: .72rem; letter-spacing: 1.5px;
+  background: rgb(86, 156, 214); color: rgb(30, 30, 30);
+  padding: 2px 10px; border-radius: 0 8px 0 8px;
+  z-index: 2;
+}
+.code-wrap .code { margin: 0; }
+
+/* ---------- Editor en vivo (textarea + resaltado espejo) ---------- */
+.editor {
+  background: rgb(22, 33, 62);
+  border: 1px solid rgba(0, 245, 255, .5);
+  border-radius: 10px; padding: 14px; margin: 18px 0;
+}
+body.light .editor { background: rgb(226, 232, 240); border-color: rgba(0, 139, 139, .3); }
+.ed-title {
+  font-family: 'Rajdhani', sans-serif; font-weight: 700;
+  color: rgb(255, 77, 255); margin-bottom: 8px; font-size: 1.05rem;
+}
+body.light .ed-title { color: rgb(160, 24, 98); }
+.ed-stack { position: relative; }
+.ed-area, .ed-pre {
+  width: 100%; min-height: 150px;
+  font-family: 'Courier Prime', monospace;
+  font-size: .93rem; line-height: 1.6;
+  padding: 12px; border-radius: 8px;
+  white-space: pre; overflow: auto; tab-size: 2;
+  border: 1px solid rgb(60, 60, 60);
+}
+.ed-pre {
+  position: absolute; inset: 0; margin: 0;
+  pointer-events: none; border-left: 1px solid rgb(60, 60, 60);
+  z-index: 1;
+}
+.ed-area {
+  position: relative; z-index: 2;
+  background: transparent;
+  color: transparent;
+  caret-color: rgb(0, 245, 255);
+  resize: vertical;
+}
+.ed-area::selection { background: rgba(86, 156, 214, .45); }
+.ed-back {
+  position: absolute; inset: 0;
+  background: rgb(30, 30, 30);
+  border-radius: 8px; z-index: 0;
+}
+.ed-out {
+  margin-top: 12px; min-height: 70px;
+  background: rgb(255, 255, 255); color: rgb(20, 20, 20);
+  border: 1px dashed rgba(0, 245, 255, .5);
+  border-radius: 8px; padding: 12px;
+}
+.ed-out-label {
+  font-family: 'Rajdhani', sans-serif; font-weight: 700;
+  font-size: .85rem; letter-spacing: 1px;
+  color: rgb(0, 255, 136); margin: 10px 0 4px;
+}
+body.light .ed-out-label { color: rgb(0, 77, 0); }
+
+/* ---------- Botones ---------- */
+.btn {
+  font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: .95rem;
+  border: none; border-radius: 8px; padding: 9px 16px;
+  cursor: pointer; margin: 8px 6px 0 0;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 0 14px rgba(0, 245, 255, .4); }
+.btn-run   { background: rgb(0, 255, 136); color: rgb(13, 13, 26); }
+.btn-clear { background: rgb(255, 92, 120); color: rgb(255, 255, 255); }
+.btn-dl    { background: rgb(0, 245, 255); color: rgb(13, 13, 26); }
+.btn-alt   { background: rgb(255, 215, 0); color: rgb(13, 13, 26); }
+.btn-sec   { background: rgb(255, 77, 255); color: rgb(255, 255, 255); }
+
+/* ---------- Comparación visual de dos páginas ---------- */
+.compara { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+.mini-page {
+  background: rgb(22, 33, 62);
+  border: 1px solid rgba(0, 245, 255, .5);
+  border-radius: 10px; padding: 10px;
+}
+body.light .mini-page { background: rgb(226, 232, 240); border-color: rgba(0, 139, 139, .3); }
+.mp-title {
+  font-family: 'Rajdhani', sans-serif; font-weight: 700;
+  font-size: .88rem; text-align: center; margin-bottom: 8px;
+}
+.mp-zone {
+  font-family: 'Courier Prime', monospace; font-size: .82rem;
+  text-align: center; padding: 9px 6px; margin-bottom: 6px;
+  border-radius: 6px; border: 1px dashed rgb(120, 120, 140);
+}
+.mp-gris   { background: rgba(120, 120, 140, .18); color: rgb(160, 160, 175); }
+.mp-header { background: rgba(0, 245, 255, .16);   color: rgb(0, 245, 255);   border-color: rgb(0, 245, 255); }
+.mp-nav    { background: rgba(255, 215, 0, .16);   color: rgb(255, 215, 0);   border-color: rgb(255, 215, 0); }
+.mp-main   { background: rgba(0, 255, 136, .16);   color: rgb(0, 255, 136);   border-color: rgb(0, 255, 136); padding: 20px 6px; }
+.mp-footer { background: rgba(255, 77, 255, .16);  color: rgb(255, 77, 255);  border-color: rgb(255, 77, 255); }
+body.light .mp-header { color: rgb(0, 90, 90); border-color: rgb(0, 90, 90); }
+body.light .mp-nav    { color: rgb(138, 109, 0); border-color: rgb(138, 109, 0); }
+body.light .mp-main   { color: rgb(0, 77, 0); border-color: rgb(0, 77, 0); }
+body.light .mp-footer { color: rgb(160, 24, 98); border-color: rgb(160, 24, 98); }
+
+/* ---------- Tablas ---------- */
+.tabla-wrap { overflow-x: auto; margin: 18px 0; }
+.tabla { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.tabla th, .tabla td {
+  border: 1px solid rgba(0, 245, 255, .3);
+  padding: 10px 12px; text-align: left;
+}
+body.light .tabla th, body.light .tabla td { border-color: rgba(0, 139, 139, .3); }
+.tabla th {
+  background: rgb(22, 33, 62); color: rgb(255, 215, 0);
+  font-family: 'Rajdhani', sans-serif; font-weight: 700;
+}
+body.light .tabla th { background: rgb(226, 232, 240); color: rgb(138, 109, 0); }
+.tabla tr:nth-child(even) td { background: rgba(22, 33, 62, .45); }
+body.light .tabla tr:nth-child(even) td { background: rgba(226, 232, 240, .55); }
+
+/* ---------- Actividades ---------- */
+.actividad {
+  background: rgb(22, 33, 62);
+  border: 1px solid rgba(255, 77, 255, .45);
+  border-radius: 12px; padding: 18px; margin: 24px 0;
+}
+body.light .actividad { background: rgb(226, 232, 240); border-color: rgba(160, 24, 98, .35); }
+.act-title {
+  font-family: 'Rajdhani', sans-serif; font-weight: 700;
+  font-size: 1.15rem; color: rgb(255, 77, 255); margin-bottom: 8px;
+}
+body.light .act-title { color: rgb(160, 24, 98); }
+.fb { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-weight: 600; min-height: 1px; }
+.fb.ok  { background: rgba(0, 255, 136, .14); color: rgb(0, 255, 136); }
+.fb.err { background: rgba(255, 92, 120, .14); color: rgb(255, 92, 120); }
+body.light .fb.ok { background: rgba(0, 77, 0, .12); color: rgb(0, 77, 0); }
+
+/* Ordenar tarjetas */
+.orden-pool { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.orden-card {
+  background: rgb(13, 13, 26); border: 1px solid rgba(0, 245, 255, .5);
+  border-radius: 8px; padding: 10px 12px; cursor: grab;
+  font-family: 'Courier Prime', monospace; font-size: .9rem;
+}
+body.light .orden-card { background: rgb(255, 255, 255); border-color: rgba(0, 139, 139, .3); }
+.orden-card.dragging { opacity: .45; }
+
+/* Drag & drop banco → huecos */
+.df-bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.df-item {
+  background: rgb(13, 13, 26); border: 1px solid rgb(255, 215, 0);
+  color: rgb(255, 215, 0); border-radius: 20px;
+  padding: 7px 14px; cursor: grab;
+  font-family: 'Courier Prime', monospace; font-size: .88rem;
+}
+body.light .df-item { background: rgb(255, 255, 255); color: rgb(138, 109, 0); border-color: rgb(138, 109, 0); }
+.df-item.usado { opacity: .28; cursor: not-allowed; }
+.df-slot {
+  display: inline-block; min-width: 130px;
+  border-bottom: 2px dashed rgb(0, 245, 255);
+  padding: 3px 8px; margin: 0 3px;
+  font-family: 'Courier Prime', monospace;
+  color: rgb(213, 218, 240);
+}
+body.light .df-slot { color: rgb(74, 74, 106); border-bottom-color: rgb(0, 90, 90); }
+.df-slot.over { background: rgba(0, 245, 255, .18); }
+.df-slot.ok   { border-bottom-color: rgb(0, 255, 136); color: rgb(0, 255, 136); }
+.df-slot.bad  { border-bottom-color: rgb(255, 92, 120); background: rgba(255, 92, 120, .18); }
+.df-zonas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.df-zone {
+  min-height: 96px; border: 2px dashed rgba(0, 245, 255, .5);
+  border-radius: 10px; padding: 10px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.df-zone.over { background: rgba(0, 245, 255, .1); }
+.df-zone.bad  { border-color: rgb(255, 92, 120); }
+.df-zone-t {
+  font-family: 'Rajdhani', sans-serif; font-weight: 700;
+  color: rgb(0, 245, 255); font-size: .95rem;
+}
+body.light .df-zone-t { color: rgb(0, 90, 90); }
+
+/* Completar espacios */
+input.bl {
+  font-family: 'Courier Prime', monospace; font-size: .9rem;
+  background: rgb(13, 13, 26); color: rgb(0, 245, 255);
+  border: 1px solid rgba(0, 245, 255, .5);
+  border-radius: 6px; padding: 4px 8px; width: 130px; margin: 0 3px;
+}
+body.light input.bl { background: rgb(255, 255, 255); color: rgb(0, 90, 90); border-color: rgba(0, 139, 139, .4); }
+input.bl.ok  { border-color: rgb(0, 255, 136); color: rgb(0, 255, 136); }
+input.bl.bad { border-color: rgb(255, 92, 120); color: rgb(255, 92, 120); }
+
+/* Múltiple opción */
+.mcq-q { margin-bottom: 18px; }
+.mcq-q > p { font-weight: 600; margin-bottom: 8px; }
+.mcq-opt {
+  display: block; width: 100%; text-align: left;
+  background: rgb(13, 13, 26); color: rgb(248, 249, 255);
+  border: 1px solid rgba(0, 245, 255, .4);
+  border-radius: 8px; padding: 9px 12px; margin-bottom: 6px;
+  cursor: pointer; font-size: .95rem; font-family: 'Inter', sans-serif;
+}
+body.light .mcq-opt { background: rgb(255, 255, 255); color: rgb(26, 26, 46); border-color: rgba(0, 139, 139, .3); }
+.mcq-opt:hover:not(:disabled) { border-color: rgb(0, 245, 255); }
+.mcq-opt.correct { background: rgba(0, 255, 136, .18); border-color: rgb(0, 255, 136); }
+.mcq-opt.wrong   { background: rgba(255, 92, 120, .18); border-color: rgb(255, 92, 120); }
+.mcq-exp {
+  display: none; font-size: .9rem; padding: 9px 12px;
+  border-left: 3px solid rgb(255, 215, 0);
+  background: rgba(255, 215, 0, .08); border-radius: 0 6px 6px 0;
+  margin-top: 4px;
+}
+.mcq-score {
+  font-family: 'Orbitron', sans-serif; font-weight: 700;
+  color: rgb(255, 215, 0); text-align: right; margin-top: 8px;
+}
+body.light .mcq-score { color: rgb(138, 109, 0); }
+
+/* ---------- Bloque de sintaxis: código + simulador lado a lado ---------- */
+.sintaxis {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 18px; align-items: start; margin: 16px 0;
+}
+.sintaxis .code-wrap { margin: 0; }
+
+/* ---------- Simulador ---------- */
+.sim {
+  background: rgb(26, 26, 46);
+  border: 1px solid rgba(0, 245, 255, .5);
+  border-radius: 14px; padding: 14px;
+}
+body.light .sim { background: rgb(255, 255, 255); border-color: rgba(0, 139, 139, .3); }
+.sim-label {
+  font-family: 'Rajdhani', sans-serif; font-weight: 700;
+  color: rgb(0, 255, 136); margin-bottom: 8px; font-size: .95rem;
+}
+body.light .sim-label { color: rgb(0, 77, 0); }
+.sim-stack { position: relative; }
+.sim-back {
+  position: absolute; inset: 0;
+  background: rgb(30, 30, 30); border-radius: 8px; z-index: 0;
+}
+.sim-pre, .sim-code {
+  width: 100%; min-height: 170px;
+  font-family: 'Courier Prime', monospace;
+  font-size: .9rem; line-height: 1.6;
+  padding: 12px; border-radius: 8px;
+  white-space: pre; overflow: auto; tab-size: 2;
+  border: 1px solid rgb(60, 60, 60);
+}
+.sim-pre {
+  position: absolute; inset: 0; margin: 0;
+  color: rgb(212, 212, 212);
+  pointer-events: none; z-index: 1;
+}
+.sim-code {
+  position: relative; z-index: 2;
+  background: transparent; color: transparent;
+  caret-color: rgb(0, 245, 255); resize: vertical;
+}
+.sim-code:focus { outline: 2px solid rgb(0, 245, 255); }
+.sim-code::selection { background: rgba(86, 156, 214, .45); }
+.sim-preview {
+  margin-top: 12px; min-height: 90px;
+  background: rgb(255, 255, 255); color: rgb(20, 20, 20);
+  border: 1px dashed rgba(0, 245, 255, .5);
+  border-radius: 8px; padding: 12px;
+}
+.sim-preview img { max-width: 100%; }
+
+/* ---------- Acordeón de actividades ---------- */
+details.acordeon {
+  margin: 26px 0;
+  border: 1px solid rgb(255, 77, 255);
+  border-radius: 14px;
+  background: rgb(22, 33, 62);
+  overflow: hidden;
+}
+body.light details.acordeon { background: rgb(226, 232, 240); border-color: rgb(160, 24, 98); }
+details.acordeon > summary {
+  cursor: pointer; list-style: none;
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 18px;
+  font-family: 'Rajdhani', sans-serif; font-weight: 700;
+  font-size: 1.1rem; color: rgb(255, 77, 255);
+  user-select: none;
+}
+body.light details.acordeon > summary { color: rgb(160, 24, 98); }
+details.acordeon > summary:hover { background: rgba(255, 77, 255, .08); }
+details.acordeon > summary::-webkit-details-marker { display: none; }
+details.acordeon > summary::after {
+  content: '▸'; margin-left: auto;
+  transition: transform .3s ease; color: rgb(0, 245, 255);
+}
+body.light details.acordeon > summary::after { color: rgb(0, 90, 90); }
+details.acordeon[open] > summary::after { transform: rotate(90deg); }
+details.acordeon > .acordeon-body { padding: 4px 18px 18px; }
+
+/* Acordeón interno: cada actividad se despliega sola */
+details.act-item {
+  border: 1px solid rgba(0, 245, 255, .35);
+  border-radius: 10px; margin: 12px 0;
+  background: rgb(13, 13, 26); overflow: hidden;
+}
+body.light details.act-item { background: rgb(255, 255, 255); border-color: rgba(0, 139, 139, .3); }
+details.act-item > summary {
+  cursor: pointer; list-style: none;
+  display: flex; align-items: center; gap: 8px;
+  padding: 11px 14px;
+  font-family: 'Rajdhani', sans-serif; font-weight: 700;
+  font-size: 1rem; color: rgb(0, 245, 255);
+  user-select: none;
+}
+body.light details.act-item > summary { color: rgb(0, 90, 90); }
+details.act-item > summary::-webkit-details-marker { display: none; }
+details.act-item > summary::after {
+  content: '+'; margin-left: auto;
+  font-size: 1.2rem; color: rgb(255, 215, 0);
+}
+details.act-item[open] > summary::after { content: '−'; }
+details.act-item > .act-body { padding: 4px 14px 16px; }
+.act-consigna { font-size: .95rem; margin-bottom: 10px; max-width: 76ch; }
+.btn-check { background: rgb(255, 215, 0); color: rgb(26, 20, 0); }
+
+/* ---------- Checklist de autoevaluación ---------- */
+.checklist {
+  display: flex; flex-direction: column; gap: 8px;
+  margin: 10px 0 14px;
+}
+.checklist label {
+  display: flex; align-items: flex-start; gap: 9px;
+  font-size: .92rem; cursor: pointer;
+}
+.checklist input {
+  accent-color: rgb(0, 255, 136);
+  width: 18px; height: 18px; margin-top: 2px; flex: 0 0 auto;
+}
+
+/* ---------- Zonas de clasificación ---------- */
+.df-zones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.df-zone-title {
+  font-family: 'Rajdhani', sans-serif; font-weight: 700;
+  color: rgb(0, 245, 255); font-size: .95rem; margin-bottom: 4px;
+}
+body.light .df-zone-title { color: rgb(0, 90, 90); }
+
+@media (max-width: 768px) {
+  .sintaxis, .df-zones { grid-template-columns: 1fr; }
+}
+@media print {
+  details.acordeon, details.act-item { open: true; }
+  details.acordeon > .acordeon-body, details.act-item > .act-body { display: block !important; }
+}
+
+/* ========== CARRUSEL DE MICROBLOQUES ========== */
+.microbloques {
+  margin: 26px 0;
+  border: 1px solid rgba(0, 245, 255, .35);
+  border-radius: 16px;
+  background: rgb(22, 33, 62);
+  overflow: hidden;
+}
+body.light .microbloques { background: rgb(240, 244, 248); border-color: rgba(0, 139, 139, .3); }
+
+.mb-bar {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px;
+  background: rgb(13, 13, 26);
+  border-bottom: 1px solid rgba(0, 245, 255, .3);
+}
+body.light .mb-bar { background: rgb(226, 232, 240); border-bottom-color: rgba(0, 139, 139, .25); }
+
+.mb-pasos { display: flex; gap: 6px; flex: 1 1 auto; flex-wrap: wrap; }
+.mb-paso {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 20px;
+  border: 1px solid rgba(0, 245, 255, .3);
+  background: transparent; color: rgb(140, 160, 180);
+  font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: .88rem;
+  cursor: pointer; transition: all .2s ease; white-space: nowrap;
+}
+body.light .mb-paso { color: rgb(90, 100, 110); border-color: rgba(0, 139, 139, .3); }
+.mb-paso:hover { border-color: rgb(0, 245, 255); color: rgb(0, 245, 255); }
+body.light .mb-paso:hover { border-color: rgb(0, 90, 90); color: rgb(0, 90, 90); }
+.mb-paso.visto { border-color: rgb(0, 255, 136); color: rgb(0, 255, 136); }
+body.light .mb-paso.visto { border-color: rgb(0, 110, 60); color: rgb(0, 110, 60); }
+.mb-paso.activo {
+  background: rgb(0, 245, 255); border-color: rgb(0, 245, 255);
+  color: rgb(13, 13, 26); box-shadow: 0 0 12px rgba(0, 245, 255, .5);
+}
+body.light .mb-paso.activo {
+  background: rgb(0, 90, 90); border-color: rgb(0, 90, 90);
+  color: rgb(255, 255, 255); box-shadow: none;
+}
+.mb-paso-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: rgba(0, 245, 255, .18); font-size: .78rem; flex: 0 0 auto;
+}
+body.light .mb-paso-num { background: rgba(0, 139, 139, .15); }
+.mb-paso.activo .mb-paso-num { background: rgba(13, 13, 26, .25); }
+body.light .mb-paso.activo .mb-paso-num { background: rgba(255, 255, 255, .25); }
+
+.mb-progreso { height: 4px; background: rgb(13, 13, 26); }
+body.light .mb-progreso { background: rgb(210, 218, 226); }
+.mb-progreso-fill {
+  height: 100%; width: 0;
+  background: linear-gradient(90deg, rgb(0, 245, 255), rgb(255, 77, 255));
+  transition: width .35s ease;
+}
+
+.mb-vista { padding: 20px 18px; }
+.microbloque { display: none; }
+.microbloque.activo { display: block; animation: mbEntra .35s ease-out; }
+@keyframes mbEntra {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.mb-titulo {
+  font-family: 'Orbitron', sans-serif; font-weight: 700;
+  font-size: 1.18rem; color: rgb(0, 245, 255);
+  margin: 0 0 14px; display: flex; align-items: center; gap: 9px;
+}
+body.light .mb-titulo { color: rgb(0, 90, 90); }
+
+.mb-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.mb-izq p { font-size: 1rem; line-height: 1.65; margin: 0 0 12px; }
+.mb-izq p:last-child { margin-bottom: 0; }
+.mb-izq ol, .mb-izq ul { margin: 10px 0 12px 20px; }
+.mb-izq li { margin-bottom: 8px; line-height: 1.55; }
+.mb-der { display: flex; flex-direction: column; gap: 12px; }
+
+/* Destacado: resumen sin rótulo */
+.destacado {
+  border: 1px solid rgb(255, 215, 0);
+  border-left: 5px solid rgb(255, 215, 0);
+  background: rgba(255, 215, 0, .09);
+  border-radius: 10px; padding: 14px 16px; margin: 14px 0;
+  font-family: 'Rajdhani', sans-serif; font-weight: 700;
+  font-size: 1.08rem; line-height: 1.5; color: rgb(255, 225, 120);
+}
+body.light .destacado {
+  background: rgba(255, 215, 0, .18); color: rgb(115, 80, 0);
+  border-color: rgb(190, 140, 0); border-left-color: rgb(190, 140, 0);
+}
+
+/* Regla de oro */
+.regla {
+  border: 1px solid rgb(255, 77, 255);
+  border-left: 5px solid rgb(255, 77, 255);
+  background: rgba(255, 77, 255, .09);
+  border-radius: 10px; padding: 13px 16px; margin: 14px 0;
+  font-size: .97rem; line-height: 1.55;
+}
+body.light .regla {
+  background: rgba(160, 24, 98, .1);
+  border-color: rgb(160, 24, 98); border-left-color: rgb(160, 24, 98);
+}
+.regla b { color: rgb(255, 77, 255); }
+body.light .regla b { color: rgb(160, 24, 98); }
+
+/* Caja de código con rótulo */
+.mb-code {
+  background: rgb(30, 30, 30);
+  border: 1px solid rgb(62, 62, 62);
+  border-radius: 10px; overflow: hidden;
+}
+.mb-code-top {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 12px; background: rgb(37, 37, 38);
+  border-bottom: 1px solid rgb(62, 62, 62);
+  font-family: 'Rajdhani', sans-serif; font-weight: 700;
+  font-size: .82rem; color: rgb(156, 220, 254);
+}
+.mb-code-top.ok  { color: rgb(106, 190, 120); }
+.mb-code-top.mal { color: rgb(244, 135, 113); }
+.mb-code pre.code {
+  margin: 0; border: none; border-radius: 0;
+  background: rgb(30, 30, 30);
+  font-size: .87rem; line-height: 1.6; padding: 12px; overflow-x: auto;
+}
+
+/* Anotación de partes */
+.anota {
+  background: rgb(30, 30, 30); border: 1px solid rgb(62, 62, 62);
+  border-radius: 10px; padding: 16px 12px;
+  font-family: 'Courier Prime', monospace; font-size: .92rem;
+  line-height: 1.85; color: rgb(212, 212, 212); text-align: center;
+}
+.anota .a-tag  { color: rgb(86, 156, 214); }
+.anota .a-attr { color: rgb(156, 220, 254); }
+.anota .a-val  { color: rgb(206, 145, 120); }
+.anota-flechas {
+  display: block; color: rgb(255, 215, 0);
+  font-size: .8rem; letter-spacing: .05em; margin-top: 2px; white-space: pre;
+}
+
+/* Mini página visual */
+.mini-page {
+  display: flex; flex-direction: column; gap: 7px;
+  background: rgb(13, 13, 26);
+  border: 1px solid rgba(0, 245, 255, .3);
+  border-radius: 10px; padding: 11px;
+}
+body.light .mini-page { background: rgb(255, 255, 255); border-color: rgba(0, 139, 139, .25); }
+.mp-title {
+  font-family: 'Rajdhani', sans-serif; font-weight: 700;
+  font-size: .85rem; color: rgb(140, 160, 180); margin-bottom: 3px;
+}
+body.light .mp-title { color: rgb(90, 100, 110); }
+.mp-zone {
+  padding: 11px; border-radius: 7px;
+  font-family: 'Courier Prime', monospace; font-size: .87rem;
+  text-align: center; font-weight: 700;
+}
+.mp-header { background: rgba(0, 245, 255, .16); color: rgb(0, 245, 255); border: 1px solid rgba(0, 245, 255, .4); }
+body.light .mp-header { background: rgba(0, 139, 139, .12); color: rgb(0, 90, 90); border-color: rgba(0, 139, 139, .35); }
+.mp-nav { background: rgba(0, 255, 136, .14); color: rgb(0, 255, 136); border: 1px solid rgba(0, 255, 136, .4); }
+body.light .mp-nav { background: rgba(0, 110, 60, .1); color: rgb(0, 110, 60); border-color: rgba(0, 110, 60, .35); }
+.mp-main { background: rgba(255, 215, 0, .14); color: rgb(255, 215, 0); border: 1px solid rgba(255, 215, 0, .4); padding: 22px 11px; }
+body.light .mp-main { background: rgba(190, 140, 0, .12); color: rgb(115, 80, 0); border-color: rgba(190, 140, 0, .35); }
+.mp-footer { background: rgba(255, 77, 255, .13); color: rgb(255, 77, 255); border: 1px solid rgba(255, 77, 255, .4); }
+body.light .mp-footer { background: rgba(160, 24, 98, .1); color: rgb(160, 24, 98); border-color: rgba(160, 24, 98, .35); }
+.mp-gris { background: rgba(120, 120, 120, .16); color: rgb(150, 150, 150); border: 1px dashed rgb(110, 110, 110); }
+body.light .mp-gris { background: rgba(120, 120, 120, .12); color: rgb(110, 110, 110); }
+
+/* Actividad dentro del microbloque */
+.mb-act {
+  margin-top: 18px;
+  border: 1px solid rgba(0, 255, 136, .45);
+  border-radius: 12px;
+  background: rgba(0, 255, 136, .05);
+  overflow: hidden;
+}
+body.light .mb-act { background: rgba(0, 110, 60, .06); border-color: rgba(0, 110, 60, .35); }
+.mb-act > summary {
+  cursor: pointer; list-style: none;
+  display: flex; align-items: center; gap: 9px;
+  padding: 12px 15px;
+  font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1rem;
+  color: rgb(0, 255, 136); user-select: none;
+}
+body.light .mb-act > summary { color: rgb(0, 110, 60); }
+.mb-act > summary::-webkit-details-marker { display: none; }
+.mb-act > summary::after { content: '+'; margin-left: auto; font-size: 1.3rem; color: rgb(255, 215, 0); }
+.mb-act[open] > summary::after { content: '−'; }
+body.light .mb-act > summary::after { color: rgb(190, 140, 0); }
+.mb-act > .mb-act-body { padding: 6px 15px 15px; border-top: 1px solid rgba(0, 255, 136, .25); }
+
+/* Navegación inferior */
+.mb-nav {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 18px;
+  background: rgb(13, 13, 26);
+  border-top: 1px solid rgba(0, 245, 255, .25);
+}
+body.light .mb-nav { background: rgb(226, 232, 240); border-top-color: rgba(0, 139, 139, .25); }
+.mb-cuenta {
+  flex: 1 1 auto; text-align: center;
+  font-family: 'Rajdhani', sans-serif; font-weight: 700;
+  color: rgb(140, 160, 180); font-size: .92rem;
+}
+body.light .mb-cuenta { color: rgb(90, 100, 110); }
+.mb-nav .btn { margin: 0; }
+.mb-nav .btn:disabled { opacity: .35; cursor: not-allowed; box-shadow: none; }
+
+@media (max-width: 768px) {
+  .mb-cols { grid-template-columns: 1fr; }
+  .mb-pasos { justify-content: center; }
+  .mb-paso .mb-paso-txt { display: none; }
+  .mb-paso { padding: 6px 9px; }
+  .mb-vista { padding: 16px 13px; }
+}
+
+@media print {
+  .mb-bar, .mb-nav, .mb-progreso { display: none !important; }
+  .microbloque { display: block !important; page-break-inside: avoid; margin-bottom: 22px; }
+  .microbloques { border: 1px solid rgb(0, 0, 0); background: none; }
+  .mb-act { border: 1px solid rgb(0, 0, 0) !important; background: none !important; }
+  .mb-act > .mb-act-body { display: block !important; }
+}
+
+/* ========== SECCIÓN DE VIDEO ========== */
+.video-wrap {
+  position: relative; width: 100%;
+  padding-bottom: 56.25%;
+  margin: 22px 0;
+  border: 1px solid rgba(0, 245, 255, .4);
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgb(13, 13, 26);
+  box-shadow: 0 0 24px rgba(0, 245, 255, .12);
+}
+body.light .video-wrap {
+  border-color: rgba(0, 139, 139, .35);
+  background: rgb(226, 232, 240);
+  box-shadow: none;
+}
+.video-frame {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%; border: 0;
+}
+@media print { .video-wrap { display: none; } }
+
+.video-credit {
+  font-size: .85rem; color: rgb(140, 160, 180);
+  margin: -8px 0 18px; line-height: 1.5;
+  font-family: 'Rajdhani', sans-serif; font-weight: 600;
+}
+body.light .video-credit { color: rgb(90, 100, 110); }
+.video-credit a { color: rgb(0, 245, 255); }
+body.light .video-credit a { color: rgb(0, 90, 90); }
+
+/* ---------- Constructor de mockup ---------- */
+.mb-wrap { display: grid; grid-template-columns: 220px 1fr; gap: 14px; margin-top: 14px; }
+.mb-bank { display: flex; flex-direction: column; gap: 8px; }
+.mb-card {
+  background: rgb(13, 13, 26); border: 1px solid rgba(0, 245, 255, .5);
+  border-radius: 8px; padding: 9px 10px; cursor: grab;
+  font-family: 'Courier Prime', monospace; font-size: .85rem;
+  text-align: center;
+}
+body.light .mb-card { background: rgb(255, 255, 255); border-color: rgba(0, 139, 139, .3); }
+.mb-card.usado { opacity: .3; cursor: not-allowed; }
+.mb-canvas {
+  background: rgb(13, 13, 26); border: 1px solid rgba(0, 245, 255, .3);
+  border-radius: 10px; padding: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+body.light .mb-canvas { background: rgb(255, 255, 255); border-color: rgba(0, 139, 139, .25); }
+.mb-zone {
+  border: 2px dashed rgb(110, 110, 130); border-radius: 8px;
+  min-height: 54px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  font-size: .82rem; color: rgb(150, 150, 170);
+  text-align: center; padding: 8px; gap: 3px;
+}
+.mb-zone.over  { background: rgba(0, 245, 255, .1); }
+.mb-zone.llena { border-style: solid; }
+.mb-zone-tag  { font-family: 'Courier Prime', monospace; font-weight: 700; font-size: .95rem; }
+.mb-zone-fb   { font-size: .74rem; opacity: .9; }
+.mb-zone.z-main { min-height: 100px; }
+.mb-out {
+  display: none; margin-top: 14px;
+  font-family: 'Courier Prime', monospace; font-size: .88rem;
+  background: rgb(30, 30, 30); color: rgb(212, 212, 212);
+  border: 1px solid rgb(60, 60, 60); border-left: 4px solid rgb(86, 156, 214);
+  border-radius: 8px; padding: 14px; white-space: pre; overflow-x: auto;
+  line-height: 1.6;
+}
+.mb-explica { display: none; }
+
+/* ---------- IDE con numeración ---------- */
+.ide { border: 1px solid rgba(0, 245, 255, .5); border-radius: 10px; overflow: hidden; margin: 16px 0; }
+.ide-bar {
+  background: rgb(37, 37, 38); color: rgb(212, 212, 212);
+  padding: 7px 12px; font-family: 'Rajdhani', sans-serif;
+  font-weight: 700; font-size: .9rem; letter-spacing: 1px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.ide-body { display: flex; background: rgb(30, 30, 30); }
+.ide-gutter {
+  background: rgb(30, 30, 30); color: rgb(133, 133, 133);
+  font-family: 'Courier Prime', monospace; font-size: .9rem; line-height: 1.6;
+  padding: 12px 8px 12px 12px; text-align: right;
+  user-select: none; overflow: hidden; min-width: 42px;
+  border-right: 1px solid rgb(60, 60, 60);
+}
+.ide-gutter span { display: block; counter-increment: ln; }
+.ide-gutter span::before { content: counter(ln); }
+.ide-gutter { counter-reset: ln; }
+.ide-stack { position: relative; flex: 1; }
+.ide-code, .ide-pre {
+  width: 100%; min-height: 300px;
+  font-family: 'Courier Prime', monospace; font-size: .9rem; line-height: 1.6;
+  padding: 12px; border: none; white-space: pre; overflow: auto; tab-size: 2;
+}
+.ide-pre {
+  position: absolute; inset: 0; margin: 0;
+  background: rgb(30, 30, 30); color: rgb(212, 212, 212);
+  pointer-events: none; z-index: 1;
+}
+.ide-code {
+  position: relative; z-index: 2;
+  background: transparent; color: transparent;
+  caret-color: rgb(0, 245, 255); resize: vertical; outline: none;
+}
+.ide-code::selection { background: rgba(86, 156, 214, .45); }
+.ide-preview {
+  background: rgb(255, 255, 255); color: rgb(20, 20, 20);
+  padding: 14px; min-height: 110px;
+  border-top: 1px solid rgba(0, 245, 255, .5);
+}
+
+/* ---------- Glosario flashcards ---------- */
+#glosSearch {
+  width: 100%; padding: 11px 14px; margin-bottom: 16px;
+  background: rgb(22, 33, 62); color: rgb(248, 249, 255);
+  border: 1px solid rgba(0, 245, 255, .5); border-radius: 8px;
+  font-family: 'Inter', sans-serif; font-size: 1rem;
+}
+body.light #glosSearch { background: rgb(255, 255, 255); color: rgb(26, 26, 46); border-color: rgba(0, 139, 139, .3); }
+.glos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.flip { perspective: 900px; height: 172px; display: block; cursor: pointer; }
+.flip input { position: absolute; opacity: 0; pointer-events: none; }
+.flip-inner {
+  position: relative; width: 100%; height: 100%;
+  transition: transform .55s ease; transform-style: preserve-3d;
+}
+.flip input:checked + .flip-inner { transform: rotateY(180deg); }
+.flip-face {
+  position: absolute; inset: 0; backface-visibility: hidden;
+  background: rgb(22, 33, 62); border: 1px solid rgba(0, 245, 255, .5);
+  border-radius: 10px; padding: 12px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 5px; overflow: auto;
+}
+body.light .flip-face { background: rgb(226, 232, 240); border-color: rgba(0, 139, 139, .3); }
+.flip-back { transform: rotateY(180deg); align-items: flex-start; text-align: left; justify-content: flex-start; }
+.fc-icon { font-size: 1.9rem; }
+.fc-name { font-family: 'Courier Prime', monospace; font-weight: 700; color: rgb(0, 245, 255); font-size: .98rem; }
+body.light .fc-name { color: rgb(0, 90, 90); }
+.fc-hint { font-size: .72rem; color: rgb(150, 150, 170); }
+.flip-back p { font-size: .84rem; margin-bottom: 6px; }
+.flip-back code {
+  font-family: 'Courier Prime', monospace; font-size: .78rem;
+  background: rgb(30, 30, 30); color: rgb(78, 201, 176);
+  padding: 3px 6px; border-radius: 4px; display: block; word-break: break-all;
+}
+.fc-link {
+  margin-top: auto; background: none; border: none;
+  color: rgb(255, 215, 0); font-size: .78rem; cursor: pointer;
+  font-family: 'Rajdhani', sans-serif; font-weight: 700; padding: 0;
+}
+body.light .fc-link { color: rgb(138, 109, 0); }
+
+/* ---------- Panel flotante de índice ---------- */
+#tagToggle {
+  position: fixed; bottom: 104px; right: 14px; z-index: 520;
+  width: 50px; height: 50px; border-radius: 50%;
+  background: rgb(255, 77, 255); color: rgb(255, 255, 255);
+  border: none; font-size: 1.3rem; cursor: pointer;
+  box-shadow: 0 0 16px rgba(255, 77, 255, .5);
+}
+#tagPanel {
+  position: fixed; bottom: 164px; right: 14px; z-index: 519;
+  width: 288px; max-height: 56vh; overflow-y: auto;
+  background: rgb(22, 33, 62); border: 1px solid rgba(0, 245, 255, .5);
+  border-radius: 12px; padding: 14px;
+  display: none;
+}
+body.light #tagPanel { background: rgb(255, 255, 255); border-color: rgba(0, 139, 139, .3); }
+#tagPanel.open { display: block; }
+#tagPanel h3 {
+  font-family: 'Rajdhani', sans-serif; color: rgb(255, 215, 0);
+  font-size: 1.05rem; margin-bottom: 8px;
+}
+body.light #tagPanel h3 { color: rgb(138, 109, 0); }
+#tagList { list-style: none; }
+#tagList button {
+  width: 100%; text-align: left; background: none; border: none;
+  color: rgb(213, 218, 240); padding: 6px 4px; cursor: pointer;
+  font-family: 'Courier Prime', monospace; font-size: .84rem;
+  border-radius: 5px;
+}
+body.light #tagList button { color: rgb(74, 74, 106); }
+#tagList button:hover { background: rgba(0, 245, 255, .14); color: rgb(0, 245, 255); }
+.flash-highlight { animation: flashy 1.8s ease; }
+@keyframes flashy {
+  0%, 100% { background: transparent; }
+  25% { background: rgba(255, 215, 0, .28); }
+}
+
+/* ---------- Navegación inferior ---------- */
+.navbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 505;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 18px; gap: 10px;
+  background: rgb(26, 26, 46);
+  border-top: 1px solid rgba(0, 245, 255, .5);
+}
+body.light .navbar { background: rgb(255, 255, 255); border-top-color: rgba(0, 139, 139, .3); }
+.navbar button {
+  font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1rem;
+  background: rgb(22, 33, 62); color: rgb(0, 245, 255);
+  border: 1px solid rgba(0, 245, 255, .5);
+  border-radius: 8px; padding: 9px 20px; cursor: pointer;
+}
+body.light .navbar button { background: rgb(226, 232, 240); color: rgb(0, 90, 90); border-color: rgba(0, 139, 139, .3); }
+.navbar button:disabled { opacity: .35; cursor: not-allowed; }
+#navLabel { font-family: 'Rajdhani', sans-serif; font-weight: 600; font-size: .9rem; }
+
+/* ---------- Misión final ---------- */
+.mision {
+  background: linear-gradient(135deg, rgba(0, 245, 255, .12), rgba(255, 77, 255, .12));
+  border: 1px solid rgba(0, 245, 255, .5);
+  border-radius: 12px; padding: 18px; margin: 18px 0;
+}
+.mision h3 { font-family: 'Rajdhani', sans-serif; color: rgb(255, 215, 0); font-size: 1.25rem; margin-bottom: 8px; }
+body.light .mision h3 { color: rgb(138, 109, 0); }
+.mision ol, .mision ul { margin: 8px 0 8px 22px; }
+.mision li { margin-bottom: 6px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  body { font-size: 17px; }
+  .compara, .df-zonas { grid-template-columns: 1fr; }
+  .mb-wrap { grid-template-columns: 1fr; }
+  .mb-bank { flex-direction: row; flex-wrap: wrap; }
+  .mb-card { flex: 1 1 auto; }
+  .tab { font-size: .85rem; padding: 6px 10px; }
+  #tagPanel { width: calc(100vw - 28px); }
+}
+
+/* ---------- Impresión ---------- */
+@media print {
+  body { background: rgb(255, 255, 255); color: rgb(0, 0, 0); filter: grayscale(100%); padding: 0; }
+  nav.tabs, .navbar, #themeToggle, #tagToggle, #tagPanel, #progressWrap, .btn { display: none !important; }
+  .section { display: block !important; page-break-after: always; }
+  .code, .ide-pre, .mb-out { background: rgb(245, 245, 245); color: rgb(0, 0, 0); border: 1px solid rgb(120, 120, 120); }
+}
+</style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div id="progressWrap"><div id="progressBar"></div></div>
+<button id="themeToggle" aria-label="Cambiar entre modo claro y oscuro">🌙</button>
+<button id="btnPDF" aria-label="Descargar todo el módulo en PDF" title="Descargar el módulo completo en PDF">📄</button>
+
+<header class="top">
+  <div class="logo">SHANUKI</div>
+  <div class="hdr-sub">HTML · CIENCIAS DE LA COMPUTACIÓN · CEIBAL</div>
+  <div class="hdr-section" id="hdrSection">Cómo funciona</div>
+  <div class="hdr-progress-label" id="hdrProgress">Sección 1 de 7</div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-i="0">🌐 Cómo funciona</button>
+  <button class="tab" data-i="1">🏗️ Estructura</button>
+  <button class="tab" data-i="2">📝 Texto</button>
+  <button class="tab" data-i="3">🔗 Enlaces</button>
+  <button class="tab" data-i="4">🖼️ Imágenes</button>
+  <button class="tab" data-i="5">🚀 Práctica</button>
+  <button class="tab" data-i="6">📖 Glosario</button>
+</nav>
+
+<button id="tagToggle" aria-label="Abrir índice del módulo">📑</button>
+<aside id="tagPanel">
+  <h3>Índice del módulo</h3>
+  <ul id="tagList"></ul>
+</aside>
+
+<!-- ================= SECCIÓN 0 · CÓMO FUNCIONA LA WEB ================= -->
+<section class="section active" id="sec0">
+
+  <h2 class="t-h2">¿Cómo funciona la web?</h2>
+  <p class="t-lead">Antes de escribir tu primera línea de código, vale la pena entender qué es esto que vas a construir. La idea central es muy simple.</p>
+
+  <div class="microbloques" tabindex="0">
+    <div class="mb-bar">
+      <div class="mb-pasos">
+        <button class="mb-paso" type="button"><span class="mb-paso-num">1</span><span class="mb-paso-txt">Qué es una página</span></button>
+        <button class="mb-paso" type="button"><span class="mb-paso-num">2</span><span class="mb-paso-txt">El viaje</span></button>
+        <button class="mb-paso" type="button"><span class="mb-paso-num">3</span><span class="mb-paso-txt">Internet ≠ web</span></button>
+        <button class="mb-paso" type="button"><span class="mb-paso-num">4</span><span class="mb-paso-txt">Marcado</span></button>
+        <button class="mb-paso" type="button"><span class="mb-paso-num">5</span><span class="mb-paso-txt">HTML</span></button>
+      </div>
+    </div>
+    <div class="mb-progreso"><div class="mb-progreso-fill"></div></div>
+
+    <div class="mb-vista">
+
+      <!-- PASO 1 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">🖥️ ¿Qué es una página web?</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>Una página web es, en el fondo, <strong>un archivo de texto con instrucciones</strong>. Nada más que eso: un documento que termina en <code class="inline">.html</code> y que podés abrir con cualquier editor de texto.</p>
+            <p>El <strong>navegador</strong> (Chrome, Firefox…) lee ese archivo, entiende sus instrucciones y dibuja el resultado: textos, imágenes, colores. Vos ves la página terminada, sin notar el texto con instrucciones que hay por detrás.</p>
+            <div class="destacado">
+              Una página web es como una hoja de instrucciones que el navegador lee y convierte en lo que ves en pantalla.
+            </div>
+          </div>
+          <div class="mb-der">
+            <div class="mini-page">
+              <div class="mp-title">Los tres protagonistas</div>
+              <div class="mp-zone mp-header">📄 Un archivo .html con instrucciones</div>
+              <div class="mp-zone mp-main">🌐 El navegador lo lee y lo dibuja</div>
+              <div class="mp-zone mp-nav">👀 Vos ves la página terminada</div>
+            </div>
+          </div>
+        </div>
+
+        <details class="mb-act">
+          <summary>🧠 ¿Lo entendiste? · Múltiple opción</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Elegí la opción correcta. Pensala bien: no podés cambiarla.</p>
+            <div class="mcq" data-set="s1a"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- PASO 2 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">✈️ El viaje de una página</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>Cuando escribís una dirección en el navegador, pasa esto, paso a paso:</p>
+            <ol>
+              <li>Tu navegador le pide la página a otra computadora llamada <strong>servidor</strong> (donde la página "vive").</li>
+              <li>El servidor le envía el archivo HTML (texto plano con marcas).</li>
+              <li>El navegador <strong>interpreta</strong> esas marcas y dibuja la página: títulos grandes, párrafos, imágenes, enlaces.</li>
+            </ol>
+            <div class="destacado">
+              Tu navegador es el <em>cliente</em>: pide. El servidor: entrega. Todo lo que ves en la web es ese ida y vuelta, millones de veces por día.
+            </div>
+          </div>
+          <div class="mb-der">
+            <div class="mini-page">
+              <div class="mp-title">El ida y vuelta, en tres pasos</div>
+              <div class="mp-zone mp-header">1 · El navegador PIDE la página →</div>
+              <div class="mp-zone mp-footer">2 · ← El servidor ENVÍA el archivo HTML</div>
+              <div class="mp-zone mp-main">3 · El navegador INTERPRETA y dibuja</div>
+            </div>
+            <div class="tabla-wrap"><table class="tabla">
+              <thead><tr><th>Quién</th><th>Qué hace</th></tr></thead>
+              <tbody>
+                <tr><td>🧭 Navegador (cliente)</td><td>Pide la página y la dibuja en pantalla</td></tr>
+                <tr><td>🗄️ Servidor</td><td>Guarda y entrega las páginas web</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+
+        <details class="mb-act orden" data-id="ord1" data-pista="es un pedido: primero pedís, después te entregan, y al final el navegador dibuja.">
+          <summary>🧩 ¿Lo entendiste? · El viaje, en orden</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Ordená los pasos que ocurren desde que escribís una dirección hasta que ves la página.</p>
+            <div class="orden-pool" aria-label="Tarjetas para ordenar"></div>
+            <button class="btn btn-check check-orden">✅ Verificar orden</button>
+            <div class="fb" aria-live="polite"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- PASO 3 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">🛣️ Internet y la web NO son lo mismo</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p><strong>Internet</strong> es la red física: cables, antenas, computadoras conectadas entre sí alrededor del mundo.</p>
+            <p><strong>La web</strong> es uno de los servicios que viaja por esa red: el de las páginas conectadas con enlaces. Por internet también viajan otras cosas: el correo, los juegos en línea, las videollamadas.</p>
+            <div class="destacado">
+              Internet es como las rutas; la web, como los ómnibus que circulan por ellas. Por las mismas rutas también circulan camiones y motos.
+            </div>
+          </div>
+          <div class="mb-der">
+            <div class="tabla-wrap"><table class="tabla">
+              <thead><tr><th></th><th>Internet</th><th>Web</th></tr></thead>
+              <tbody>
+                <tr><td>Qué es</td><td>La red física</td><td>Un servicio sobre la red</td></tr>
+                <tr><td>Analogía</td><td>Las rutas</td><td>Los ómnibus</td></tr>
+                <tr><td>También viajan…</td><td colspan="2">correo, juegos en línea, videollamadas</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+
+        <details class="mb-act">
+          <summary>🧠 ¿Lo entendiste? · Múltiple opción</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Elegí la opción correcta. Pensala bien: no podés cambiarla.</p>
+            <div class="mcq" data-set="s1b"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- PASO 4 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">🖍️ ¿Qué es un lenguaje de marcado?</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>Un <strong>lenguaje de marcado</strong> sirve para <em>describir y organizar</em> contenido. HTML es como marcar un texto con resaltadores de colores: cada marca le dice al navegador qué es cada cosa. "Esto es un título", "esto es un párrafo", "esto es una imagen".</p>
+            <p>Es muy distinto de un <strong>lenguaje de programación</strong> (como JavaScript o Python), que da <em>órdenes lógicas</em>: "si pasa esto, hacé aquello", "repetí 10 veces".</p>
+            <div class="destacado">
+              HTML no toma decisiones ni hace cálculos: <strong>describe</strong>.
+            </div>
+          </div>
+          <div class="mb-der">
+            <div class="tabla-wrap"><table class="tabla">
+              <thead><tr><th>Concepto</th><th>Qué hace</th><th>Ejemplo</th></tr></thead>
+              <tbody>
+                <tr><td>Lenguaje de marcado</td><td>Describe y organiza el contenido</td><td>HTML</td></tr>
+                <tr><td>Lenguaje de programación</td><td>Da instrucciones y toma decisiones</td><td>JavaScript</td></tr>
+                <tr><td>Navegador</td><td>Lee el marcado y lo dibuja en pantalla</td><td>Chrome, Firefox</td></tr>
+                <tr><td>Servidor</td><td>Guarda y entrega las páginas web</td><td>servidor de Ceibal</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+
+        <details class="mb-act dragfill" data-id="df1">
+          <summary>🎯 ¿Lo entendiste? · Cada concepto en su lugar</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Arrastrá cada palabra del banco hasta el hueco que le corresponde. ⚠️ Hay <strong>palabras trampa</strong> que no van en ningún hueco.</p>
+            <div class="df-bank" aria-label="Banco de palabras">
+              <span class="df-item" draggable="true" data-key="navegador">navegador</span>
+              <span class="df-item" draggable="true" data-key="servidor">servidor</span>
+              <span class="df-item" draggable="true" data-key="html">HTML</span>
+              <span class="df-item" draggable="true" data-key="web">web</span>
+              <span class="df-item" draggable="true" data-key="trampa1">CSS</span>
+              <span class="df-item" draggable="true" data-key="trampa2">JavaScript</span>
+            </div>
+            <p>El <span class="df-slot" data-accept="navegador">…</span> lee el código y lo convierte en la página que ves.</p>
+            <p>Las páginas web se guardan y se entregan desde un <span class="df-slot" data-accept="servidor">…</span>.</p>
+            <p><span class="df-slot" data-accept="html">…</span> es el lenguaje de marcado de la web.</p>
+            <p>La <span class="df-slot" data-accept="web">…</span> conecta documentos entre sí mediante hipervínculos.</p>
+            <div class="fb" aria-live="polite"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- PASO 5 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">🔤 HTML, palabra por palabra</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>HTML significa <strong>HyperText Markup Language</strong>. Desarmemos cada palabra:</p>
+            <ul>
+              <li><strong>HyperText</strong> (hipertexto): texto que tiene <em>enlaces</em> a otros textos. Es lo que hace que la web sea una "telaraña" de documentos conectados.</li>
+              <li><strong>Markup</strong> (marcado): las marcas o <strong>etiquetas</strong> que envuelven el contenido para darle significado.</li>
+              <li><strong>Language</strong> (lenguaje): tiene reglas de escritura (sintaxis) que el navegador entiende.</li>
+            </ul>
+            <div class="regla">
+              🧭 <b>El navegador es un intérprete:</b> "traduce" el HTML a lo que vos ves. Si el HTML está mal escrito, el navegador intenta adivinar… y a veces el resultado es un desastre. Por eso aprender a escribirlo bien importa.
+            </div>
+          </div>
+          <div class="mb-der">
+            <div class="mb-code">
+              <div class="mb-code-top mal">✖ Texto plano: el navegador no sabe qué es cada cosa</div>
+              <pre class="code">Mi escuela
+Estudio en el liceo de mi barrio.</pre>
+            </div>
+            <div class="mb-code">
+              <div class="mb-code-top ok">✔ Con marcas: todo tiene significado</div>
+              <pre class="code" data-lang="html">&lt;h1&gt;Mi escuela&lt;/h1&gt;
+&lt;p&gt;Estudio en el liceo de mi barrio.&lt;/p&gt;</pre>
+            </div>
+            <div class="mb-code">
+              <div class="mb-code-top ok">✔ Hipertexto: un enlace conecta documentos</div>
+              <pre class="code" data-lang="html">&lt;p&gt;Aprendé más en
+  &lt;a href="https://ceibal.edu.uy"&gt;Ceibal&lt;/a&gt;.
+&lt;/p&gt;</pre>
+            </div>
+          </div>
+        </div>
+
+        <details class="mb-act blanks" data-id="bl1" data-pista="las palabras salen del propio nombre HyperText Markup Language, y quien lo interpreta es el navegador.">
+          <summary>✏️ ¿Lo entendiste? · Completá la definición</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Completá los espacios escribiendo la palabra que falta.</p>
+            <pre class="code">HTML significa HyperText <input class="bl" data-answer="markup" placeholder="_____" aria-label="espacio 1"> Language.
+Es un lenguaje de <input class="bl" data-answer="marcado" placeholder="_____" aria-label="espacio 2"> que usa <input class="bl" data-answer="etiquetas|marcas" placeholder="_____" aria-label="espacio 3">
+para indicarle al <input class="bl" data-answer="navegador|browser" placeholder="_____" aria-label="espacio 4"> qué es cada parte del contenido.</pre>
+            <button class="btn btn-check check-blanks">✅ Verificar</button>
+            <div class="fb" aria-live="polite"></div>
+          </div>
+        </details>
+      </div>
+
+    </div>
+
+    <div class="mb-nav">
+      <button class="btn btn-sec mb-prev" type="button">◀ Anterior</button>
+      <div class="mb-cuenta">Paso 1 de 5</div>
+      <button class="btn btn-run mb-next" type="button">Siguiente ▶</button>
+    </div>
+  </div>
+
+  <h3 class="t-h3">🎬 Video de referencia</h3>
+  <div class="video-wrap">
+    <iframe class="video-frame" src="https://www.youtube.com/embed/vKi9XI3Ya7s?si=hdQYcIvPYBQkUSIV" title="Video: qué es HTML" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <p class="video-credit">📺 Video por TodoCode (<a href="https://todocodeacademy.com" target="_blank" rel="noopener noreferrer">@TodoCode</a>) · todocodeacademy.com · "Un canal para aprender programación e informática de manera fácil, gratuita y sin complicaciones."</p>
+
+  <h3 class="t-h3">⚙️ Tu primera marca HTML</h3>
+  <div class="sintaxis">
+    <div class="code-wrap"><span class="code-lang">HTML</span>
+<pre class="code" data-lang="html">&lt;!-- Una etiqueta envuelve al contenido --&gt;
+&lt;h1&gt;Mi primera página&lt;/h1&gt;
+&lt;p&gt;Estoy aprendiendo HTML.&lt;/p&gt;
+
+&lt;!-- Las etiquetas le dan SIGNIFICADO
+     al texto: el navegador las lee
+     y dibuja cada cosa como corresponde --&gt;</pre></div>
+    <div class="sim" data-filename="m1-primera-prueba.html">
+      <div class="sim-label">🖥️ Simulador · probá y ejecutá</div>
+      <div class="sim-stack">
+        <div class="sim-back"></div>
+        <pre class="sim-pre" aria-hidden="true"></pre>
+        <textarea class="sim-code" spellcheck="false" aria-label="Editor de tu primera marca HTML">&lt;h1&gt;Mi primera página&lt;/h1&gt;
+&lt;p&gt;Estoy aprendiendo HTML en Ciencias de la Computación.&lt;/p&gt;</textarea>
+      </div>
+      <button class="btn btn-run sim-run">▶ Ejecutar</button>
+      <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+      <button class="btn btn-dl sim-dl">⬇️ Descargar</button>
+      <div class="sim-preview" aria-live="polite"></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================= SECCIÓN 1 · ESTRUCTURA ================= -->
+<section class="section" id="sec1">
+
+  <h2 class="t-h2">El esqueleto de toda página web</h2>
+  <p class="t-lead">Toda página HTML del mundo —desde la más simple hasta YouTube— comparte el mismo esqueleto básico. Lo vamos a desarmar pieza por pieza.</p>
+
+  <div class="microbloques" tabindex="0">
+    <div class="mb-bar">
+      <div class="mb-pasos">
+        <button class="mb-paso" type="button"><span class="mb-paso-num">1</span><span class="mb-paso-txt">El mapa</span></button>
+        <button class="mb-paso" type="button"><span class="mb-paso-num">2</span><span class="mb-paso-txt">DOCTYPE y html</span></button>
+        <button class="mb-paso" type="button"><span class="mb-paso-num">3</span><span class="mb-paso-txt">head</span></button>
+        <button class="mb-paso" type="button"><span class="mb-paso-num">4</span><span class="mb-paso-txt">body</span></button>
+        <button class="mb-paso" type="button"><span class="mb-paso-num">5</span><span class="mb-paso-txt">Comentarios</span></button>
+      </div>
+    </div>
+    <div class="mb-progreso"><div class="mb-progreso-fill"></div></div>
+
+    <div class="mb-vista">
+
+      <!-- PASO 1 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">🗺️ Primero mirá el mapa completo</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>Este es el esqueleto que vas a escribir en cada página de tu vida. Seis líneas clave, cada una con su trabajo.</p>
+            <p>Las etiquetas se organizan como un <strong>árbol genealógico</strong>: hay elementos <em>padre</em> que contienen elementos <em>hijo</em>. <code class="inline">&lt;html&gt;</code> es la raíz; de ella nacen <code class="inline">&lt;head&gt;</code> y <code class="inline">&lt;body&gt;</code>.</p>
+            <div class="destacado">
+              En los siguientes pasos desarmamos este esqueleto pieza por pieza. Por ahora, solo miralo.
+            </div>
+          </div>
+          <div class="mb-der">
+            <div class="mb-code">
+              <div class="mb-code-top">La estructura mínima, línea por línea</div>
+              <pre class="code" data-lang="html">&lt;!DOCTYPE html&gt;        &lt;!-- 1) "soy HTML5" --&gt;
+&lt;html lang="es"&gt;       &lt;!-- 2) raíz --&gt;
+  &lt;head&gt;               &lt;!-- 3) lo que NO se ve --&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Mi página&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;               &lt;!-- 6) lo que SÍ se ve --&gt;
+    &lt;h1&gt;¡Hola mundo!&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+          </div>
+        </div>
+
+        <details class="mb-act orden" data-id="ord2" data-pista="el DOCTYPE va siempre primero, y &lt;/html&gt; es lo último que se cierra.">
+          <summary>🧩 ¿Lo entendiste? · Armá el esqueleto</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Arrastrá las líneas para dejar la estructura en el orden correcto, de arriba hacia abajo.</p>
+            <div class="orden-pool" aria-label="Tarjetas para ordenar"></div>
+            <button class="btn btn-check check-orden">✅ Verificar orden</button>
+            <div class="fb" aria-live="polite"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- PASO 2 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">📄 &lt;!DOCTYPE html&gt; y 🌳 &lt;html&gt;</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>El <code class="inline">&lt;!DOCTYPE html&gt;</code> es <strong>siempre la primera línea</strong>. No es una etiqueta común: es una <em>declaración</em>, como la portada de un documento que dice "esto es HTML moderno, interpretalo con las reglas actuales".</p>
+            <div class="regla">
+              ⚠️ <b>Si falta:</b> el navegador puede entrar en un "modo antiguo" y dibujar la página con reglas viejas e impredecibles.
+            </div>
+            <p>Después viene <code class="inline">&lt;html lang="es"&gt;</code>, el <strong>elemento raíz</strong>: envuelve todo lo demás, como el tronco del que nacen todas las ramas. El atributo <code class="inline">lang="es"</code> indica el idioma: ayuda a los lectores de pantalla y a los buscadores.</p>
+          </div>
+          <div class="mb-der">
+            <div class="anota">
+<span class="a-tag">&lt;html</span> <span class="a-attr">lang</span>=<span class="a-val">"es"</span><span class="a-tag">&gt;</span>
+<span class="anota-flechas">        ▲      ▲
+   atributo   valor</span>
+            </div>
+            <div class="mb-code">
+              <div class="mb-code-top ok">✔ El orden correcto</div>
+              <pre class="code" data-lang="html">&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  ...todo lo demás...
+&lt;/html&gt;</pre>
+            </div>
+          </div>
+        </div>
+
+        <details class="mb-act">
+          <summary>🧠 ¿Lo entendiste? · Múltiple opción</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Elegí la opción correcta. Pensala bien: no podés cambiarla.</p>
+            <div class="mcq" data-set="s2a"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- PASO 3 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">🧠 &lt;head&gt; · lo que NO se ve</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>El <code class="inline">&lt;head&gt;</code> contiene los <strong>metadatos</strong>: información <em>sobre</em> la página que el navegador necesita pero que no se dibuja. Adentro van:</p>
+            <ul>
+              <li><code class="inline">&lt;title&gt;</code>: el texto que aparece en la <strong>pestaña del navegador</strong>. Obligatorio.</li>
+              <li><code class="inline">&lt;meta charset="UTF-8"&gt;</code>: la codificación. Sin ella, las tildes y la ñ pueden verse como símbolos raros (�).</li>
+              <li><code class="inline">&lt;meta name="viewport"&gt;</code>: cómo adaptar la página a celulares y tablets.</li>
+            </ul>
+          </div>
+          <div class="mb-der">
+            <div class="tabla-wrap"><table class="tabla">
+              <thead><tr><th>Atributo</th><th>Qué hace</th><th>Ejemplo</th></tr></thead>
+              <tbody>
+                <tr><td><code class="inline">lang</code></td><td>Idioma del documento</td><td><code class="inline">&lt;html lang="es"&gt;</code></td></tr>
+                <tr><td><code class="inline">charset</code></td><td>Codificación (tildes, ñ, emojis)</td><td><code class="inline">&lt;meta charset="UTF-8"&gt;</code></td></tr>
+                <tr><td><code class="inline">name</code> + <code class="inline">content</code></td><td>Pares metadato y valor</td><td><code class="inline">&lt;meta name="viewport" …&gt;</code></td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+
+        <details class="mb-act dragfill" data-id="df2">
+          <summary>🎯 ¿Lo entendiste? · Completá la estructura</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Arrastrá cada etiqueta del banco al hueco correcto. ⚠️ Hay <strong>etiquetas trampa</strong> que no van en ningún lugar.</p>
+            <div class="df-bank" aria-label="Banco de etiquetas">
+              <span class="df-item" draggable="true" data-key="doctype">DOCTYPE</span>
+              <span class="df-item" draggable="true" data-key="head">head</span>
+              <span class="df-item" draggable="true" data-key="title">title</span>
+              <span class="df-item" draggable="true" data-key="body">body</span>
+              <span class="df-item" draggable="true" data-key="trampa1">div</span>
+              <span class="df-item" draggable="true" data-key="trampa2">span</span>
+            </div>
+            <p>&lt;!<span class="df-slot" data-accept="doctype">…</span> html&gt;</p>
+            <p>&lt;html lang="es"&gt;</p>
+            <p>&nbsp;&nbsp;&lt;<span class="df-slot" data-accept="head">…</span>&gt;</p>
+            <p>&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="df-slot" data-accept="title">…</span>&gt;Mi página&lt;/…&gt;</p>
+            <p>&nbsp;&nbsp;&lt;/head&gt;</p>
+            <p>&nbsp;&nbsp;&lt;<span class="df-slot" data-accept="body">…</span>&gt; … contenido visible … &lt;/…&gt;</p>
+            <p>&lt;/html&gt;</p>
+            <div class="fb" aria-live="polite"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- PASO 4 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">👀 &lt;body&gt; · lo que SÍ se ve</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>El <code class="inline">&lt;body&gt;</code> es donde <strong>vive todo el contenido visible</strong>: textos, imágenes, enlaces, listas, botones.</p>
+            <div class="destacado">
+              HEAD = lo que la página <em>piensa</em> (configuración invisible). BODY = lo que la página <em>muestra</em>.
+            </div>
+            <div class="regla">
+              🔍 <b>Para diagnosticar:</b> si algo debería verse y no aparece… revisá que no lo hayas puesto en el <code class="inline">&lt;head&gt;</code> por error.
+            </div>
+          </div>
+          <div class="mb-der">
+            <div class="mini-page">
+              <div class="mp-title">Quién ve qué</div>
+              <div class="mp-zone mp-gris">&lt;head&gt; · title, meta → invisible en la página</div>
+              <div class="mp-zone mp-main">&lt;body&gt; · h1, p, img → lo que todos ven</div>
+            </div>
+          </div>
+        </div>
+
+        <details class="mb-act blanks" data-id="bl2" data-pista="repasá el esqueleto: qué declara la primera línea, qué codificación usamos, qué se ve en la pestaña y dónde vive lo visible.">
+          <summary>✏️ ¿Lo entendiste? · Completá el código</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Escribí lo que falta en cada espacio para que la estructura quede completa y válida.</p>
+            <pre class="code">&lt;!DOCTYPE <input class="bl" data-answer="html" placeholder="_____" aria-label="espacio 1">&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="<input class="bl" data-answer="utf-8" placeholder="_____" aria-label="espacio 2">"&gt;
+  &lt;<input class="bl" data-answer="title" placeholder="_____" aria-label="espacio 3">&gt;Mi primera página&lt;/title&gt;
+&lt;/head&gt;
+&lt;<input class="bl" data-answer="body" placeholder="_____" aria-label="espacio 4">&gt;
+  &lt;!-- contenido visible --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            <button class="btn btn-check check-blanks">✅ Verificar</button>
+            <div class="fb" aria-live="polite"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- PASO 5 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">📝 Comentarios · notas al margen</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>Los comentarios <code class="inline">&lt;!-- … --&gt;</code> son <strong>notas privadas dentro del código</strong>. El navegador los ignora por completo: no se muestran en la página. Solo los ve quien lee el código.</p>
+            <div class="regla">
+              💡 <b>Buenas prácticas:</b> usalos para explicar <em>por qué</em> hiciste algo, para marcar el inicio de cada sección, o para dejarte recordatorios. No abuses: si el código es claro, no necesita un comentario en cada línea.
+            </div>
+          </div>
+          <div class="mb-der">
+            <div class="mb-code">
+              <div class="mb-code-top ok">✔ Comentarios que organizan</div>
+              <pre class="code" data-lang="html">&lt;body&gt;
+  &lt;!-- ===== Sección: presentación ===== --&gt;
+  &lt;h1&gt;Sobre mí&lt;/h1&gt;
+
+  &lt;!-- ===== Sección: hobbies ===== --&gt;
+  &lt;h2&gt;Mis hobbies&lt;/h2&gt;
+&lt;/body&gt;</pre>
+            </div>
+          </div>
+        </div>
+
+        <details class="mb-act">
+          <summary>🧠 ¿Lo entendiste? · Múltiple opción</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Elegí la opción correcta. Pensala bien: no podés cambiarla.</p>
+            <div class="mcq" data-set="s2b"></div>
+          </div>
+        </details>
+      </div>
+
+    </div>
+
+    <div class="mb-nav">
+      <button class="btn btn-sec mb-prev" type="button">◀ Anterior</button>
+      <div class="mb-cuenta">Paso 1 de 5</div>
+      <button class="btn btn-run mb-next" type="button">Siguiente ▶</button>
+    </div>
+  </div>
+
+  <h3 class="t-h3">🎬 Video de referencia</h3>
+  <div class="video-wrap">
+    <iframe class="video-frame" src="https://www.youtube.com/embed/f62qV4fdIsI?si=BObi_VzPGgWTOCmo" title="Video: estructura de un documento HTML" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <p class="video-credit">📺 Video por TodoCode (<a href="https://todocodeacademy.com" target="_blank" rel="noopener noreferrer">@TodoCode</a>) · todocodeacademy.com · "Un canal para aprender programación e informática de manera fácil, gratuita y sin complicaciones."</p>
+
+  <h3 class="t-h3">⚙️ El esqueleto en acción</h3>
+  <div class="sintaxis">
+    <div class="code-wrap"><span class="code-lang">HTML</span>
+<pre class="code" data-lang="html">&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Pestaña&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- contenido visible --&gt;
+    &lt;h1&gt;Título&lt;/h1&gt;
+    &lt;p&gt;Texto…&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre></div>
+    <div class="sim" data-filename="m1-estructura.html">
+      <div class="sim-label">🖥️ Simulador · modificá el esqueleto</div>
+      <div class="sim-stack">
+        <div class="sim-back"></div>
+        <pre class="sim-pre" aria-hidden="true"></pre>
+        <textarea class="sim-code" spellcheck="false" aria-label="Editor de la estructura">&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Probando la estructura&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Probá cambiar este contenido --&gt;
+  &lt;h1&gt;¡Funciona!&lt;/h1&gt;
+  &lt;p&gt;Este texto está dentro del body.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+      </div>
+      <button class="btn btn-run sim-run">▶ Ejecutar</button>
+      <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+      <button class="btn btn-dl sim-dl">⬇️ Descargar</button>
+      <div class="sim-preview" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <details class="acordeon">
+    <summary>🚀 Reto final de la sección — tocá para desplegar</summary>
+    <div class="acordeon-body">
+      <details class="act-item">
+        <summary>⌨️ Reto BÁSICO · Completá las tres piezas</summary>
+        <div class="act-body">
+          <p class="act-consigna">La estructura ya está armada, pero le faltan tres cosas marcadas con ✏️: <strong>(1)</strong> un título de pestaña dentro de <code class="inline">&lt;title&gt;</code>, <strong>(2)</strong> un comentario que indique dónde empieza el contenido, y <strong>(3)</strong> un <code class="inline">&lt;h1&gt;</code> con el nombre de tu liceo.</p>
+          <div class="sim" data-filename="m1-s1-basico.html">
+            <div class="sim-stack">
+              <div class="sim-back"></div>
+              <pre class="sim-pre" aria-hidden="true"></pre>
+              <textarea class="sim-code" spellcheck="false" aria-label="Editor del reto básico">&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;&lt;!-- ✏️ 1) Escribí aquí el título de la pestaña --&gt;&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- ✏️ 2) Reemplazá este comentario por uno tuyo que diga dónde empieza el contenido --&gt;
+
+  &lt;!-- ✏️ 3) Escribí aquí un &lt;h1&gt; con el nombre de tu liceo --&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+            </div>
+            <button class="btn btn-run sim-run">▶ Ejecutar</button>
+            <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+            <button class="btn btn-dl sim-dl">⬇️ Descargar</button>
+            <div class="sim-preview" aria-live="polite"></div>
+          </div>
+        </div>
+      </details>
+      <details class="act-item">
+        <summary>🚀 Reto AVANZADO · Estructura completa desde cero</summary>
+        <div class="act-body">
+          <p class="act-consigna">Creá <strong>desde cero</strong> la estructura HTML completa de una página sobre un tema que te guste (música, deporte, videojuegos…). Debe tener: <code class="inline">&lt;!DOCTYPE html&gt;</code>, <code class="inline">&lt;html lang="es"&gt;</code>, un <code class="inline">&lt;head&gt;</code> con <code class="inline">&lt;meta charset&gt;</code> y <code class="inline">&lt;title&gt;</code>, y un <code class="inline">&lt;body&gt;</code> dividido en <strong>al menos 3 secciones</strong>, cada una marcada con su propio comentario y un poco de contenido.</p>
+          <div class="checklist">
+            <label><input type="checkbox"> Mi código empieza con <code class="inline">&lt;!DOCTYPE html&gt;</code></label>
+            <label><input type="checkbox"> El <code class="inline">&lt;head&gt;</code> tiene charset y un título de pestaña</label>
+            <label><input type="checkbox"> Mi <code class="inline">&lt;body&gt;</code> tiene 3 secciones, cada una con su comentario</label>
+            <label><input type="checkbox"> Todas las etiquetas que abrí están cerradas</label>
+          </div>
+          <div class="sim" data-filename="m1-s1-avanzado.html">
+            <div class="sim-stack">
+              <div class="sim-back"></div>
+              <pre class="sim-pre" aria-hidden="true"></pre>
+              <textarea class="sim-code" spellcheck="false" aria-label="Editor del reto avanzado"></textarea>
+            </div>
+            <button class="btn btn-run sim-run">▶ Ejecutar</button>
+            <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+            <button class="btn btn-dl sim-dl">⬇️ Descargar</button>
+            <div class="sim-preview" aria-live="polite"></div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </details>
+
+</section>
+
+<!-- ================= SECCIÓN 2 · TEXTO ================= -->
+<section class="section" id="sec2">
+
+  <h2 class="t-h2">Dándole forma al texto</h2>
+  <p class="t-lead">Ya sabés armar el esqueleto. Ahora vamos a llenarlo de contenido bien organizado: estas etiquetas son las que más vas a usar en toda tu vida como creador o creadora web.</p>
+
+  <div class="microbloques" tabindex="0">
+    <div class="mb-bar">
+      <div class="mb-pasos">
+        <button class="mb-paso" type="button"><span class="mb-paso-num">1</span><span class="mb-paso-txt">Encabezados</span></button>
+        <button class="mb-paso" type="button"><span class="mb-paso-num">2</span><span class="mb-paso-txt">Párrafos, br y hr</span></button>
+        <button class="mb-paso" type="button"><span class="mb-paso-num">3</span><span class="mb-paso-txt">Listas</span></button>
+        <button class="mb-paso" type="button"><span class="mb-paso-num">4</span><span class="mb-paso-txt">Anidadas</span></button>
+        <button class="mb-paso" type="button"><span class="mb-paso-num">5</span><span class="mb-paso-txt">Todo junto</span></button>
+      </div>
+    </div>
+    <div class="mb-progreso"><div class="mb-progreso-fill"></div></div>
+
+    <div class="mb-vista">
+
+      <!-- PASO 1 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">🔠 Encabezados &lt;h1&gt; a &lt;h6&gt;</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>Los encabezados marcan los <strong>títulos y subtítulos</strong> de tu página. Son como los títulos de un libro: el título del libro (<code class="inline">&lt;h1&gt;</code>), los capítulos (<code class="inline">&lt;h2&gt;</code>), las partes de cada capítulo (<code class="inline">&lt;h3&gt;</code>)… y así hasta <code class="inline">&lt;h6&gt;</code>.</p>
+            <p>La jerarquía es <strong>semántica</strong>, no decorativa: no elegís <code class="inline">&lt;h3&gt;</code> "porque se ve más chico", sino porque ese contenido <em>es</em> un sub-subtítulo.</p>
+            <div class="regla">
+              🏆 <b>Regla de oro:</b> un solo <code class="inline">&lt;h1&gt;</code> por página, y nunca saltearse niveles (de h1 directo a h4 ✖).
+            </div>
+          </div>
+          <div class="mb-der">
+            <div class="mini-page">
+              <div class="mp-title">Los 6 niveles (tamaño decreciente)</div>
+              <div class="mp-zone mp-header" style="font-size:1.3rem;">h1 · Título principal</div>
+              <div class="mp-zone mp-nav" style="font-size:1.15rem;">h2 · Sección grande</div>
+              <div class="mp-zone mp-main" style="font-size:1rem; padding:11px;">h3 · Subsección</div>
+              <div class="mp-zone mp-footer" style="font-size:.9rem;">h4 · Detalle</div>
+              <div class="mp-zone mp-gris" style="font-size:.8rem;">h5 · Nota menor</div>
+              <div class="mp-zone mp-gris" style="font-size:.7rem;">h6 · El más pequeño</div>
+            </div>
+          </div>
+        </div>
+
+        <details class="mb-act orden" data-id="ord3" data-pista="h1 es el más importante (más grande) y h6 el menos importante.">
+          <summary>🧩 ¿Lo entendiste? · Jerarquía de encabezados</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Arrastrá los encabezados para ordenarlos <strong>de mayor a menor jerarquía</strong> (el más importante arriba).</p>
+            <div class="orden-pool" aria-label="Tarjetas para ordenar"></div>
+            <button class="btn btn-check check-orden">✅ Verificar orden</button>
+            <div class="fb" aria-live="polite"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- PASO 2 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">📄 Párrafos, &lt;br&gt; y &lt;hr&gt;</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>Un párrafo <code class="inline">&lt;p&gt;</code> es un <strong>bloque de texto con una idea</strong>. El navegador agrega espacio antes y después, separándolo visualmente. Cada idea nueva → un <code class="inline">&lt;p&gt;</code> nuevo.</p>
+            <p><code class="inline">&lt;br&gt;</code> produce un <strong>salto de línea</strong> dentro del mismo párrafo. <code class="inline">&lt;hr&gt;</code> dibuja una <strong>línea separadora</strong> entre temas. Las dos son <strong>etiquetas vacías</strong>: no envuelven contenido y <strong>no se cierran</strong>.</p>
+            <div class="regla">
+              ⚠️ <b>Error común:</b> usar <code class="inline">&lt;br&gt;&lt;br&gt;</code> para separar párrafos. Si son ideas distintas, van dos <code class="inline">&lt;p&gt;</code>. El <code class="inline">&lt;br&gt;</code> es para direcciones, poemas o letras de canciones, donde el corte de línea es parte del contenido.
+            </div>
+          </div>
+          <div class="mb-der">
+            <div class="mb-code">
+              <div class="mb-code-top ok">✔ br y hr bien usados</div>
+              <pre class="code" data-lang="html">&lt;p&gt;Liceo N° 5&lt;br&gt;
+Av. Italia 1234&lt;br&gt;
+Montevideo, Uruguay&lt;/p&gt;
+
+&lt;hr&gt;  &lt;!-- cambia el tema --&gt;
+
+&lt;p&gt;Otro tema totalmente distinto.&lt;/p&gt;</pre>
+            </div>
+            <div class="mb-code">
+              <div class="mb-code-top mal">✖ br como separador de ideas</div>
+              <pre class="code" data-lang="html">Una idea&lt;br&gt;&lt;br&gt;Otra idea distinta</pre>
+            </div>
+          </div>
+        </div>
+
+        <details class="mb-act">
+          <summary>🧠 ¿Lo entendiste? · Múltiple opción</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Elegí la opción correcta. Pensala bien: no podés cambiarla.</p>
+            <div class="mcq" data-set="s3a"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- PASO 3 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">📋 Listas: &lt;ul&gt;, &lt;ol&gt; y &lt;li&gt;</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p><code class="inline">&lt;ul&gt;</code> (<em>unordered list</em>) agrupa elementos donde <strong>el orden no importa</strong>: ingredientes, hobbies, útiles. Se ven con viñetas.</p>
+            <p><code class="inline">&lt;ol&gt;</code> (<em>ordered list</em>) es para cuando <strong>el orden importa</strong>: pasos de una receta, un ranking. Se numera automáticamente.</p>
+            <div class="destacado">
+              Cada elemento, sea de la lista que sea, va dentro de un <code class="inline">&lt;li&gt;</code> (<em>list item</em>).
+            </div>
+          </div>
+          <div class="mb-der">
+            <div class="mb-code">
+              <div class="mb-code-top">Las dos listas, lado a lado</div>
+              <pre class="code" data-lang="html">&lt;ul&gt;                &lt;!-- sin orden --&gt;
+  &lt;li&gt;Cuaderno&lt;/li&gt;
+  &lt;li&gt;Lápiz&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol type="1" start="1"&gt;  &lt;!-- con orden --&gt;
+  &lt;li&gt;Primer paso&lt;/li&gt;
+  &lt;li&gt;Segundo paso&lt;/li&gt;
+&lt;/ol&gt;</pre>
+            </div>
+            <div class="tabla-wrap"><table class="tabla">
+              <thead><tr><th>Atributo de &lt;ol&gt;</th><th>Qué hace</th></tr></thead>
+              <tbody>
+                <tr><td><code class="inline">type</code></td><td>Tipo de numeración: 1, A, a, I, i</td></tr>
+                <tr><td><code class="inline">start</code></td><td>Desde qué número empieza</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+
+        <details class="mb-act">
+          <summary>🧠 ¿Lo entendiste? · Múltiple opción</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Elegí la opción correcta. Pensala bien: no podés cambiarla.</p>
+            <div class="mcq" data-set="s3b"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- PASO 4 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">🪆 Listas anidadas</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>Podés poner una lista <em>dentro</em> de otra: una <code class="inline">&lt;ul&gt;</code> adentro de un <code class="inline">&lt;li&gt;</code>. Así se crean sub-niveles, como un índice con sub-puntos.</p>
+            <div class="regla">
+              💡 <b>Buenas prácticas:</b> las listas son para <em>listar</em>, no para empujar texto hacia la derecha. Si tu contenido no es una colección de elementos, no lo metas en una lista.
+            </div>
+          </div>
+          <div class="mb-der">
+            <div class="mb-code">
+              <div class="mb-code-top ok">✔ Sub-lista DENTRO del li</div>
+              <pre class="code" data-lang="html">&lt;ul&gt;
+  &lt;li&gt;Deportes
+    &lt;ul&gt;
+      &lt;li&gt;Fútbol&lt;/li&gt;
+      &lt;li&gt;Básquetbol&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Música&lt;/li&gt;
+&lt;/ul&gt;</pre>
+            </div>
+          </div>
+        </div>
+
+        <details class="mb-act blanks" data-id="bl3" data-pista="ul cuando el orden no importa, ol cuando sí, y cada ítem en su li.">
+          <summary>✏️ ¿Lo entendiste? · Completá las listas</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Completá las etiquetas que faltan (sin escribir los signos &lt; &gt;, solo el nombre).</p>
+            <pre class="code">&lt;h2&gt;Mis útiles escolares&lt;/h2&gt;
+&lt;<input class="bl" data-answer="ul" placeholder="_____" aria-label="espacio 1">&gt;
+  &lt;<input class="bl" data-answer="li" placeholder="_____" aria-label="espacio 2">&gt;Cuaderno&lt;/li&gt;
+  &lt;li&gt;Lápiz&lt;/<input class="bl" data-answer="li" placeholder="_____" aria-label="espacio 3">&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Cómo forrar un cuaderno&lt;/h2&gt;
+&lt;<input class="bl" data-answer="ol" placeholder="_____" aria-label="espacio 4"> type="1"&gt;
+  &lt;li&gt;Cortar el papel&lt;/li&gt;
+  &lt;li&gt;Pegar con cinta&lt;/li&gt;
+&lt;/ol&gt;</pre>
+            <button class="btn btn-check check-blanks">✅ Verificar</button>
+            <div class="fb" aria-live="polite"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- PASO 5 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">🧩 Todo el texto, junto</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>Ya tenés el kit completo del texto: títulos que jerarquizan, párrafos que agrupan ideas, saltos y separadores para casos puntuales, y listas para colecciones.</p>
+            <div class="destacado">
+              Antes de elegir la etiqueta, preguntate qué <em>es</em> el contenido: ¿un título? ¿una idea? ¿una colección? ¿pasos con orden?
+            </div>
+          </div>
+          <div class="mb-der">
+            <div class="tabla-wrap"><table class="tabla">
+              <thead><tr><th>Si el contenido es…</th><th>Va en…</th></tr></thead>
+              <tbody>
+                <tr><td>El título principal</td><td><code class="inline">&lt;h1&gt;</code> (uno solo)</td></tr>
+                <tr><td>Un subtítulo</td><td><code class="inline">&lt;h2&gt;</code>–<code class="inline">&lt;h6&gt;</code></td></tr>
+                <tr><td>Una idea completa</td><td><code class="inline">&lt;p&gt;</code></td></tr>
+                <tr><td>Colección sin orden</td><td><code class="inline">&lt;ul&gt;</code> + <code class="inline">&lt;li&gt;</code></td></tr>
+                <tr><td>Pasos con orden</td><td><code class="inline">&lt;ol&gt;</code> + <code class="inline">&lt;li&gt;</code></td></tr>
+                <tr><td>Cambio de tema</td><td><code class="inline">&lt;hr&gt;</code></td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+
+        <details class="mb-act dragfill" data-id="df3">
+          <summary>🎯 ¿Lo entendiste? · ¿Qué etiqueta corresponde?</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Para cada situación, arrastrá la etiqueta correcta desde el banco. ⚠️ Cuidado con las etiquetas trampa.</p>
+            <div class="df-bank" aria-label="Banco de etiquetas">
+              <span class="df-item" draggable="true" data-key="ol">&lt;ol&gt;</span>
+              <span class="df-item" draggable="true" data-key="ul">&lt;ul&gt;</span>
+              <span class="df-item" draggable="true" data-key="li">&lt;li&gt;</span>
+              <span class="df-item" draggable="true" data-key="hr">&lt;hr&gt;</span>
+              <span class="df-item" draggable="true" data-key="br">&lt;br&gt;</span>
+              <span class="df-item" draggable="true" data-key="trampa1">&lt;p&gt;</span>
+              <span class="df-item" draggable="true" data-key="trampa2">&lt;table&gt;</span>
+            </div>
+            <p>Pasos de una receta (el orden importa) → <span class="df-slot" data-accept="ol">…</span></p>
+            <p>Lista de ingredientes (sin orden) → <span class="df-slot" data-accept="ul">…</span></p>
+            <p>Cada elemento dentro de una lista → <span class="df-slot" data-accept="li">…</span></p>
+            <p>Separador temático (línea horizontal) → <span class="df-slot" data-accept="hr">…</span></p>
+            <p>Salto de línea en un poema → <span class="df-slot" data-accept="br">…</span></p>
+            <div class="fb" aria-live="polite"></div>
+          </div>
+        </details>
+      </div>
+
+    </div>
+
+    <div class="mb-nav">
+      <button class="btn btn-sec mb-prev" type="button">◀ Anterior</button>
+      <div class="mb-cuenta">Paso 1 de 5</div>
+      <button class="btn btn-run mb-next" type="button">Siguiente ▶</button>
+    </div>
+  </div>
+
+  <h3 class="t-h3">🎬 Videos de referencia</h3>
+  <div class="video-wrap">
+    <iframe class="video-frame" src="https://www.youtube.com/embed/VAIn-cUSUHg?si=xm-m1O_qxAtUiRIF" title="Video: encabezados y párrafos" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <p class="video-credit">📺 Video 1 · Encabezados y párrafos · por TodoCode (<a href="https://todocodeacademy.com" target="_blank" rel="noopener noreferrer">@TodoCode</a>) · todocodeacademy.com</p>
+  <div class="video-wrap">
+    <iframe class="video-frame" src="https://www.youtube.com/embed/YtlC2fhpqpU?si=WJeyAJjZ0lQ4AXy5" title="Video: listas en HTML" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <p class="video-credit">📺 Video 2 · Listas en HTML · por TodoCode (<a href="https://todocodeacademy.com" target="_blank" rel="noopener noreferrer">@TodoCode</a>) · todocodeacademy.com</p>
+
+  <h3 class="t-h3">⚙️ Texto con estructura</h3>
+  <div class="sintaxis">
+    <div class="code-wrap"><span class="code-lang">HTML</span>
+<pre class="code" data-lang="html">&lt;h1&gt;Título principal&lt;/h1&gt;
+&lt;p&gt;Un párrafo con una idea.&lt;/p&gt;
+
+&lt;h2&gt;Mis útiles&lt;/h2&gt;
+&lt;ul&gt;                  &lt;!-- sin orden --&gt;
+  &lt;li&gt;Cuaderno&lt;/li&gt;
+  &lt;li&gt;Lápiz&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol type="1"&gt;          &lt;!-- con orden --&gt;
+  &lt;li&gt;Primer paso&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr&gt;  &lt;!-- separador, sin cierre --&gt;</pre></div>
+    <div class="sim" data-filename="m1-texto-listas.html">
+      <div class="sim-label">🖥️ Simulador · jugá con listas y títulos</div>
+      <div class="sim-stack">
+        <div class="sim-back"></div>
+        <pre class="sim-pre" aria-hidden="true"></pre>
+        <textarea class="sim-code" spellcheck="false" aria-label="Editor de texto y listas">&lt;h1&gt;Receta de torta fritas&lt;/h1&gt;
+&lt;h2&gt;Ingredientes&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;Harina&lt;/li&gt;
+  &lt;li&gt;Agua&lt;/li&gt;
+  &lt;li&gt;Sal&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2&gt;Pasos&lt;/h2&gt;
+&lt;ol&gt;
+  &lt;li&gt;Mezclar todo&lt;/li&gt;
+  &lt;li&gt;Amasar&lt;/li&gt;
+  &lt;li&gt;Freír&lt;/li&gt;
+&lt;/ol&gt;</textarea>
+      </div>
+      <button class="btn btn-run sim-run">▶ Ejecutar</button>
+      <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+      <button class="btn btn-dl sim-dl">⬇️ Descargar</button>
+      <div class="sim-preview" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <details class="acordeon">
+    <summary>🚀 Reto final de la sección — tocá para desplegar</summary>
+    <div class="acordeon-body">
+      <details class="act-item">
+        <summary>⌨️ Reto BÁSICO · Completá la página de útiles</summary>
+        <div class="act-body">
+          <p class="act-consigna">Esta página está incompleta. Seguí los ✏️: <strong>(1)</strong> agregá un <code class="inline">&lt;h2&gt;</code> que diga "Lista de materiales", <strong>(2)</strong> completá la lista con 2 ítems más, y <strong>(3)</strong> agregá un <code class="inline">&lt;hr&gt;</code> y un párrafo final de cierre.</p>
+          <div class="sim" data-filename="m1-s2-basico.html">
+            <div class="sim-stack">
+              <div class="sim-back"></div>
+              <pre class="sim-pre" aria-hidden="true"></pre>
+              <textarea class="sim-code" spellcheck="false" aria-label="Editor del reto básico">&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Mis útiles&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Materiales para este año&lt;/h1&gt;
+
+  &lt;!-- ✏️ 1) Agregá aquí un &lt;h2&gt; que diga "Lista de materiales" --&gt;
+
+  &lt;ul&gt;
+    &lt;li&gt;Cuaderno de 96 hojas&lt;/li&gt;
+    &lt;!-- ✏️ 2) Agregá aquí DOS ítems &lt;li&gt; más --&gt;
+
+  &lt;/ul&gt;
+
+  &lt;!-- ✏️ 3) Agregá aquí un &lt;hr&gt; y un párrafo &lt;p&gt; de cierre --&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+            </div>
+            <button class="btn btn-run sim-run">▶ Ejecutar</button>
+            <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+            <button class="btn btn-dl sim-dl">⬇️ Descargar</button>
+            <div class="sim-preview" aria-live="polite"></div>
+          </div>
+        </div>
+      </details>
+      <details class="act-item">
+        <summary>🚀 Reto AVANZADO · Tu carta de presentación digital</summary>
+        <div class="act-body">
+          <p class="act-consigna">Creá <strong>desde cero</strong> una página de presentación personal. Debe incluir: estructura HTML completa, un <code class="inline">&lt;h1&gt;</code> con tu nombre, al menos dos <code class="inline">&lt;h2&gt;</code> ("Sobre mí", "Mis gustos"…), dos párrafos, una <code class="inline">&lt;ul&gt;</code> con tus hobbies, una <code class="inline">&lt;ol&gt;</code> con tu top 3 de algo, un <code class="inline">&lt;hr&gt;</code> separando secciones y comentarios organizando el código.</p>
+          <div class="checklist">
+            <label><input type="checkbox"> Usé un solo <code class="inline">&lt;h1&gt;</code> y al menos dos <code class="inline">&lt;h2&gt;</code></label>
+            <label><input type="checkbox"> Tengo una lista desordenada y una ordenada, con 3+ ítems</label>
+            <label><input type="checkbox"> Usé <code class="inline">&lt;hr&gt;</code> como separador temático</label>
+            <label><input type="checkbox"> Agregué comentarios que organizan las secciones</label>
+          </div>
+          <div class="sim" data-filename="m1-s2-avanzado.html">
+            <div class="sim-stack">
+              <div class="sim-back"></div>
+              <pre class="sim-pre" aria-hidden="true"></pre>
+              <textarea class="sim-code" spellcheck="false" aria-label="Editor del reto avanzado"></textarea>
+            </div>
+            <button class="btn btn-run sim-run">▶ Ejecutar</button>
+            <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+            <button class="btn btn-dl sim-dl">⬇️ Descargar</button>
+            <div class="sim-preview" aria-live="polite"></div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </details>
+
+</section>
+
+<!-- ================= SECCIÓN 3 · ENLACES ================= -->
+<section class="section" id="sec3">
+
+  <h2 class="t-h2">Enlaces: las puertas de la web</h2>
+  <p class="t-lead">Si la web fuera una ciudad gigante, los enlaces serían las puertas que conectan un edificio con otro. Sin ellos no existiría "navegar".</p>
+
+  <div class="microbloques" tabindex="0">
+    <div class="mb-bar">
+      <div class="mb-pasos">
+        <button class="mb-paso" type="button"><span class="mb-paso-num">1</span><span class="mb-paso-txt">La etiqueta a</span></button>
+        <button class="mb-paso" type="button"><span class="mb-paso-num">2</span><span class="mb-paso-txt">href</span></button>
+        <button class="mb-paso" type="button"><span class="mb-paso-num">3</span><span class="mb-paso-txt">Pestaña nueva</span></button>
+        <button class="mb-paso" type="button"><span class="mb-paso-num">4</span><span class="mb-paso-txt">Anclas internas</span></button>
+      </div>
+    </div>
+    <div class="mb-progreso"><div class="mb-progreso-fill"></div></div>
+
+    <div class="mb-vista">
+
+      <!-- PASO 1 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">🚪 La etiqueta &lt;a&gt; · el hipervínculo</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>La etiqueta que crea enlaces es <code class="inline">&lt;a&gt;</code>, que viene de <strong>anchor</strong> ("ancla" en inglés), porque "ancla" un texto a otro destino.</p>
+            <div class="destacado">
+              El "HyperText" de HTML se refiere justamente a esto: texto con enlaces que te llevan a otros textos. Los enlaces son el corazón de la web.
+            </div>
+            <div class="regla">
+              💡 <b>Texto descriptivo:</b> el texto del enlace debe decir a dónde lleva. ✖ "clic aquí" · ✔ "Descargá la guía de estudio".
+            </div>
+          </div>
+          <div class="mb-der">
+            <div class="anota">
+<span class="a-tag">&lt;a</span> <span class="a-attr">href</span>=<span class="a-val">"destino"</span><span class="a-tag">&gt;</span>texto visible<span class="a-tag">&lt;/a&gt;</span>
+<span class="anota-flechas">     ▲        ▲           ▲
+  atributo  a dónde va  lo que se ve</span>
+            </div>
+            <div class="mb-code">
+              <div class="mb-code-top ok">✔ Enlace externo completo</div>
+              <pre class="code" data-lang="html">&lt;a href="https://www.ceibal.edu.uy"&gt;
+  Visitá el sitio de Ceibal
+&lt;/a&gt;</pre>
+            </div>
+          </div>
+        </div>
+
+        <details class="mb-act orden" data-id="ord4" data-pista="primero se abre la etiqueta, después van los atributos, luego el texto visible y al final el cierre.">
+          <summary>🧩 ¿Lo entendiste? · Armá el enlace</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Estas tarjetas son las partes de una etiqueta <code class="inline">&lt;a&gt;</code> completa. Ordenalas como se escribirían en el código, de izquierda a derecha.</p>
+            <div class="orden-pool" aria-label="Tarjetas para ordenar"></div>
+            <button class="btn btn-check check-orden">✅ Verificar orden</button>
+            <div class="fb" aria-live="polite"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- PASO 2 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">🎯 href · ¿a dónde vamos?</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>Un <code class="inline">&lt;a&gt;</code> sin destino no sirve de nada. El atributo <code class="inline">href</code> (<em>hypertext reference</em>) indica <strong>a dónde lleva</strong> el enlace. Puede apuntar a:</p>
+            <ul>
+              <li><strong>Un sitio externo</strong> (URL absoluta): la dirección entera, con https:// incluido.</li>
+              <li><strong>Otra página de tu sitio</strong> (URL relativa): solo el nombre del archivo, como <code class="inline">contacto.html</code>.</li>
+              <li><strong>Un lugar de la misma página</strong>: un ancla interna como <code class="inline">#glosario</code> (paso 4).</li>
+            </ul>
+            <div class="destacado">
+              Un <code class="inline">&lt;a&gt;</code> sin <code class="inline">href</code> queda desactivado: no se puede hacer clic.
+            </div>
+          </div>
+          <div class="mb-der">
+            <div class="mb-code">
+              <div class="mb-code-top">Los tres tipos de destino</div>
+              <pre class="code" data-lang="html">&lt;!-- 1) Externo: URL absoluta --&gt;
+&lt;a href="https://www.ceibal.edu.uy"&gt;Ceibal&lt;/a&gt;
+
+&lt;!-- 2) Tu propio sitio: URL relativa --&gt;
+&lt;a href="contacto.html"&gt;Contacto&lt;/a&gt;
+
+&lt;!-- 3) Misma página: ancla interna --&gt;
+&lt;a href="#glosario"&gt;Ir al glosario&lt;/a&gt;</pre>
+            </div>
+          </div>
+        </div>
+
+        <details class="mb-act">
+          <summary>🧠 ¿Lo entendiste? · Múltiple opción</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Elegí la opción correcta. Pensala bien: no podés cambiarla.</p>
+            <div class="mcq" data-set="s4a"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- PASO 3 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">🪟 target="_blank" · pestaña nueva</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>Por defecto, un enlace reemplaza la página actual. Si querés que el destino se abra <strong>en una pestaña nueva</strong> (para que el lector no pierda tu página), agregá <code class="inline">target="_blank"</code>.</p>
+            <div class="regla">
+              🔒 <b>Seguridad:</b> cuando uses <code class="inline">target="_blank"</code>, agregá también <code class="inline">rel="noopener noreferrer"</code>. Evita que la página nueva pueda "espiar" o manipular la pestaña original.
+            </div>
+          </div>
+          <div class="mb-der">
+            <div class="mb-code">
+              <div class="mb-code-top ok">✔ Pestaña nueva, con seguridad</div>
+              <pre class="code" data-lang="html">&lt;a href="https://todocodeacademy.com"
+   target="_blank"
+   rel="noopener noreferrer"&gt;
+  Canal TodoCode
+&lt;/a&gt;</pre>
+            </div>
+          </div>
+        </div>
+
+        <details class="mb-act dragfill" data-id="df4">
+          <summary>🎯 ¿Lo entendiste? · Arrastrá el atributo correcto</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Arrastrá cada palabra hasta su hueco. ⚠️ Hay palabras trampa que no van en ningún lugar.</p>
+            <div class="df-bank" aria-label="Banco de palabras">
+              <span class="df-item" draggable="true" data-key="href">href</span>
+              <span class="df-item" draggable="true" data-key="target">target</span>
+              <span class="df-item" draggable="true" data-key="_blank">_blank</span>
+              <span class="df-item" draggable="true" data-key="rel">rel</span>
+              <span class="df-item" draggable="true" data-key="trampa1">src</span>
+              <span class="df-item" draggable="true" data-key="trampa2">alt</span>
+            </div>
+            <p>&lt;a <span class="df-slot" data-accept="href">…</span>="https://www.ceibal.edu.uy"</p>
+            <p>&nbsp;&nbsp;&nbsp;<span class="df-slot" data-accept="target">…</span>="<span class="df-slot" data-accept="_blank">…</span>"</p>
+            <p>&nbsp;&nbsp;&nbsp;<span class="df-slot" data-accept="rel">…</span>="noopener noreferrer"&gt;Visitá Ceibal&lt;/a&gt;</p>
+            <div class="fb" aria-live="polite"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- PASO 4 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">⚓ Anclas internas · saltar en la misma página</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>En páginas largas podés crear "atajos" internos. Funciona en dos pasos:</p>
+            <ol>
+              <li>Marcá el destino con un <code class="inline">id</code> único: <code class="inline">&lt;h2 id="contacto"&gt;</code></li>
+              <li>Creá el enlace con <code class="inline">href="#contacto"</code> (el numeral <code class="inline">#</code> + el id).</li>
+            </ol>
+            <div class="destacado">
+              Las anclas funcionan en pareja: <code class="inline">href="#nombre"</code> en el enlace + <code class="inline">id="nombre"</code> en el destino.
+            </div>
+          </div>
+          <div class="mb-der">
+            <div class="mb-code">
+              <div class="mb-code-top ok">✔ El enlace y su destino</div>
+              <pre class="code" data-lang="html">&lt;a href="#contacto"&gt;Ir a Contacto&lt;/a&gt;
+
+&lt;!-- ...mucho contenido después... --&gt;
+
+&lt;h2 id="contacto"&gt;Contacto&lt;/h2&gt;</pre>
+            </div>
+            <div class="tabla-wrap"><table class="tabla">
+              <thead><tr><th>Atributo</th><th>Qué hace</th></tr></thead>
+              <tbody>
+                <tr><td><code class="inline">href</code></td><td>Define el destino del enlace</td></tr>
+                <tr><td><code class="inline">target</code></td><td>Dónde se abre (<code class="inline">_blank</code> = pestaña nueva)</td></tr>
+                <tr><td><code class="inline">rel</code></td><td>Con _blank, usar por seguridad</td></tr>
+                <tr><td><code class="inline">id</code> (en el destino)</td><td>Marca un punto para anclas internas</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+
+        <details class="mb-act">
+          <summary>🧠 ¿Lo entendiste? · Múltiple opción</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Elegí la opción correcta. Pensala bien: no podés cambiarla.</p>
+            <div class="mcq" data-set="s4b"></div>
+          </div>
+        </details>
+      </div>
+
+    </div>
+
+    <div class="mb-nav">
+      <button class="btn btn-sec mb-prev" type="button">◀ Anterior</button>
+      <div class="mb-cuenta">Paso 1 de 4</div>
+      <button class="btn btn-run mb-next" type="button">Siguiente ▶</button>
+    </div>
+  </div>
+
+  <h3 class="t-h3">🎬 Video de referencia</h3>
+  <div class="video-wrap">
+    <iframe class="video-frame" src="https://www.youtube.com/embed/bVkvzaGAinY?si=FrAHZMPXcWwBH6aM" title="Video: enlaces en HTML" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <p class="video-credit">📺 Video por TodoCode (<a href="https://todocodeacademy.com" target="_blank" rel="noopener noreferrer">@TodoCode</a>) · todocodeacademy.com</p>
+
+  <h3 class="t-h3">⚙️ Sintaxis en acción</h3>
+  <div class="sintaxis">
+    <div class="code-wrap"><span class="code-lang">HTML</span>
+<pre class="code" data-lang="html">&lt;!-- Enlace externo en pestaña nueva --&gt;
+&lt;a href="https://www.ceibal.edu.uy"
+   target="_blank"
+   rel="noopener noreferrer"&gt;
+  Sitio de Ceibal
+&lt;/a&gt;
+
+&lt;!-- Ancla interna --&gt;
+&lt;a href="#final"&gt;Ir al final&lt;/a&gt;
+&lt;p id="final"&gt;¡Llegaste!&lt;/p&gt;</pre></div>
+    <div class="sim" data-filename="m1-enlaces.html">
+      <div class="sim-label">🖥️ Simulador · probá cambiar el destino</div>
+      <div class="sim-stack">
+        <div class="sim-back"></div>
+        <pre class="sim-pre" aria-hidden="true"></pre>
+        <textarea class="sim-code" spellcheck="false" aria-label="Editor de enlaces">&lt;h1&gt;Mis sitios favoritos&lt;/h1&gt;
+&lt;p&gt;
+  &lt;a href="https://www.ceibal.edu.uy" target="_blank" rel="noopener noreferrer"&gt;
+    Plan Ceibal
+  &lt;/a&gt;
+&lt;/p&gt;
+&lt;p&gt;Probá cambiar el destino del enlace.&lt;/p&gt;</textarea>
+      </div>
+      <button class="btn btn-run sim-run">▶ Ejecutar</button>
+      <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+      <button class="btn btn-dl sim-dl">⬇️ Descargar</button>
+      <div class="sim-preview" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <details class="acordeon">
+    <summary>🚀 Reto final de la sección — tocá para desplegar</summary>
+    <div class="acordeon-body">
+      <details class="act-item blanks" data-id="bl4" data-pista="href define el destino; target con _blank abre en pestaña nueva.">
+        <summary>✏️ Calentamiento · Completá el código</summary>
+        <div class="act-body">
+          <p class="act-consigna">Escribí lo que falta para que el enlace funcione y se abra en una pestaña nueva.</p>
+          <pre class="code">&lt;a <input class="bl" data-answer="href" placeholder="_____" aria-label="Atributo que define el destino">="https://www.youtube.com"
+   <input class="bl" data-answer="target" placeholder="_____" aria-label="Atributo que define dónde se abre">="<input class="bl" data-answer="_blank" placeholder="_____" aria-label="Valor para abrir en pestaña nueva">"&gt;
+  Ver videos
+&lt;/a&gt;</pre>
+          <button class="btn btn-check check-blanks">✅ Verificar</button>
+          <div class="fb" aria-live="polite"></div>
+        </div>
+      </details>
+      <details class="act-item">
+        <summary>⌨️ Reto BÁSICO · Sitios recomendados</summary>
+        <div class="act-body">
+          <p class="act-consigna">Esta página tiene los enlaces sin terminar. Seguí los ✏️ y completá los destinos y atributos que faltan.</p>
+          <div class="sim" data-filename="m1-s3-basico.html">
+            <div class="sim-stack">
+              <div class="sim-back"></div>
+              <pre class="sim-pre" aria-hidden="true"></pre>
+              <textarea class="sim-code" spellcheck="false" aria-label="Editor del reto básico">&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Sitios recomendados&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Mis sitios recomendados&lt;/h1&gt;
+
+  &lt;!-- ✏️ TAREA 1: completá el atributo que define el destino del enlace --&gt;
+  &lt;p&gt;&lt;a ="https://www.ceibal.edu.uy"&gt;Plan Ceibal&lt;/a&gt;&lt;/p&gt;
+
+  &lt;!-- ✏️ TAREA 2: agregá target con el valor para abrir en pestaña nueva --&gt;
+  &lt;p&gt;&lt;a href="https://es.wikipedia.org" &gt;Wikipedia&lt;/a&gt;&lt;/p&gt;
+
+  &lt;!-- ✏️ TAREA 3: escribí un enlace completo a tu sitio favorito,
+       con texto descriptivo (no uses "clic aquí") --&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+            </div>
+            <button class="btn btn-run sim-run">▶ Ejecutar</button>
+            <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+            <button class="btn btn-dl sim-dl">⬇️ Descargar</button>
+            <div class="sim-preview" aria-live="polite"></div>
+          </div>
+        </div>
+      </details>
+      <details class="act-item">
+        <summary>🚀 Reto AVANZADO · Menú de navegación interna</summary>
+        <div class="act-body">
+          <p class="act-consigna">Creá <strong>desde cero</strong> una página larga con un menú arriba que use <strong>anclas internas</strong>: estructura completa; un <code class="inline">&lt;h1&gt;</code>; un menú con al menos 3 enlaces <code class="inline">&lt;a href="#..."&gt;</code>; tres secciones, cada una con un <code class="inline">&lt;h2&gt;</code> con su <code class="inline">id</code> y un párrafo; y un enlace externo al final que se abra en pestaña nueva con <code class="inline">rel="noopener noreferrer"</code>.</p>
+          <div class="checklist">
+            <label><input type="checkbox"> Mi menú tiene 3+ enlaces con <code class="inline">href="#id"</code></label>
+            <label><input type="checkbox"> Cada sección destino tiene su <code class="inline">id</code> único</label>
+            <label><input type="checkbox"> Al hacer clic, la página salta a la sección correcta</label>
+            <label><input type="checkbox"> Mi enlace externo usa <code class="inline">target="_blank"</code> y <code class="inline">rel="noopener noreferrer"</code></label>
+            <label><input type="checkbox"> Ningún enlace dice "clic aquí"</label>
+          </div>
+          <div class="sim" data-filename="m1-s3-avanzado.html">
+            <div class="sim-stack">
+              <div class="sim-back"></div>
+              <pre class="sim-pre" aria-hidden="true"></pre>
+              <textarea class="sim-code" spellcheck="false" aria-label="Editor del reto avanzado"></textarea>
+            </div>
+            <button class="btn btn-run sim-run">▶ Ejecutar</button>
+            <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+            <button class="btn btn-dl sim-dl">⬇️ Descargar</button>
+            <div class="sim-preview" aria-live="polite"></div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </details>
+
+</section>
+
+<!-- ================= SECCIÓN 4 · IMÁGENES & SINTAXIS ================= -->
+<section class="section" id="sec4">
+
+  <h2 class="t-h2">Imágenes y la sintaxis de HTML</h2>
+  <p class="t-lead">Primero, cómo poner imágenes. Después, el repaso definitivo de cómo se arma cualquier etiqueta.</p>
+
+  <div class="microbloques" tabindex="0">
+    <div class="mb-bar">
+      <div class="mb-pasos">
+        <button class="mb-paso" type="button"><span class="mb-paso-num">1</span><span class="mb-paso-txt">img y src</span></button>
+        <button class="mb-paso" type="button"><span class="mb-paso-num">2</span><span class="mb-paso-txt">alt</span></button>
+        <button class="mb-paso" type="button"><span class="mb-paso-num">3</span><span class="mb-paso-txt">Tamaño y formatos</span></button>
+        <button class="mb-paso" type="button"><span class="mb-paso-num">4</span><span class="mb-paso-txt">Anatomía</span></button>
+        <button class="mb-paso" type="button"><span class="mb-paso-num">5</span><span class="mb-paso-txt">Atributos</span></button>
+        <button class="mb-paso" type="button"><span class="mb-paso-num">6</span><span class="mb-paso-txt">Anidamiento</span></button>
+      </div>
+    </div>
+    <div class="mb-progreso"><div class="mb-progreso-fill"></div></div>
+
+    <div class="mb-vista">
+
+      <!-- PASO 1 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">🖼️ &lt;img&gt; y su src</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>La etiqueta <code class="inline">&lt;img&gt;</code> inserta imágenes. Es una <strong>etiqueta vacía</strong> (void element): <strong>no tiene cierre</strong>, porque no envuelve contenido. Es como un marco colgado en la pared: el marco no "contiene texto adentro", solo señala cuál es el cuadro.</p>
+            <p>El atributo <code class="inline">src</code> (<em>source</em>, fuente) indica <strong>dónde está</strong> la imagen:</p>
+            <ul>
+              <li><strong>URL externa (absoluta):</strong> la imagen está en internet.</li>
+              <li><strong>Archivo local (relativa):</strong> la imagen está en una carpeta junto a tu HTML.</li>
+            </ul>
+          </div>
+          <div class="mb-der">
+            <div class="mb-code">
+              <div class="mb-code-top">Los dos tipos de src</div>
+              <pre class="code" data-lang="html">&lt;!-- Externa: URL completa --&gt;
+&lt;img src="https://ejemplo.com/foto.jpg"&gt;
+
+&lt;!-- Local: carpeta junto al HTML --&gt;
+&lt;img src="fotos/perro.png"&gt;</pre>
+            </div>
+            <div class="mb-code">
+              <div class="mb-code-top mal">✖ img no lleva cierre</div>
+              <pre class="code" data-lang="html">&lt;img src="foto.jpg"&gt;&lt;/img&gt;</pre>
+            </div>
+          </div>
+        </div>
+
+        <details class="mb-act">
+          <summary>🧠 ¿Lo entendiste? · Múltiple opción</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Elegí la opción correcta. Pensala bien: no podés cambiarla.</p>
+            <div class="mcq" data-set="s5a"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- PASO 2 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">♿ alt · el texto que nunca se omite</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>El atributo <code class="inline">alt</code> describe la imagen con palabras. Se muestra si la imagen no carga, y es <strong>fundamental para la accesibilidad</strong>: los lectores de pantalla que usan las personas ciegas leen el <code class="inline">alt</code> en voz alta. También ayuda a los buscadores (SEO).</p>
+            <div class="regla">
+              ♿ <b>Regla de oro:</b> toda imagen lleva <code class="inline">alt</code>. Si es puramente decorativa, se escribe vacío: <code class="inline">alt=""</code> — así el lector de pantalla la salta sin molestar.
+            </div>
+          </div>
+          <div class="mb-der">
+            <div class="mb-code">
+              <div class="mb-code-top ok">✔ Descriptivo cuando informa</div>
+              <pre class="code" data-lang="html">&lt;img src="gato.jpg"
+     alt="Un gato durmiendo al sol"&gt;</pre>
+            </div>
+            <div class="mb-code">
+              <div class="mb-code-top ok">✔ Vacío cuando decora</div>
+              <pre class="code" data-lang="html">&lt;img src="adorno.png" alt=""&gt;</pre>
+            </div>
+          </div>
+        </div>
+
+        <details class="mb-act blanks" data-id="bl5" data-pista="src dice dónde está, alt la describe con palabras, y no lleva cierre porque es una etiqueta vacía.">
+          <summary>✏️ ¿Lo entendiste? · Completá el código</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Completá: el atributo de la fuente, el del texto alternativo, y el tipo de etiqueta que es <code class="inline">&lt;img&gt;</code>.</p>
+            <pre class="code">&lt;img <input class="bl" data-answer="src" placeholder="_____" aria-label="Atributo de la fuente de la imagen">="https://ejemplo.com/gato.jpg"
+     <input class="bl" data-answer="alt" placeholder="_____" aria-label="Atributo del texto alternativo">="Un gato durmiendo al sol"&gt;
+
+&lt;!-- &lt;img&gt; no lleva cierre porque es una
+     etiqueta <input class="bl" data-answer="vacía|vacia|void" placeholder="_____" aria-label="Tipo de etiqueta sin cierre"> --&gt;</pre>
+            <button class="btn btn-check check-blanks">✅ Verificar</button>
+            <div class="fb" aria-live="polite"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- PASO 3 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">📐 Tamaño y formatos</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>Los atributos <code class="inline">width</code> (ancho) y <code class="inline">height</code> (alto) definen el tamaño en píxeles. Indicarlos ayuda al navegador a <strong>reservar el espacio</strong> antes de que cargue la imagen, y así la página no "salta" mientras carga.</p>
+            <div class="destacado">
+              Elegí el formato según el contenido: foto → JPG · logo con transparencia → PNG · animación simple → GIF · web moderna → WebP.
+            </div>
+          </div>
+          <div class="mb-der">
+            <div class="tabla-wrap"><table class="tabla">
+              <thead><tr><th>Formato</th><th>Cuándo usarlo</th></tr></thead>
+              <tbody>
+                <tr><td><strong>JPG</strong></td><td>Fotografías. Buena compresión, sin transparencia.</td></tr>
+                <tr><td><strong>PNG</strong></td><td>Logos, capturas, fondos transparentes.</td></tr>
+                <tr><td><strong>GIF</strong></td><td>Animaciones simples. Pocos colores.</td></tr>
+                <tr><td><strong>WebP</strong></td><td>Formato moderno: pesa menos con buena calidad.</td></tr>
+              </tbody>
+            </table></div>
+            <div class="mb-code">
+              <div class="mb-code-top ok">✔ Imagen completa</div>
+              <pre class="code" data-lang="html">&lt;img src="https://picsum.photos/300/200"
+     alt="Fotografía de paisaje"
+     width="300" height="200"&gt;</pre>
+            </div>
+          </div>
+        </div>
+
+        <details class="mb-act">
+          <summary>🧠 ¿Lo entendiste? · Múltiple opción</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Elegí la opción correcta. Pensala bien: no podés cambiarla.</p>
+            <div class="mcq" data-set="s5b"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- PASO 4 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">🔬 Anatomía de una etiqueta</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>Repasemos cómo se arma cualquier etiqueta. La estructura general tiene 3 partes:</p>
+            <ol>
+              <li><strong>Etiqueta de apertura:</strong> <code class="inline">&lt;p&gt;</code> — abre el "envoltorio".</li>
+              <li><strong>Contenido:</strong> lo que va adentro (texto u otras etiquetas).</li>
+              <li><strong>Etiqueta de cierre:</strong> <code class="inline">&lt;/p&gt;</code> — igual a la apertura pero con barra <code class="inline">/</code>.</li>
+            </ol>
+            <div class="destacado">
+              Algunas etiquetas <strong>no tienen cierre</strong> porque no envuelven contenido: <code class="inline">&lt;br&gt;</code>, <code class="inline">&lt;hr&gt;</code>, <code class="inline">&lt;img&gt;</code>, <code class="inline">&lt;input&gt;</code>. Escribir <code class="inline">&lt;/br&gt;</code> o <code class="inline">&lt;/img&gt;</code> es un error.
+            </div>
+          </div>
+          <div class="mb-der">
+            <div class="anota">
+<span class="a-tag">&lt;p&gt;</span>Hola mundo<span class="a-tag">&lt;/p&gt;</span>
+<span class="anota-flechas"> ▲       ▲        ▲
+apertura contenido cierre</span>
+            </div>
+          </div>
+        </div>
+
+        <details class="mb-act dragfill" data-id="df5" data-pista="preguntate si la etiqueta envuelve contenido o no.">
+          <summary>🎯 ¿Lo entendiste? · ¿Void o con cierre?</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Arrastrá cada etiqueta a su grupo. ¡Todas tienen lugar en algún grupo!</p>
+            <div class="df-bank" aria-label="Banco de etiquetas">
+              <span class="df-item" draggable="true" data-cat="void">&lt;br&gt;</span>
+              <span class="df-item" draggable="true" data-cat="void">&lt;img&gt;</span>
+              <span class="df-item" draggable="true" data-cat="void">&lt;hr&gt;</span>
+              <span class="df-item" draggable="true" data-cat="void">&lt;input&gt;</span>
+              <span class="df-item" draggable="true" data-cat="cierre">&lt;p&gt;</span>
+              <span class="df-item" draggable="true" data-cat="cierre">&lt;a&gt;</span>
+              <span class="df-item" draggable="true" data-cat="cierre">&lt;ul&gt;</span>
+              <span class="df-item" draggable="true" data-cat="cierre">&lt;h1&gt;</span>
+            </div>
+            <div class="df-zones">
+              <div class="df-zone" data-cat="void"><div class="df-zone-title">⭕ Vacías (sin cierre)</div></div>
+              <div class="df-zone" data-cat="cierre"><div class="df-zone-title">🔄 Con cierre</div></div>
+            </div>
+            <div class="fb" aria-live="polite"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- PASO 5 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">⚙️ Atributos · información extra</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>Los atributos van <strong>dentro de la etiqueta de apertura</strong> y siguen el patrón <code class="inline">nombre="valor"</code>, con el valor entre comillas. Ya usaste varios: <code class="inline">lang</code>, <code class="inline">charset</code>, <code class="inline">href</code>, <code class="inline">src</code>, <code class="inline">alt</code>.</p>
+            <div class="regla">
+              💡 <b>Atributos booleanos:</b> algunos, con solo estar presentes, ya valen "sí", sin necesidad de valor. Ej: <code class="inline">&lt;input disabled&gt;</code> significa "este campo está desactivado".
+            </div>
+          </div>
+          <div class="mb-der">
+            <div class="anota">
+<span class="a-tag">&lt;img</span> <span class="a-attr">src</span>=<span class="a-val">"foto.jpg"</span> <span class="a-attr">alt</span>=<span class="a-val">"Mi foto"</span><span class="a-tag">&gt;</span>
+<span class="anota-flechas">      ▲       ▲
+  atributo   valor entre comillas</span>
+            </div>
+            <div class="mb-code">
+              <div class="mb-code-top ok">✔ Booleano: presente = sí</div>
+              <pre class="code" data-lang="html">&lt;input disabled&gt;</pre>
+            </div>
+          </div>
+        </div>
+
+        <details class="mb-act">
+          <summary>🧠 ¿Lo entendiste? · Múltiple opción</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Elegí la opción correcta. Pensala bien: no podés cambiarla.</p>
+            <div class="mcq" data-set="s5c"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- PASO 6 -->
+      <div class="microbloque">
+        <h3 class="mb-titulo">📦 Anidamiento · cajas dentro de cajas</h3>
+        <div class="mb-cols">
+          <div class="mb-izq">
+            <p>Cuando una etiqueta va dentro de otra, la que se abre <strong>último se cierra primero</strong>, como cajas dentro de cajas. Si las etiquetas se "cruzan", el navegador intenta adivinar… y el resultado es impredecible.</p>
+            <div class="regla">
+              ✍️ <b>Mayúsculas:</b> HTML5 no distingue (<code class="inline">&lt;P&gt;</code> funciona igual que <code class="inline">&lt;p&gt;</code>), pero la convención universal es escribir todo en <strong>minúsculas</strong>.
+            </div>
+          </div>
+          <div class="mb-der">
+            <div class="mb-code">
+              <div class="mb-code-top ok">✔ Las cajas se cierran en orden</div>
+              <pre class="code" data-lang="html">&lt;p&gt;Me encanta &lt;strong&gt;aprender HTML&lt;/strong&gt; en clase&lt;/p&gt;</pre>
+            </div>
+            <div class="mb-code">
+              <div class="mb-code-top mal">✖ Las etiquetas se cruzan</div>
+              <pre class="code" data-lang="html">&lt;p&gt;Me encanta &lt;strong&gt;aprender HTML&lt;/p&gt;&lt;/strong&gt;</pre>
+            </div>
+          </div>
+        </div>
+
+        <details class="mb-act">
+          <summary>🧠 ¿Lo entendiste? · Múltiple opción</summary>
+          <div class="mb-act-body">
+            <p class="act-consigna">Elegí la opción correcta. Pensala bien: no podés cambiarla.</p>
+            <div class="mcq" data-set="s5d"></div>
+          </div>
+        </details>
+      </div>
+
+    </div>
+
+    <div class="mb-nav">
+      <button class="btn btn-sec mb-prev" type="button">◀ Anterior</button>
+      <div class="mb-cuenta">Paso 1 de 6</div>
+      <button class="btn btn-run mb-next" type="button">Siguiente ▶</button>
+    </div>
+  </div>
+
+  <h3 class="t-h3">📋 Tabla resumen · todas las etiquetas del módulo</h3>
+  <div class="tabla-wrap"><table class="tabla">
+    <thead><tr><th>Etiqueta</th><th>Qué hace</th><th>¿Tiene cierre?</th></tr></thead>
+    <tbody>
+      <tr><td><code class="inline">&lt;!DOCTYPE html&gt;</code></td><td>Declara HTML moderno</td><td>No (declaración)</td></tr>
+      <tr><td><code class="inline">&lt;html&gt;</code></td><td>Raíz del documento</td><td>Sí</td></tr>
+      <tr><td><code class="inline">&lt;head&gt;</code></td><td>Metadatos (no visibles)</td><td>Sí</td></tr>
+      <tr><td><code class="inline">&lt;title&gt;</code></td><td>Título de la pestaña</td><td>Sí</td></tr>
+      <tr><td><code class="inline">&lt;meta&gt;</code></td><td>Información del documento</td><td>No (void)</td></tr>
+      <tr><td><code class="inline">&lt;body&gt;</code></td><td>Contenido visible</td><td>Sí</td></tr>
+      <tr><td><code class="inline">&lt;h1&gt;–&lt;h6&gt;</code></td><td>Encabezados jerárquicos</td><td>Sí</td></tr>
+      <tr><td><code class="inline">&lt;p&gt;</code></td><td>Párrafo</td><td>Sí</td></tr>
+      <tr><td><code class="inline">&lt;br&gt;</code></td><td>Salto de línea</td><td>No (void)</td></tr>
+      <tr><td><code class="inline">&lt;hr&gt;</code></td><td>Línea separadora</td><td>No (void)</td></tr>
+      <tr><td><code class="inline">&lt;ul&gt; / &lt;ol&gt;</code></td><td>Lista desordenada / ordenada</td><td>Sí</td></tr>
+      <tr><td><code class="inline">&lt;li&gt;</code></td><td>Ítem de lista</td><td>Sí</td></tr>
+      <tr><td><code class="inline">&lt;a&gt;</code></td><td>Enlace (hipervínculo)</td><td>Sí</td></tr>
+      <tr><td><code class="inline">&lt;img&gt;</code></td><td>Imagen</td><td>No (void)</td></tr>
+      <tr><td><code class="inline">&lt;!-- --&gt;</code></td><td>Comentario (no visible)</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="t-h3">⚙️ Sintaxis en acción</h3>
+  <div class="sintaxis">
+    <div class="code-wrap"><span class="code-lang">HTML</span>
+<pre class="code" data-lang="html">&lt;!-- Imagen completa y accesible --&gt;
+&lt;img
+  src="https://picsum.photos/280/180"
+  alt="Paisaje aleatorio de ejemplo"
+  width="280"
+  height="180"&gt;
+
+&lt;!-- Imagen decorativa: alt vacío --&gt;
+&lt;img src="adorno.png" alt=""&gt;</pre></div>
+    <div class="sim" data-filename="m1-imagenes.html">
+      <div class="sim-label">🖥️ Simulador · cambiá el tamaño o quitá el src</div>
+      <div class="sim-stack">
+        <div class="sim-back"></div>
+        <pre class="sim-pre" aria-hidden="true"></pre>
+        <textarea class="sim-code" spellcheck="false" aria-label="Editor de imágenes">&lt;h1&gt;Mi primera imagen&lt;/h1&gt;
+&lt;img src="https://picsum.photos/280/180"
+     alt="Fotografía aleatoria de ejemplo"
+     width="280" height="180"&gt;
+&lt;p&gt;Probá cambiar el tamaño o quitar el src
+para ver qué pasa con el alt.&lt;/p&gt;</textarea>
+      </div>
+      <button class="btn btn-run sim-run">▶ Ejecutar</button>
+      <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+      <button class="btn btn-dl sim-dl">⬇️ Descargar</button>
+      <div class="sim-preview" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <details class="acordeon">
+    <summary>🚀 Reto final de la sección — tocá para desplegar</summary>
+    <div class="acordeon-body">
+      <details class="act-item">
+        <summary>⌨️ Reto BÁSICO · Completá la galería</summary>
+        <div class="act-body">
+          <p class="act-consigna">Esta galería tiene 3 imágenes incompletas. Seguí los ✏️ y completá los atributos que faltan en cada una.</p>
+          <div class="sim" data-filename="m1-s4-basico.html">
+            <div class="sim-stack">
+              <div class="sim-back"></div>
+              <pre class="sim-pre" aria-hidden="true"></pre>
+              <textarea class="sim-code" spellcheck="false" aria-label="Editor del reto básico">&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Mi galería&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Mi galería de fotos&lt;/h1&gt;
+
+  &lt;!-- ✏️ TAREA 1: completá el atributo que indica dónde está la imagen --&gt;
+  &lt;img ="https://picsum.photos/200/140" alt="Primera foto de la galería"&gt;
+
+  &lt;!-- ✏️ TAREA 2: agregá el texto alternativo que falta --&gt;
+  &lt;img src="https://picsum.photos/201/140" &gt;
+
+  &lt;!-- ✏️ TAREA 3: agregá width y height de 200 por 140 --&gt;
+  &lt;img src="https://picsum.photos/202/140" alt="Tercera foto de la galería" &gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+            </div>
+            <button class="btn btn-run sim-run">▶ Ejecutar</button>
+            <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+            <button class="btn btn-dl sim-dl">⬇️ Descargar</button>
+            <div class="sim-preview" aria-live="polite"></div>
+          </div>
+        </div>
+      </details>
+      <details class="act-item">
+        <summary>🚀 Reto AVANZADO · Tu página enciclopedia</summary>
+        <div class="act-body">
+          <p class="act-consigna">Elegí un tema que te apasione y creá <strong>desde cero</strong> una página que use <strong>TODAS</strong> las etiquetas del módulo: estructura completa, encabezados jerárquicos, párrafos, una lista de cada tipo, un <code class="inline">&lt;hr&gt;</code>, un enlace externo seguro, al menos una imagen con <code class="inline">alt</code> descriptivo y comentarios organizando todo.</p>
+          <div class="checklist">
+            <label><input type="checkbox"> Estructura completa: DOCTYPE, html, head con title y charset, body</label>
+            <label><input type="checkbox"> Un solo <code class="inline">&lt;h1&gt;</code>, con h2/h3 jerarquizando</label>
+            <label><input type="checkbox"> Una <code class="inline">&lt;ul&gt;</code> y una <code class="inline">&lt;ol&gt;</code></label>
+            <label><input type="checkbox"> Un enlace externo con <code class="inline">target="_blank"</code> y <code class="inline">rel="noopener noreferrer"</code></label>
+            <label><input type="checkbox"> Una imagen con <code class="inline">alt</code> descriptivo</label>
+            <label><input type="checkbox"> Comentarios organizando las secciones</label>
+          </div>
+          <div class="sim" data-filename="m1-s4-avanzado.html">
+            <div class="sim-stack">
+              <div class="sim-back"></div>
+              <pre class="sim-pre" aria-hidden="true"></pre>
+              <textarea class="sim-code" spellcheck="false" aria-label="Editor del reto avanzado"></textarea>
+            </div>
+            <button class="btn btn-run sim-run">▶ Ejecutar</button>
+            <button class="btn btn-clear sim-clear">🔄 Limpiar</button>
+            <button class="btn btn-dl sim-dl">⬇️ Descargar</button>
+            <div class="sim-preview" aria-live="polite"></div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </details>
+
+</section>
+
+<!-- ================= SECCIÓN 5 · PRÁCTICA ================= -->
+<section class="section" id="sec5">
+
+  <h2 class="t-h2">Construí tu página personal</h2>
+  <p class="t-lead">Llegó el momento de juntar todo lo que aprendiste para crear algo tuyo.</p>
+
+  <div class="mision">
+    <h3>🎯 Misión: mi página web personal</h3>
+    <p>Creá tu propia página personal usando <strong>TODOS</strong> los elementos que aprendiste. Tu página debe incluir obligatoriamente:</p>
+    <ol>
+      <li>La estructura HTML correcta y completa (<code class="inline">&lt;!DOCTYPE&gt;</code>, <code class="inline">&lt;html&gt;</code>, <code class="inline">&lt;head&gt;</code>, <code class="inline">&lt;body&gt;</code>).</li>
+      <li>Un título principal con tu nombre (<code class="inline">&lt;h1&gt;</code>).</li>
+      <li>Una sección "Sobre mí" con al menos 2 párrafos.</li>
+      <li>Al menos 3 subtítulos organizando la página (<code class="inline">&lt;h2&gt;</code>, <code class="inline">&lt;h3&gt;</code>).</li>
+      <li>Una lista de tus hobbies o cosas favoritas (<code class="inline">&lt;ul&gt;</code> o <code class="inline">&lt;ol&gt;</code>).</li>
+      <li>Un enlace a un sitio que te guste (<code class="inline">&lt;a&gt;</code>).</li>
+      <li>Una imagen que te represente, con su <code class="inline">alt</code> (<code class="inline">&lt;img&gt;</code>).</li>
+      <li>Comentarios explicando cada sección (<code class="inline">&lt;!-- --&gt;</code>).</li>
+    </ol>
+    <p><strong>El desafío:</strong> antes de escribir, hacete el plan en papel: ¿qué secciones va a tener?</p>
+    <p>El editor arranca <strong>vacío a propósito</strong>: acá no hay andamiaje. Todo lo que necesitás ya lo practicaste en las secciones anteriores. Si te trabás, volvé al paso correspondiente con el índice 📑 o espiá el glosario.</p>
+  </div>
+
+  <div class="ide">
+    <div class="ide-bar">
+      <span>📝 mi-pagina-personal.html</span>
+      <span>HTML</span>
+    </div>
+    <div class="ide-body">
+      <div class="ide-gutter" id="ideGutter"></div>
+      <div class="ide-stack">
+        <pre class="ide-pre" id="idePre" aria-hidden="true"></pre>
+        <textarea class="ide-code" id="ideCode" spellcheck="false" aria-label="Editor principal de la práctica"></textarea>
+      </div>
+    </div>
+    <div class="ide-preview" id="idePreview"></div>
+  </div>
+
+  <button class="btn btn-run" id="ideRun">▶ Ejecutar</button>
+  <button class="btn btn-dl" id="ideDl">⬇️ Descargar mi página</button>
+  <button class="btn btn-alt" id="idePrint">🖨️ Imprimir / PDF</button>
+
+  <div class="clave">💡 <strong>Antes de entregar, revisá:</strong> ¿la estructura está completa? ¿Hay un solo <code class="inline">&lt;h1&gt;</code>? ¿Tu imagen tiene <code class="inline">alt</code> descriptivo? ¿El enlace abre en pestaña nueva con <code class="inline">rel="noopener noreferrer"</code>? ¿Los comentarios organizan tus secciones?</div>
+
+</section>
+
+<!-- ================= SECCIÓN 6 · GLOSARIO ================= -->
+<section class="section" id="sec6">
+
+  <h2 class="t-h2">Glosario</h2>
+  <p class="t-lead">Tocá cualquier tarjeta para darla vuelta. Buscá por palabra si necesitás algo puntual.</p>
+
+  <input type="search" id="glosSearch" placeholder="🔍 Buscar un término…" aria-label="Buscar en el glosario">
+  <div class="glos-grid" id="glosGrid"></div>
+  <p id="glosEmpty" hidden style="text-align:center; opacity:.7;">No hay resultados para esa búsqueda.</p>
+
+  <div class="clave" style="margin-top:26px;">
+    🚀 <strong>Lo que viene:</strong> ya sabés cómo funciona la web y cómo se escribe HTML: estructura, texto, enlaces e imágenes. En el <strong>Módulo 2</strong> vas a aprender a darle <em>significado</em> a cada zona de tu página (semántica) y a identificar elementos con <code class="inline">id</code> y <code class="inline">class</code>. Todo lo que aprendiste acá es la base de eso.
+  </div>
+
+</section>
+
+<div class="navbar">
+  <button id="btnPrev">← Anterior</button>
+  <span id="navLabel">Sección 1 de 7</span>
+  <button id="btnNext">Siguiente →</button>
+</div>
+
+<script>
+/* ============================================================
+   SHANUKI HTML · Módulo 2 · Motor JS vanilla (sin librerías)
+   Incluye tokenizador propio con paleta VS Code Dark+
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var TOTAL = 7;
+  var current = 0;
+
+  function $id(x) { return document.getElementById(x); }
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  /* ==========================================================
+     TOKENIZADOR NATIVO · Paleta VS Code Dark+
+     Recibe código FUENTE (texto plano) y devuelve HTML con spans.
+     ========================================================== */
+
+  function tokHTML(src) {
+    var out = '';
+    var i = 0;
+    var n = src.length;
+    var abre = '\x3C!--';
+    while (i < n) {
+      // Comentario HTML
+      if (src.substr(i, 4) === abre) {
+        var fin = src.indexOf('-->', i + 4);
+        if (fin === -1) fin = n; else fin += 3;
+        out += '<span class="tk-com">' + esc(src.slice(i, fin)) + '</span>';
+        i = fin;
+        continue;
+      }
+      // Etiqueta
+      if (src[i] === '<') {
+        var cierre = src.indexOf('>', i);
+        if (cierre === -1) { out += esc(src.slice(i)); break; }
+        var tag = src.slice(i, cierre + 1);
+        out += tokTag(tag);
+        i = cierre + 1;
+        continue;
+      }
+      // Texto suelto
+      var prox = src.indexOf('<', i);
+      if (prox === -1) prox = n;
+      out += esc(src.slice(i, prox));
+      i = prox;
+    }
+    return out;
+  }
+
+  function tokTag(tag) {
+    // tag incluye < ... >
+    var m = tag.match(/^<\s*(\/?)([a-zA-Z0-9-]*)([\s\S]*?)(\/?)>$/);
+    if (!m) return esc(tag);
+    var barra = m[1], nombre = m[2], resto = m[3], auto = m[4];
+    var s = '<span class="tk-tag">&lt;' + barra + '</span>';
+    s += '<span class="tk-name">' + esc(nombre) + '</span>';
+    // Atributos dentro del resto
+    var re = /([a-zA-Z-]+)(\s*=\s*)("[^"]*"|'[^']*')?/g;
+    var last = 0, mm;
+    while ((mm = re.exec(resto)) !== null) {
+      s += esc(resto.slice(last, mm.index));
+      s += '<span class="tk-attr">' + esc(mm[1]) + '</span>';
+      if (mm[2]) s += '<span class="tk-punc">' + esc(mm[2]) + '</span>';
+      if (mm[3]) s += '<span class="tk-str">' + esc(mm[3]) + '</span>';
+      last = mm.index + mm[0].length;
+    }
+    s += esc(resto.slice(last));
+    s += '<span class="tk-tag">' + esc(auto) + '&gt;</span>';
+    return s;
+  }
+
+  function tokCSS(src) {
+    var out = '';
+    var re = /(\/\*[\s\S]*?\*\/)|([^{}]+)(\{)|([a-zA-Z-]+)(\s*:\s*)([^;}]*)(;?)|(\})/g;
+    var last = 0, m;
+    while ((m = re.exec(src)) !== null) {
+      out += esc(src.slice(last, m.index));
+      if (m[1]) {
+        out += '<span class="tk-com">' + esc(m[1]) + '</span>';
+      } else if (m[3]) {
+        out += '<span class="tk-sel">' + esc(m[2]) + '</span><span class="tk-punc">{</span>';
+      } else if (m[4]) {
+        out += '<span class="tk-prop">' + esc(m[4]) + '</span>' +
+               '<span class="tk-punc">' + esc(m[5]) + '</span>' +
+               '<span class="tk-val">' + esc(m[6]) + '</span>' +
+               '<span class="tk-punc">' + esc(m[7]) + '</span>';
+      } else if (m[8]) {
+        out += '<span class="tk-punc">}</span>';
+      }
+      last = m.index + m[0].length;
+    }
+    out += esc(src.slice(last));
+    return out;
+  }
+
+  function tokJS(src) {
+    var KEY = ['var', 'let', 'const', 'function', 'return', 'if', 'else', 'for',
+               'while', 'do', 'break', 'continue', 'new', 'typeof', 'this'];
+    var LIT = ['true', 'false', 'null', 'undefined'];
+    var out = '';
+    var re = /(\/\/[^\n]*)|(\/\*[\s\S]*?\*\/)|("[^"]*"|'[^']*'|`[^`]*`)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_$][\w$]*)(\s*\()?/g;
+    var last = 0, m;
+    while ((m = re.exec(src)) !== null) {
+      out += esc(src.slice(last, m.index));
+      if (m[1] || m[2]) {
+        out += '<span class="tk-com">' + esc(m[1] || m[2]) + '</span>';
+      } else if (m[3]) {
+        out += '<span class="tk-str">' + esc(m[3]) + '</span>';
+      } else if (m[4]) {
+        out += '<span class="tk-num">' + esc(m[4]) + '</span>';
+      } else if (m[5]) {
+        var w = m[5];
+        var cls = 'tk-punc';
+        if (KEY.indexOf(w) !== -1) cls = 'tk-key';
+        else if (LIT.indexOf(w) !== -1) cls = 'tk-lit';
+        else if (m[6]) cls = 'tk-fn';
+        out += '<span class="' + cls + '">' + esc(w) + '</span>';
+        if (m[6]) out += esc(m[6]);
+      }
+      last = m.index + m[0].length;
+    }
+    out += esc(src.slice(last));
+    return out;
+  }
+
+  function resaltar(src, lang) {
+    if (lang === 'css') return tokCSS(src);
+    if (lang === 'js')  return tokJS(src);
+    return tokHTML(src);
+  }
+
+  /* ---------- Aplicar resaltado a los bloques estáticos ---------- */
+  /* El HTML del bloque viene escapado (&lt;), así que primero
+     lo pasamos a texto fuente con textContent y después tokenizamos. */
+  document.querySelectorAll('pre.code[data-lang]').forEach(function (pre) {
+    // Si el bloque contiene inputs (actividad de completar), no lo tocamos.
+    if (pre.querySelector('input')) return;
+    var fuente = pre.textContent;
+    pre.innerHTML = resaltar(fuente, pre.dataset.lang);
+  });
+
+  /* ---------- Mezclar bancos de arrastre ---------- */
+  document.querySelectorAll('.df-bank, .mb-bank').forEach(function (bank) {
+    var hijos = Array.prototype.slice.call(bank.children);
+    shuffle(hijos).forEach(function (el) { bank.appendChild(el); });
+  });
+
+  /* ---------- Navegación ---------- */
+  var sections = document.querySelectorAll('.section');
+  var tabs = document.querySelectorAll('.tab');
+  var names = [];
+  tabs.forEach(function (t) { names.push(t.textContent.trim()); });
+
+  function go(i) {
+    if (i < 0 || i >= TOTAL) return;
+    current = i;
+    sections.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+    tabs.forEach(function (t, k) { t.classList.toggle('active', k === i); });
+    $id('progressBar').style.width = ((i + 1) / TOTAL * 100) + '%';
+    $id('hdrSection').textContent = names[i];
+    $id('hdrProgress').textContent = 'Sección ' + (i + 1) + ' de ' + TOTAL;
+    $id('navLabel').textContent = 'Sección ' + (i + 1) + ' de ' + TOTAL;
+    $id('btnPrev').disabled = (i === 0);
+    $id('btnNext').disabled = (i === TOTAL - 1);
+    window.scrollTo({ top: 0 });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { go(parseInt(t.dataset.i, 10)); });
+  });
+  $id('btnPrev').addEventListener('click', function () { go(current - 1); });
+  $id('btnNext').addEventListener('click', function () { go(current + 1); });
+
+  /* ---------- Tema ---------- */
+  var themeBtn = $id('themeToggle');
+  function applyTheme(mode) {
+    document.body.classList.toggle('light', mode === 'light');
+    themeBtn.textContent = (mode === 'light') ? '☀️' : '🌙';
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('shanuki-theme'); } catch (e) {}
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
+  themeBtn.addEventListener('click', function () {
+    var mode = document.body.classList.contains('light') ? 'dark' : 'light';
+    applyTheme(mode);
+    try { localStorage.setItem('shanuki-theme', mode); } catch (e) {}
+  });
+
+  /* ---------- Índice flotante ---------- */
+  var TAGINDEX = [
+    { l: 'Cómo funciona la web', s: 0, a: '' },
+    { l: 'Estructura · el esqueleto', s: 1, a: '' },
+    { l: 'Texto · títulos, párrafos, listas', s: 2, a: '' },
+    { l: 'Enlaces · las puertas de la web', s: 3, a: '' },
+    { l: 'Imágenes y sintaxis', s: 4, a: '' },
+    { l: 'Práctica · tu página personal', s: 5, a: '' },
+    { l: 'Glosario · repaso', s: 6, a: '' }
+  ];
+  var tagPanel = $id('tagPanel');
+  var tagList = $id('tagList');
+  TAGINDEX.forEach(function (t) {
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = t.l;
+    b.addEventListener('click', function () {
+      tagPanel.classList.remove('open');
+      go(t.s);
+      setTimeout(function () {
+        var el = $id(t.a);
+        if (!el) return;
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('flash-highlight');
+        setTimeout(function () { el.classList.remove('flash-highlight'); }, 1800);
+      }, 130);
+    });
+    li.appendChild(b);
+    tagList.appendChild(li);
+  });
+  $id('tagToggle').addEventListener('click', function () {
+    tagPanel.classList.toggle('open');
+  });
+
+  /* ---------- Descarga ---------- */
+  function descargarHTML(codigo, nombre) {
+    var hoy = new Date().toLocaleDateString('es-UY');
+    var credito = '\x3C!-- Recurso SHANUKI · Módulo 2 · Ciencias de la Computación · Ceibal -->\n' +
+                  '\x3C!-- Generado el ' + hoy + ' -->\n';
+    var contenido;
+    if (codigo.toLowerCase().indexOf('<html') !== -1) {
+      contenido = credito + codigo;
+    } else {
+      contenido = credito +
+        '<!DOCTYPE html>\n<html lang="es">\n<head>\n  <meta charset="UTF-8">\n' +
+        '  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+        '  <title>Mi trabajo · SHANUKI Módulo 2</title>\n</head>\n<body>\n' +
+        codigo + '\n</body>\n</html>';
+    }
+    var blob = new Blob([contenido], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = nombre || 'mi-trabajo-shanuki-m2.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 800);
+  }
+
+  /* ---------- Tab = 2 espacios ---------- */
+  function tabHandler(ta, onChange) {
+    ta.addEventListener('keydown', function (e) {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        var s = ta.selectionStart, f = ta.selectionEnd;
+        ta.value = ta.value.substring(0, s) + '  ' + ta.value.substring(f);
+        ta.selectionStart = ta.selectionEnd = s + 2;
+        if (onChange) onChange();
+      }
+    });
+  }
+
+  /* ---------- Simuladores con resaltado espejo ---------- */
+  document.querySelectorAll('.sim').forEach(function (sim) {
+    var ta  = sim.querySelector('.sim-code');
+    var pre = sim.querySelector('.sim-pre');
+    var out = sim.querySelector('.sim-preview');
+    if (!ta || !pre) return;
+
+    function pintar() {
+      pre.innerHTML = tokHTML(ta.value) + '\n';
+      pre.scrollTop = ta.scrollTop;
+      pre.scrollLeft = ta.scrollLeft;
+    }
+    ta.addEventListener('input', pintar);
+    ta.addEventListener('scroll', function () {
+      pre.scrollTop = ta.scrollTop;
+      pre.scrollLeft = ta.scrollLeft;
+    });
+    tabHandler(ta, pintar);
+    pintar();
+
+    var run = sim.querySelector('.sim-run');
+    if (run) run.addEventListener('click', function () { out.innerHTML = ta.value; });
+    var clr = sim.querySelector('.sim-clear');
+    if (clr) clr.addEventListener('click', function () {
+      ta.value = ''; out.innerHTML = ''; pintar();
+    });
+    var dl = sim.querySelector('.sim-dl');
+    if (dl) dl.addEventListener('click', function () {
+      descargarHTML(ta.value, sim.dataset.filename);
+    });
+  });
+
+  /* ---------- Barajar ---------- */
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* ---------- Actividad: ordenar ---------- */
+  var ORDEN = {
+    ord1: [
+      'Escribís la dirección en el navegador',
+      'El navegador le PIDE la página al servidor',
+      'El servidor ENVÍA el archivo HTML',
+      'El navegador INTERPRETA las marcas y dibuja la página'
+    ],
+    ord2: ['<!DOCTYPE html>', '<html lang="es">', '<head> … </head>', '<body> … </body>', '</html>'],
+    ord3: ['<h1>', '<h2>', '<h3>', '<h4>', '<h5>', '<h6>'],
+    ord4: ['<a', 'href="https://ceibal.edu.uy"', 'target="_blank">', 'Visitá Ceibal', '</a>']
+  };
+  document.querySelectorAll('.act-item.orden, .mb-act.orden').forEach(function (act) {
+    var datos = ORDEN[act.dataset.id];
+    if (!datos) return;
+    var pool = act.querySelector('.orden-pool');
+    var fb = act.querySelector('.fb');
+    var mezcla = shuffle(datos);
+    if (mezcla.join('|') === datos.join('|')) mezcla = mezcla.reverse();
+    mezcla.forEach(function (txt) {
+      var card = document.createElement('div');
+      card.className = 'orden-card';
+      card.draggable = true;
+      card.textContent = txt;
+      card.dataset.k = String(datos.indexOf(txt));
+      pool.appendChild(card);
+    });
+    var dragging = null;
+    pool.addEventListener('dragstart', function (e) {
+      if (e.target.classList && e.target.classList.contains('orden-card')) {
+        dragging = e.target;
+        e.target.classList.add('dragging');
+      }
+    });
+    pool.addEventListener('dragend', function () {
+      if (dragging) dragging.classList.remove('dragging');
+      dragging = null;
+    });
+    pool.addEventListener('dragover', function (e) {
+      e.preventDefault();
+      if (!dragging) return;
+      var after = null;
+      pool.querySelectorAll('.orden-card:not(.dragging)').forEach(function (c) {
+        var box = c.getBoundingClientRect();
+        if (e.clientY < box.top + box.height / 2 && after === null) after = c;
+      });
+      if (after) pool.insertBefore(dragging, after);
+      else pool.appendChild(dragging);
+    });
+    act.querySelector('.check-orden').addEventListener('click', function () {
+      var actual = [];
+      pool.querySelectorAll('.orden-card').forEach(function (c) { actual.push(c.dataset.k); });
+      var ok = actual.every(function (k, i) { return parseInt(k, 10) === i; });
+      fb.className = 'fb ' + (ok ? 'ok' : 'err');
+      fb.textContent = ok
+        ? '🎉 ¡Correcto! Ese es el orden.'
+        : '❌ Todavía no. Pista: ' + (act.dataset.pista || 'revisá la teoría.');
+    });
+  });
+
+  /* ---------- Actividad: drag & drop ---------- */
+  document.querySelectorAll('.act-item.dragfill, .mb-act.dragfill').forEach(function (act) {
+    var fb = act.querySelector('.fb');
+    var items = act.querySelectorAll('.df-item');
+    var slots = act.querySelectorAll('.df-slot');
+    var zones = act.querySelectorAll('.df-zone');
+    var dragEl = null;
+
+    items.forEach(function (it) {
+      it.addEventListener('dragstart', function (e) {
+        if (it.classList.contains('usado')) { e.preventDefault(); return; }
+        dragEl = it;
+        if (e.dataTransfer) e.dataTransfer.setData('text/plain', it.textContent);
+      });
+      it.addEventListener('dragend', function () { dragEl = null; });
+    });
+
+    function fin() {
+      if (slots.length && act.querySelectorAll('.df-slot.ok').length === slots.length) {
+        fb.className = 'fb ok';
+        var sobran = [];
+        act.querySelectorAll('.df-item:not(.usado)').forEach(function (x) { sobran.push('«' + x.textContent + '»'); });
+        fb.textContent = '🎉 ¡Completaste todos los huecos!' + (sobran.length
+          ? ' Fijate que ' + sobran.join(' y ') + (sobran.length > 1 ? ' sobraban: eran trampas.' : ' sobraba: era una trampa.')
+          : '');
+      }
+      if (zones.length && act.querySelectorAll('.df-zone .df-item').length === items.length) {
+        fb.className = 'fb ok';
+        fb.textContent = '🎉 ¡Clasificaste todas las tarjetas correctamente!';
+      }
+    }
+
+    slots.forEach(function (slot) {
+      slot.addEventListener('dragover', function (e) { e.preventDefault(); slot.classList.add('over'); });
+      slot.addEventListener('dragleave', function () { slot.classList.remove('over'); });
+      slot.addEventListener('drop', function (e) {
+        e.preventDefault();
+        slot.classList.remove('over');
+        if (!dragEl || slot.classList.contains('ok')) return;
+        if (dragEl.dataset.key === slot.dataset.accept) {
+          slot.textContent = dragEl.textContent;
+          slot.classList.add('ok');
+          dragEl.classList.add('usado');
+          dragEl.draggable = false;
+          fb.className = 'fb ok';
+          fb.textContent = '✅ ¡Correcto! «' + dragEl.textContent + '» va justo ahí.';
+          fin();
+        } else {
+          slot.classList.add('bad');
+          setTimeout(function () { slot.classList.remove('bad'); }, 600);
+          fb.className = 'fb err';
+          fb.textContent = (dragEl.dataset.key && dragEl.dataset.key.indexOf('trampa') === 0)
+            ? '❌ «' + dragEl.textContent + '» es una trampa: no va en ningún hueco de este ejercicio.'
+            : '❌ «' + dragEl.textContent + '» no va ahí. Releé el caso y probá en otro lugar.';
+        }
+      });
+    });
+
+    zones.forEach(function (zone) {
+      zone.addEventListener('dragover', function (e) { e.preventDefault(); zone.classList.add('over'); });
+      zone.addEventListener('dragleave', function () { zone.classList.remove('over'); });
+      zone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        zone.classList.remove('over');
+        if (!dragEl) return;
+        if (dragEl.dataset.cat === zone.dataset.cat) {
+          zone.appendChild(dragEl);
+          dragEl.classList.add('usado');
+          dragEl.draggable = false;
+          fb.className = 'fb ok';
+          fb.textContent = '✅ ¡Correcto! «' + dragEl.textContent + '» va en ese grupo.';
+          fin();
+        } else {
+          zone.classList.add('bad');
+          setTimeout(function () { zone.classList.remove('bad'); }, 600);
+          fb.className = 'fb err';
+          fb.textContent = '❌ «' + dragEl.textContent + '» no va en ese grupo. ' +
+            (act.dataset.pista ? 'Pista: ' + act.dataset.pista : 'Releé la teoría de este paso y fijate en qué se diferencia cada grupo.');
+        }
+      });
+    });
+  });
+
+  /* ---------- Actividad: completar ---------- */
+  document.querySelectorAll('.act-item.blanks, .mb-act.blanks').forEach(function (act) {
+    var fb = act.querySelector('.fb');
+    act.querySelector('.check-blanks').addEventListener('click', function () {
+      var inputs = act.querySelectorAll('input.bl');
+      var aciertos = 0;
+      inputs.forEach(function (inp) {
+        var val = inp.value.trim().toLowerCase();
+        var ok = inp.dataset.answer.toLowerCase().split('|').some(function (r) {
+          return val === r.trim();
+        });
+        inp.classList.toggle('ok', ok);
+        inp.classList.toggle('bad', !ok);
+        if (ok) aciertos++;
+      });
+      if (aciertos === inputs.length) {
+        fb.className = 'fb ok';
+        fb.textContent = '🎉 ¡Perfecto! Completaste todos los espacios.' + (act.dataset.fin ? ' ' + act.dataset.fin : '');
+      } else {
+        fb.className = 'fb err';
+        fb.textContent = '❌ Acertaste ' + aciertos + ' de ' + inputs.length + '. ' +
+          (act.dataset.pista ? 'Pista: ' + act.dataset.pista : 'Revisá los espacios en rojo y volvé a intentar.');
+      }
+    });
+  });
+
+  /* ---------- Carrusel de microbloques ---------- */
+  document.querySelectorAll('.microbloques').forEach(function (car) {
+    var vistas  = car.querySelectorAll('.microbloque');
+    var pasos   = car.querySelectorAll('.mb-paso');
+    var fill    = car.querySelector('.mb-progreso-fill');
+    var cuenta  = car.querySelector('.mb-cuenta');
+    var bPrev   = car.querySelector('.mb-prev');
+    var bNext   = car.querySelector('.mb-next');
+    var total   = vistas.length;
+    var i = 0;
+
+    function ir(n) {
+      if (n < 0 || n >= total) return;
+      i = n;
+      for (var k = 0; k < total; k++) {
+        vistas[k].classList.toggle('activo', k === i);
+        if (pasos[k]) {
+          pasos[k].classList.toggle('activo', k === i);
+          if (k <= i) pasos[k].classList.add('visto');
+        }
+      }
+      if (fill)   fill.style.width = ((i + 1) / total * 100) + '%';
+      if (cuenta) cuenta.textContent = 'Paso ' + (i + 1) + ' de ' + total;
+      if (bPrev)  bPrev.disabled = (i === 0);
+      if (bNext) {
+        bNext.disabled = (i === total - 1);
+        bNext.textContent = (i === total - 1) ? '✓ Completaste la teoría' : 'Siguiente ▶';
+      }
+      vistas[i].querySelectorAll('.mb-act').forEach(function (a) { a.open = false; });
+    }
+
+    pasos.forEach(function (p, n) {
+      p.addEventListener('click', function () { ir(n); });
+    });
+    if (bPrev) bPrev.addEventListener('click', function () { ir(i - 1); });
+    if (bNext) bNext.addEventListener('click', function () { ir(i + 1); });
+
+    car.addEventListener('keydown', function (e) {
+      if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+      if (e.key === 'ArrowLeft')  { ir(i - 1); }
+      if (e.key === 'ArrowRight') { ir(i + 1); }
+    });
+
+    ir(0);
+  });
+
+  /* ---------- Exportar todo el módulo a PDF ---------- */
+  (function () {
+    var btn = $id('btnPDF');
+    if (!btn) return;
+
+    btn.addEventListener('click', function () {
+      var jsPDFCtor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+      if (!jsPDFCtor) {
+        alert('No se pudo cargar el generador de PDF. Revisá tu conexión e intentá de nuevo.');
+        return;
+      }
+
+      var txtOrig = btn.textContent;
+      btn.textContent = '⏳ Generando…';
+      btn.disabled = true;
+
+      setTimeout(function () {
+        try {
+          var doc = new jsPDFCtor({ unit: 'pt', format: 'a4' });
+          var M = 48, ANCHO = 595 - M * 2, y = M;
+          var pag = 1;
+
+          function pie() {
+            doc.setFontSize(8);
+            doc.setTextColor(150, 150, 150);
+            doc.text('SHANUKI · Módulo 1 · Fundamentos de HTML', M, 812);
+            doc.text(String(pag), 595 - M, 812, { align: 'right' });
+          }
+          function salto(alto) {
+            if (y + alto > 780) { pie(); doc.addPage(); pag++; y = M; }
+          }
+          function titulo(t) {
+            salto(40);
+            doc.setFontSize(15);
+            doc.setTextColor(0, 90, 110);
+            doc.setFont(undefined, 'bold');
+            doc.text(t, M, y);
+            y += 8;
+            doc.setDrawColor(0, 150, 170);
+            doc.setLineWidth(1.2);
+            doc.line(M, y, M + ANCHO, y);
+            y += 16;
+          }
+          function subtitulo(t) {
+            salto(26);
+            doc.setFontSize(11.5);
+            doc.setTextColor(120, 20, 90);
+            doc.setFont(undefined, 'bold');
+            doc.text(t, M, y);
+            y += 15;
+          }
+          function parrafo(t, sangria) {
+            if (!t) return;
+            doc.setFontSize(9.5);
+            doc.setTextColor(40, 40, 40);
+            doc.setFont(undefined, 'normal');
+            var x = M + (sangria || 0);
+            var lineas = doc.splitTextToSize(t, ANCHO - (sangria || 0));
+            for (var k = 0; k < lineas.length; k++) {
+              salto(13);
+              doc.text(lineas[k], x, y);
+              y += 12.5;
+            }
+            y += 4;
+          }
+          function bloqueCodigo(t) {
+            if (!t) return;
+            doc.setFont('courier', 'normal');
+            doc.setFontSize(8.5);
+            var lineas = doc.splitTextToSize(t, ANCHO - 20);
+            salto(Math.min(lineas.length * 11 + 14, 120));
+            var alto = lineas.length * 11 + 12;
+            doc.setFillColor(243, 243, 243);
+            doc.setDrawColor(205, 205, 205);
+            doc.rect(M, y - 8, ANCHO, alto, 'FD');
+            doc.setTextColor(30, 30, 30);
+            for (var k = 0; k < lineas.length; k++) {
+              if (y + 11 > 776) {
+                pie(); doc.addPage(); pag++; y = M;
+                doc.setFillColor(243, 243, 243);
+                doc.setDrawColor(205, 205, 205);
+                doc.rect(M, y - 8, ANCHO, (lineas.length - k) * 11 + 12, 'FD');
+                doc.setTextColor(30, 30, 30);
+                doc.setFont('courier', 'normal');
+                doc.setFontSize(8.5);
+              }
+              doc.text(lineas[k], M + 8, y + 2);
+              y += 11;
+            }
+            y += 14;
+            doc.setFont(undefined, 'normal');
+          }
+          function caja(t, r, g, b) {
+            if (!t) return;
+            doc.setFontSize(9.5);
+            doc.setFont(undefined, 'bold');
+            var lineas = doc.splitTextToSize(t, ANCHO - 26);
+            var alto = lineas.length * 12.5 + 14;
+            salto(alto + 6);
+            doc.setFillColor(r, g, b);
+            doc.rect(M, y - 9, ANCHO, alto, 'F');
+            doc.setFillColor(Math.max(r - 90, 0), Math.max(g - 90, 0), Math.max(b - 90, 0));
+            doc.rect(M, y - 9, 4, alto, 'F');
+            doc.setTextColor(45, 45, 45);
+            for (var k = 0; k < lineas.length; k++) {
+              doc.text(lineas[k], M + 14, y + 2);
+              y += 12.5;
+            }
+            y += 16;
+            doc.setFont(undefined, 'normal');
+          }
+          function tabla(tb) {
+            var filas = tb.querySelectorAll('tr');
+            if (!filas.length) return;
+            var cols = filas[0].children.length;
+            var wCol = ANCHO / cols;
+            doc.setFontSize(8.5);
+            for (var f = 0; f < filas.length; f++) {
+              var celdas = filas[f].children;
+              var esCab = (filas[f].parentElement.tagName === 'THEAD');
+              var altoFila = 0, textos = [];
+              for (var c = 0; c < celdas.length; c++) {
+                var lin = doc.splitTextToSize((celdas[c].textContent || '').trim(), wCol - 12);
+                textos.push(lin);
+                altoFila = Math.max(altoFila, lin.length * 10.5 + 8);
+              }
+              salto(altoFila + 4);
+              if (esCab) { doc.setFillColor(0, 90, 110); doc.setTextColor(255, 255, 255); doc.setFont(undefined, 'bold'); }
+              else       { doc.setFillColor(f % 2 ? 248 : 255, f % 2 ? 248 : 255, f % 2 ? 250 : 255); doc.setTextColor(45, 45, 45); doc.setFont(undefined, 'normal'); }
+              doc.rect(M, y - 8, ANCHO, altoFila, 'F');
+              doc.setDrawColor(215, 215, 215);
+              doc.setLineWidth(.4);
+              doc.rect(M, y - 8, ANCHO, altoFila, 'S');
+              for (var c2 = 0; c2 < textos.length; c2++) {
+                var yy = y + 2;
+                for (var l = 0; l < textos[c2].length; l++) {
+                  doc.text(textos[c2][l], M + c2 * wCol + 6, yy);
+                  yy += 10.5;
+                }
+              }
+              y += altoFila;
+            }
+            y += 14;
+            doc.setFont(undefined, 'normal');
+          }
+
+          /* --- Portada --- */
+          doc.setFillColor(13, 13, 26);
+          doc.rect(0, 0, 595, 842, 'F');
+          doc.setFontSize(30);
+          doc.setTextColor(0, 245, 255);
+          doc.setFont(undefined, 'bold');
+          doc.text('SHANUKI', 297, 300, { align: 'center' });
+          doc.setFontSize(17);
+          doc.setTextColor(255, 77, 255);
+          doc.text('Módulo 1', 297, 340, { align: 'center' });
+          doc.setFontSize(13);
+          doc.setTextColor(230, 230, 230);
+          doc.setFont(undefined, 'normal');
+          doc.text('Fundamentos de HTML', 297, 368, { align: 'center' });
+          doc.setDrawColor(0, 245, 255);
+          doc.setLineWidth(1);
+          doc.line(190, 392, 405, 392);
+          doc.setFontSize(10);
+          doc.setTextColor(150, 170, 190);
+          doc.text('Ciencias de la Computación · Plan Ceibal', 297, 418, { align: 'center' });
+          doc.text('Ciclo Básico · EBI', 297, 436, { align: 'center' });
+          doc.setFontSize(8.5);
+          doc.setTextColor(110, 130, 150);
+          doc.text('Material de estudio generado desde el recurso interactivo', 297, 760, { align: 'center' });
+          doc.addPage();
+          pag++;
+
+          /* --- Recorrido del DOM --- */
+          var secs = document.querySelectorAll('.section');
+          secs.forEach(function (sec) {
+            if (sec.id === 'sec5') return; // la práctica del IDE no va al PDF
+
+            var h2 = sec.querySelector('.t-h2');
+            if (h2) titulo(h2.textContent.trim());
+
+            var lead = sec.querySelector('.t-lead');
+            if (lead) parrafo(lead.textContent.trim());
+
+            sec.querySelectorAll('.microbloque').forEach(function (mb) {
+              var t = mb.querySelector('.mb-titulo');
+              if (t) subtitulo(t.textContent.trim());
+
+              mb.querySelectorAll('.mb-izq > p, .mb-izq > ol, .mb-izq > ul').forEach(function (n) {
+                if (n.tagName === 'P') {
+                  parrafo(n.textContent.replace(/\s+/g, ' ').trim());
+                } else {
+                  n.querySelectorAll('li').forEach(function (li, ix) {
+                    parrafo('• ' + li.textContent.replace(/\s+/g, ' ').trim(), 12);
+                  });
+                }
+              });
+
+              mb.querySelectorAll('.destacado').forEach(function (n) {
+                caja(n.textContent.replace(/\s+/g, ' ').trim(), 255, 246, 200);
+              });
+              mb.querySelectorAll('.regla').forEach(function (n) {
+                caja(n.textContent.replace(/\s+/g, ' ').trim(), 250, 228, 244);
+              });
+
+              mb.querySelectorAll('.mb-code').forEach(function (bx) {
+                var rot = bx.querySelector('.mb-code-top');
+                var pre = bx.querySelector('pre.code');
+                if (rot) {
+                  doc.setFontSize(8.5);
+                  doc.setTextColor(110, 110, 110);
+                  doc.setFont(undefined, 'bold');
+                  salto(14);
+                  doc.text(rot.textContent.trim(), M, y);
+                  y += 12;
+                  doc.setFont(undefined, 'normal');
+                }
+                if (pre) bloqueCodigo(pre.textContent);
+              });
+
+              mb.querySelectorAll('.anota').forEach(function (n) {
+                bloqueCodigo(n.textContent.replace(/\n{3,}/g, '\n\n'));
+              });
+
+              mb.querySelectorAll('.mb-der table.tabla, .mb-izq table.tabla').forEach(tabla);
+
+              var act = mb.querySelector('.mb-act');
+              if (act) {
+                var cons = act.querySelector('.act-consigna');
+                var res  = act.querySelector('summary');
+                if (res) {
+                  doc.setFontSize(9.5);
+                  doc.setTextColor(0, 120, 70);
+                  doc.setFont(undefined, 'bold');
+                  salto(15);
+                  doc.text(res.textContent.trim(), M, y);
+                  y += 13;
+                  doc.setFont(undefined, 'normal');
+                }
+                if (cons) parrafo(cons.textContent.replace(/\s+/g, ' ').trim(), 12);
+                y += 6;
+              }
+            });
+
+            sec.querySelectorAll(':scope > .tabla-wrap > table.tabla').forEach(tabla);
+
+            if (sec.id !== 'sec6') { pie(); doc.addPage(); pag++; y = M; }
+          });
+
+          /* --- Glosario --- */
+          var flips = document.querySelectorAll('#glosGrid .flip');
+          if (flips.length) {
+            titulo('Glosario · resumen de repaso');
+            flips.forEach(function (f) {
+              var frente = f.querySelector('.flip-front');
+              var dorso  = f.querySelector('.flip-back');
+              if (!frente || !dorso) return;
+              doc.setFontSize(10);
+              doc.setTextColor(0, 90, 110);
+              doc.setFont(undefined, 'bold');
+              salto(16);
+              doc.text(frente.textContent.replace(/\s+/g, ' ').trim(), M, y);
+              y += 13;
+              doc.setFont(undefined, 'normal');
+              parrafo(dorso.textContent.replace(/\s+/g, ' ').trim(), 12);
+            });
+          }
+
+          pie();
+          doc.save('SHANUKI-Modulo1-Fundamentos-HTML.pdf');
+        } catch (err) {
+          alert('Hubo un problema al generar el PDF. Probá de nuevo.');
+        } finally {
+          btn.textContent = txtOrig;
+          btn.disabled = false;
+        }
+      }, 60);
+    });
+  })();
+
+  /* ---------- Actividad: múltiple opción ---------- */
+  var MCQ = {
+    s1a: [
+      { q: '¿Cuál es el rol principal del navegador?', o: ['Crear páginas web automáticamente', 'Leer el código HTML y convertirlo en lo que ves en pantalla', 'Guardar las páginas web en internet', 'Conectar la computadora a la electricidad'], c: 1, e: 'El navegador es el intérprete: lee las instrucciones del HTML y las transforma en la página visual.' },
+      { q: 'En el fondo, una página web es…', o: ['Un programa que se instala', 'Un archivo de texto con instrucciones que el navegador dibuja', 'Una foto de alta calidad', 'Una base de datos'], c: 1, e: 'Es un documento .html que se puede abrir con cualquier editor de texto. El navegador lo convierte en lo que ves.' }
+    ],
+    s1b: [
+      { q: '¿Web e internet son lo mismo?', o: ['Sí, son sinónimos exactos', 'No: internet es la red física de computadoras conectadas; la web es uno de los servicios que funciona sobre ella', 'No: la web es más antigua que internet', 'Sí, pero la web es solo para celulares'], c: 1, e: 'Internet es la red física. La web es un servicio que funciona sobre internet, como también lo son el correo o los juegos en línea.' },
+      { q: 'Con la analogía de las rutas y los ómnibus, el correo electrónico sería…', o: ['Otra ruta distinta', 'Otro vehículo que circula por las mismas rutas', 'El asfalto', 'Un semáforo'], c: 1, e: 'Por la misma red física (las rutas) circulan varios servicios: la web, el correo, los juegos en línea, las videollamadas.' }
+    ],
+    s2a: [
+      { q: '¿Para qué sirve <!DOCTYPE html>?', o: ['Para crear el título de la página', 'Para declarar que el documento es HTML moderno (HTML5)', 'Para conectar la página a internet', 'Para hacer la página más rápida'], c: 1, e: 'Es como la portada del documento: le avisa al navegador que debe interpretar el archivo como HTML moderno. Siempre va primero.' },
+      { q: '¿Qué hace el atributo lang="es" en la etiqueta html?', o: ['Traduce la página automáticamente', 'Indica el idioma del documento: ayuda a lectores de pantalla y buscadores', 'Cambia el teclado a español', 'Es decorativo'], c: 1, e: 'No traduce nada: declara el idioma para que las herramientas (accesibilidad, buscadores) sepan cómo tratar el contenido.' }
+    ],
+    s2b: [
+      { q: '¿Dónde debe ir la etiqueta <title>?', o: ['Dentro de <body>', 'Dentro de <head>', 'Antes de <!DOCTYPE>', 'Al final del archivo'], c: 1, e: 'El título es un metadato: va en el <head> y se muestra en la pestaña del navegador, no dentro de la página.' },
+      { q: 'Si las tildes y la ñ se ven como símbolos raros, ¿qué falta probablemente?', o: ['<meta charset="UTF-8">', '<title>', 'Un comentario', '<!DOCTYPE html>'], c: 0, e: 'El charset UTF-8 le dice al navegador cómo interpretar los caracteres. Sin él, tildes y eñes pueden verse mal.' },
+      { q: '¿Quién puede ver los comentarios <!-- … -->?', o: ['Todos los visitantes de la página', 'Solo quien lee el código fuente', 'Solo el navegador', 'Nadie, se borran al guardar'], c: 1, e: 'Los comentarios no se muestran en la página: son notas al margen para quien escribe o lee el código.' }
+    ],
+    s3a: [
+      { q: '¿Cuántos <h1> conviene tener por página?', o: ['Uno solo, como título principal', 'Uno por cada párrafo', 'Mínimo cinco', 'Ninguno, está prohibido'], c: 0, e: 'El <h1> es el título principal: la buena práctica es usar uno solo y organizar lo demás con h2, h3…' },
+      { q: '¿Por qué NO conviene usar <br><br> para separar párrafos?', o: ['Porque hace la página más lenta', 'Porque pierde el significado semántico: cada párrafo debe ser un <p>', 'Porque <br> no existe en HTML5', 'Porque <br> necesita cierre'], c: 1, e: 'Cada idea va en su <p>. Usar <br> repetidos rompe la semántica y dificulta el trabajo del navegador y los lectores de pantalla.' },
+      { q: '¿Qué tienen en común <br> y <hr>?', o: ['Las dos crean líneas horizontales', 'Las dos son etiquetas vacías (void): no llevan cierre', 'Las dos van solo en el <head>', 'Las dos necesitan el atributo href'], c: 1, e: 'Ambas son void elements: no envuelven contenido, así que no tienen etiqueta de cierre.' }
+    ],
+    s3b: [
+      { q: '¿Cuándo usás <ol> en lugar de <ul>?', o: ['Cuando el orden de los ítems importa (pasos, rankings)', 'Cuando la lista es muy larga', 'Cuando los ítems llevan viñetas redondas', 'Nunca, son intercambiables'], c: 0, e: '<ol> es "ordered list": numerada. Si el orden importa (una receta, un podio), va <ol>; si no, <ul>.' },
+      { q: '¿Qué etiqueta envuelve cada ítem de una lista?', o: ['<item>', '<li>', '<ul>', '<punto>'], c: 1, e: '<li> = list item. Va dentro de <ul> o de <ol>, una por cada elemento de la lista.' }
+    ],
+    s4a: [
+      { q: '¿Qué define el atributo href?', o: ['El color del enlace', 'El destino al que lleva el enlace', 'El tamaño del texto', 'La velocidad de carga'], c: 1, e: 'href = hypertext reference: la dirección (URL o ancla) a la que viaja quien hace clic.' },
+      { q: '¿Cuál es el mejor texto para un enlace?', o: ['"Clic aquí"', '"Enlace"', 'Un texto descriptivo, como "Descargá la guía de estudio"', 'La URL completa escrita a mano'], c: 2, e: 'El texto debe anticipar a dónde lleva el enlace. "Clic aquí" no informa nada y perjudica la accesibilidad.' }
+    ],
+    s4b: [
+      { q: '¿Qué hace target="_blank"?', o: ['Pone el enlace en negrita', 'Borra el enlace', 'Abre el destino en una pestaña nueva', 'Hace el enlace invisible'], c: 2, e: 'Con _blank el destino se abre en otra pestaña y el lector no pierde la página original.' },
+      { q: '¿Por qué se agrega rel="noopener noreferrer" junto a target="_blank"?', o: ['Para que el enlace cargue más rápido', 'Por seguridad: evita que la pestaña nueva manipule a la original', 'Para cambiar el color del enlace', 'Es obligatorio en todos los enlaces'], c: 1, e: 'Es una medida de seguridad recomendada siempre que se abre una pestaña nueva.' },
+      { q: 'Para que href="#contacto" funcione, ¿qué necesita el destino?', o: ['Un atributo id="contacto"', 'Un atributo class="contacto"', 'Estar en otra página', 'Un atributo target'], c: 0, e: 'Las anclas internas funcionan en pareja: href="#nombre" en el enlace + id="nombre" en el elemento destino.' }
+    ],
+    s5a: [
+      { q: '¿Por qué <img> no tiene etiqueta de cierre?', o: ['Porque es un error del lenguaje', 'Porque es una etiqueta vacía (void): no envuelve contenido', 'Porque las imágenes se cierran solas', 'Sí tiene cierre: </img>'], c: 1, e: '<img> no envuelve nada: la imagen vive en la propia etiqueta, igual que <br> y <hr>.' }
+    ],
+    s5b: [
+      { q: '¿Para qué sirve el atributo alt?', o: ['Para hacer la imagen más grande', 'Para describir la imagen: clave para accesibilidad y para cuando no carga', 'Para elegir el formato de la imagen', 'Para animar la imagen'], c: 1, e: 'El alt lo leen los lectores de pantalla y se muestra si la imagen falla. Nunca se omite.' },
+      { q: '¿Qué formato conviene para un logo con fondo transparente?', o: ['JPG', 'PNG', 'TXT', 'MP3'], c: 1, e: 'PNG soporta transparencia, por eso es el preferido para logos y gráficos. JPG es mejor para fotografías.' }
+    ],
+    s5c: [
+      { q: '¿Qué es un atributo booleano como disabled?', o: ['Un atributo que siempre necesita un valor numérico', 'Un atributo que con solo estar presente ya vale "sí"', 'Un atributo que cambia el color', 'Un atributo exclusivo de <img>'], c: 1, e: 'Los booleanos no necesitan valor: <input disabled> ya significa "este campo está desactivado".' },
+      { q: '¿Dónde van los atributos?', o: ['Únicamente en la etiqueta de apertura', 'En la de apertura y la de cierre', 'Solo en la de cierre', 'Donde quieras'], c: 0, e: 'Los atributos viven en la etiqueta de apertura, con el patrón nombre="valor".' }
+    ],
+    s5d: [
+      { q: '¿Cuál de estos anidamientos es correcto?', o: ['<p><strong>Hola</p></strong>', '<strong><p>Hola</strong></p>', '<p><strong>Hola</strong></p>', '<p></strong>Hola<strong></p>'], c: 2, e: 'La etiqueta que se abre último se cierra primero, como cajas dentro de cajas: <p> afuera, <strong> adentro.' },
+      { q: 'Sobre mayúsculas y minúsculas en HTML5…', o: ['<P> da error', 'Funcionan igual, pero la convención universal es escribir en minúsculas', 'Las etiquetas van siempre en mayúsculas', 'Depende del navegador'], c: 1, e: 'HTML5 no distingue, pero todo en minúsculas es la convención que hace tu código profesional y legible.' }
+    ]
+  };
+  document.querySelectorAll('.mcq').forEach(function (cont) {
+    var datos = MCQ[cont.dataset.set];
+    if (!datos) return;
+    var score = 0, answered = 0;
+    var marcador = document.createElement('div');
+    marcador.className = 'mcq-score';
+    marcador.textContent = 'Puntaje: 0 / ' + datos.length;
+    cont.appendChild(marcador);
+    datos.forEach(function (item, qi) {
+      var qd = document.createElement('div');
+      qd.className = 'mcq-q';
+      var h = document.createElement('p');
+      h.textContent = (qi + 1) + '. ' + item.q;
+      qd.appendChild(h);
+      var done = false;
+      item.o.forEach(function (op, oi) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'mcq-opt';
+        b.textContent = op;
+        b.addEventListener('click', function () {
+          if (done) return;
+          done = true;
+          answered++;
+          var exp = document.createElement('div');
+          exp.className = 'mcq-exp';
+          if (oi === item.c) {
+            score++;
+            b.classList.add('correct');
+            exp.textContent = '✅ ¡Correcto! ' + item.e;
+          } else {
+            b.classList.add('wrong');
+            qd.querySelectorAll('.mcq-opt')[item.c].classList.add('correct');
+            exp.textContent = '❌ No es esa. ' + item.e;
+          }
+          qd.querySelectorAll('.mcq-opt').forEach(function (x) { x.disabled = true; });
+          exp.style.display = 'block';
+          qd.appendChild(exp);
+          marcador.textContent = 'Puntaje: ' + score + ' / ' + datos.length +
+            (answered === datos.length ? (score === datos.length ? ' · 🏆 ¡Perfecto!' : ' · ¡Completaste el cuestionario!') : '');
+        });
+        qd.appendChild(b);
+      });
+      cont.appendChild(qd);
+    });
+  });
+
+  /* ---------- IDE de la práctica ---------- */
+  var ideCode = $id('ideCode');
+  var idePre = $id('idePre');
+  var ideGutter = $id('ideGutter');
+  var idePreview = $id('idePreview');
+  function ideSync() {
+    idePre.innerHTML = tokHTML(ideCode.value) + '\n';
+    var lineas = ideCode.value.split('\n').length;
+    if (lineas < 1) lineas = 1;
+    if (ideGutter.childElementCount !== lineas) {
+      ideGutter.innerHTML = '';
+      for (var i = 0; i < lineas; i++) ideGutter.appendChild(document.createElement('span'));
+    }
+    ideGutter.scrollTop = ideCode.scrollTop;
+    idePre.scrollTop = ideCode.scrollTop;
+    idePre.scrollLeft = ideCode.scrollLeft;
+  }
+  if (ideCode) {
+    tabHandler(ideCode, ideSync);
+    ideCode.addEventListener('input', ideSync);
+    ideCode.addEventListener('scroll', function () {
+      ideGutter.scrollTop = ideCode.scrollTop;
+      idePre.scrollTop = ideCode.scrollTop;
+      idePre.scrollLeft = ideCode.scrollLeft;
+    });
+    ideSync();
+    $id('ideRun').addEventListener('click', function () {
+      idePreview.innerHTML = ideCode.value;
+    });
+    $id('ideDl').addEventListener('click', function () {
+      descargarHTML(ideCode.value, 'mi-pagina-personal.html');
+    });
+    $id('idePrint').addEventListener('click', function () { window.print(); });
+  }
+
+  /* ---------- Glosario ---------- */
+  var grid = $id('glosGrid');
+  var vacio = $id('glosEmpty');
+  var GLOS = [
+    { n: 'HTML', i: '🌐', d: 'HyperText Markup Language: el lenguaje de marcado con el que se construyen las páginas web.', e: '<p>Hola web</p>', s: 0 },
+    { n: 'Lenguaje de marcado', i: '🖍️', d: 'Lenguaje que describe y organiza contenido con marcas, como resaltadores de colores.', e: '<p>esto es un párrafo</p>', s: 0 },
+    { n: 'Navegador', i: '🧭', d: 'Programa intérprete: lee el código HTML y lo convierte en la página que ves.', e: 'Chrome, Firefox…', s: 0 },
+    { n: 'Servidor', i: '🗄️', d: 'Computadora que guarda las páginas web y las entrega cuando el navegador las pide.', e: 'servidor de Ceibal', s: 0 },
+    { n: 'Hipertexto', i: '🕸️', d: 'Texto con enlaces que conecta documentos entre sí. La idea central de la web.', e: 'texto con <a> adentro', s: 0 },
+    { n: '<!DOCTYPE>', i: '📜', d: 'Declaración que avisa al navegador que el documento es HTML moderno. Siempre va primero.', e: '<!DOCTYPE html>', s: 1 },
+    { n: '<html>', i: '🌳', d: 'Elemento raíz: envuelve todo el documento. Lleva el atributo lang.', e: '<html lang="es">', s: 1 },
+    { n: '<head>', i: '🧠', d: 'Contiene los metadatos del documento: información que no se ve en la página.', e: '<head> … </head>', s: 1 },
+    { n: '<body>', i: '🫀', d: 'Contiene todo el contenido visible: textos, imágenes, enlaces, listas.', e: '<body> … </body>', s: 1 },
+    { n: '<title>', i: '🏷️', d: 'Título del documento: se muestra en la pestaña del navegador. Va en el head.', e: '<title>Mi página</title>', s: 1 },
+    { n: '<meta>', i: 'ℹ️', d: 'Información sobre el documento, como la codificación de caracteres. Es void.', e: '<meta charset="UTF-8">', s: 1 },
+    { n: '<!-- -->', i: '📝', d: 'Comentario: nota al margen que solo ve quien lee el código, nunca el visitante.', e: '<!-- Sección de inicio -->', s: 1 },
+    { n: '<h1>–<h6>', i: '📰', d: 'Encabezados jerárquicos: h1 es el título principal y h6 el menos importante.', e: '<h1>Título</h1>', s: 2 },
+    { n: '<p>', i: '✍️', d: 'Párrafo: envuelve cada bloque de texto con una idea completa.', e: '<p>Hola mundo</p>', s: 2 },
+    { n: '<br>', i: '↩️', d: 'Salto de línea dentro de un texto. Etiqueta vacía: no lleva cierre.', e: 'Verso 1<br>Verso 2', s: 2 },
+    { n: '<hr>', i: '➖', d: 'Línea horizontal separadora de temas. También es etiqueta vacía.', e: '<hr>', s: 2 },
+    { n: '<ul>', i: '🔘', d: 'Lista desordenada (con viñetas), para ítems donde el orden no importa.', e: '<ul><li>Pan</li></ul>', s: 2 },
+    { n: '<ol>', i: '🔢', d: 'Lista ordenada (numerada), para pasos o rankings. Acepta type y start.', e: '<ol><li>Paso 1</li></ol>', s: 2 },
+    { n: '<li>', i: '▪️', d: 'Ítem de lista: cada elemento dentro de una <ul> o una <ol>.', e: '<li>Hobby</li>', s: 2 },
+    { n: '<a>', i: '🔗', d: 'Enlace (anchor): conecta tu página con otros destinos. El corazón de la web.', e: '<a href="…">Ir</a>', s: 3 },
+    { n: 'href', i: '🎯', d: 'Atributo de <a> que define el destino: una URL o un ancla interna #id.', e: 'href="https://ceibal.edu.uy"', s: 3 },
+    { n: 'target', i: '🪟', d: 'Atributo de <a>: con valor _blank abre el destino en pestaña nueva.', e: 'target="_blank"', s: 3 },
+    { n: '<img>', i: '🖼️', d: 'Inserta una imagen. Etiqueta vacía: no tiene cierre.', e: '<img src="foto.jpg" alt="…">', s: 4 },
+    { n: 'src', i: '📂', d: 'Atributo de <img>: indica dónde está la imagen (URL o archivo local).', e: 'src="fotos/perro.png"', s: 4 },
+    { n: 'alt', i: '♿', d: 'Texto alternativo de la imagen. Clave para accesibilidad. Nunca se omite.', e: 'alt="Gato al sol"', s: 4 },
+    { n: 'width', i: '↔️', d: 'Atributo de <img>: ancho de la imagen en píxeles.', e: 'width="300"', s: 4 },
+    { n: 'height', i: '↕️', d: 'Atributo de <img>: alto de la imagen en píxeles.', e: 'height="200"', s: 4 },
+    { n: 'Etiqueta vacía', i: '⭕', d: 'Void element: etiqueta sin cierre porque no envuelve contenido.', e: '<br> <hr> <img> <input>', s: 4 },
+    { n: 'Atributo', i: '⚙️', d: 'Información extra dentro de la etiqueta de apertura, con formato nombre="valor".', e: '<html lang="es">', s: 4 },
+    { n: 'Anidamiento', i: '📦', d: 'Etiquetas dentro de etiquetas: la que se abre último se cierra primero.', e: '<p><strong>Hola</strong></p>', s: 4 }
+  ];
+  var NOMBRES = ['Cómo funciona', 'Estructura', 'Texto', 'Enlaces', 'Imágenes'];
+  GLOS.forEach(function (g) {
+    var card = document.createElement('label');
+    card.className = 'flip';
+    card.dataset.txt = (g.n + ' ' + g.d).toLowerCase();
+    var chk = document.createElement('input');
+    chk.type = 'checkbox';
+    chk.setAttribute('aria-label', 'Girar tarjeta de ' + g.n);
+    var inner = document.createElement('div');
+    inner.className = 'flip-inner';
+    var front = document.createElement('div');
+    front.className = 'flip-face';
+    var ic = document.createElement('div');
+    ic.className = 'fc-icon'; ic.textContent = g.i;
+    var nm = document.createElement('div');
+    nm.className = 'fc-name'; nm.textContent = g.n;
+    var hn = document.createElement('div');
+    hn.className = 'fc-hint'; hn.textContent = 'Tocá para girar';
+    front.appendChild(ic); front.appendChild(nm); front.appendChild(hn);
+    var back = document.createElement('div');
+    back.className = 'flip-face flip-back';
+    var p = document.createElement('p'); p.textContent = g.d;
+    var cd = document.createElement('code'); cd.textContent = g.e;
+    var lk = document.createElement('button');
+    lk.type = 'button'; lk.className = 'fc-link';
+    lk.textContent = '→ Ver en «' + NOMBRES[g.s] + '»';
+    lk.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation(); go(g.s);
+    });
+    back.appendChild(p); back.appendChild(cd); back.appendChild(lk);
+    inner.appendChild(front); inner.appendChild(back);
+    card.appendChild(chk); card.appendChild(inner);
+    grid.appendChild(card);
+  });
+  $id('glosSearch').addEventListener('input', function () {
+    var q = this.value.trim().toLowerCase();
+    var v = 0;
+    grid.querySelectorAll('.flip').forEach(function (c) {
+      var ver = !q || c.dataset.txt.indexOf(q) !== -1;
+      c.style.display = ver ? '' : 'none';
+      if (ver) v++;
+    });
+    vacio.hidden = v > 0;
+  });
+
+  /* ---------- Inicio ---------- */
+  go(0);
+})();
+</script>
+</body>
+</html>
