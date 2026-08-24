@@ -121,19 +121,28 @@ nav.tabs {
 body.light nav.tabs { background: rgb(240, 244, 255); border-bottom-color: rgba(0, 139, 139, .3); }
 .tab {
   font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: .95rem;
-  background: rgb(22, 33, 62); color: rgb(248, 249, 255);
-  border: 1px solid rgba(0, 245, 255, .5);
+  background: rgb(28, 31, 42); color: rgb(145, 150, 165);
+  border: 1px solid rgba(145, 150, 165, .35);
   border-radius: 20px; padding: 7px 14px; cursor: pointer;
+  opacity: .72; transform: scale(.96);
   transition: all .25s ease;
 }
 body.light .tab {
-  background: rgb(226, 232, 240); color: rgb(26, 26, 46);
-  border-color: rgba(0, 139, 139, .3);
+  background: rgb(226, 229, 235); color: rgb(105, 110, 122);
+  border-color: rgba(105, 110, 122, .3);
 }
-.tab:hover { border-color: rgb(0, 245, 255); }
+.tab:hover { border-color: rgb(0, 245, 255); color: rgb(210, 218, 230); opacity: 1; }
+body.light .tab:hover { color: rgb(45, 55, 65); }
 .tab.active {
   background: linear-gradient(90deg, rgb(0, 245, 255), rgb(255, 77, 255));
   color: rgb(13, 13, 26); border-color: transparent;
+  font-size: 1.08rem; opacity: 1; transform: scale(1.06);
+  box-shadow: 0 0 18px rgba(0, 245, 255, .38);
+}
+body.light .tab.active {
+  background: rgb(26, 26, 46); color: rgb(255, 255, 255);
+  border-color: rgb(0, 90, 90);
+  box-shadow: 0 5px 14px rgba(26, 26, 46, .35), 0 0 0 2px rgba(0, 90, 90, .18);
 }
 
 /* ---------- Secciones ---------- */
@@ -612,22 +621,25 @@ body.light .mb-bar { background: rgb(226, 232, 240); border-bottom-color: rgba(0
   display: flex; align-items: center; gap: 6px;
   padding: 6px 12px; border-radius: 20px;
   border: 1px solid rgba(0, 245, 255, .3);
-  background: transparent; color: rgb(140, 160, 180);
+  background: transparent; color: rgb(135, 140, 152);
   font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: .88rem;
   cursor: pointer; transition: all .2s ease; white-space: nowrap;
+  opacity: .68; transform: scale(.97);
 }
 body.light .mb-paso { color: rgb(90, 100, 110); border-color: rgba(0, 139, 139, .3); }
 .mb-paso:hover { border-color: rgb(0, 245, 255); color: rgb(0, 245, 255); }
 body.light .mb-paso:hover { border-color: rgb(0, 90, 90); color: rgb(0, 90, 90); }
-.mb-paso.visto { border-color: rgb(0, 255, 136); color: rgb(0, 255, 136); }
-body.light .mb-paso.visto { border-color: rgb(0, 110, 60); color: rgb(0, 110, 60); }
+.mb-paso.visto { border-color: rgba(145, 150, 165, .45); color: rgb(145, 150, 165); }
+body.light .mb-paso.visto { border-color: rgba(105, 110, 122, .35); color: rgb(105, 110, 122); }
 .mb-paso.activo {
   background: rgb(0, 245, 255); border-color: rgb(0, 245, 255);
   color: rgb(13, 13, 26); box-shadow: 0 0 12px rgba(0, 245, 255, .5);
+  font-size: 1rem; opacity: 1; transform: scale(1.06);
 }
 body.light .mb-paso.activo {
-  background: rgb(0, 90, 90); border-color: rgb(0, 90, 90);
-  color: rgb(255, 255, 255); box-shadow: none;
+  background: rgb(26, 26, 46); border-color: rgb(0, 90, 90);
+  color: rgb(255, 255, 255);
+  box-shadow: 0 4px 10px rgba(26, 26, 46, .28), 0 0 0 2px rgba(0, 90, 90, .14);
 }
 .mb-paso-num {
   display: inline-flex; align-items: center; justify-content: center;
@@ -2971,7 +2983,12 @@ para ver qué pasa con el alt.&lt;/p&gt;</textarea>
     if (i < 0 || i >= TOTAL) return;
     current = i;
     sections.forEach(function (s, k) { s.classList.toggle('active', k === i); });
-    tabs.forEach(function (t, k) { t.classList.toggle('active', k === i); });
+    tabs.forEach(function (t, k) {
+      var activa = k === i;
+      t.classList.toggle('active', activa);
+      if (activa) t.setAttribute('aria-current', 'page');
+      else t.removeAttribute('aria-current');
+    });
     $id('progressBar').style.width = ((i + 1) / TOTAL * 100) + '%';
     $id('hdrSection').textContent = names[i];
     $id('hdrProgress').textContent = 'Sección ' + (i + 1) + ' de ' + TOTAL;
@@ -3303,7 +3320,10 @@ para ver qué pasa con el alt.&lt;/p&gt;</textarea>
       for (var k = 0; k < total; k++) {
         vistas[k].classList.toggle('activo', k === i);
         if (pasos[k]) {
-          pasos[k].classList.toggle('activo', k === i);
+          var activo = k === i;
+          pasos[k].classList.toggle('activo', activo);
+          if (activo) pasos[k].setAttribute('aria-current', 'step');
+          else pasos[k].removeAttribute('aria-current');
           if (k <= i) pasos[k].classList.add('visto');
         }
       }
